@@ -421,9 +421,9 @@
               "vat_included": null
             },
             "ios": {
-              "amount": null,
+              "amount": 790000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -477,7 +477,7 @@
     "paid_limits": {
       "summary_en": "Go (10x Free limits, may include ads), Plus (ad-free, advanced reasoning, Projects, scheduled tasks, baseline Work/Codex limits), Pro 100/200/500 (significantly expanded Work/Codex, Pro 200 unlimited voice, Pro 500 top usage & fastest models).",
       "summary_ko": "Go(무료 대비 10배 확대, 광고 포함 가능), Plus(광고 없음, 고급 추론·프로젝트·예약 작업·Work/Codex 기본 한도), Pro 100/200/500(Work·Codex 대폭 확대, Pro 200 음성 무제한, Pro 500 최상위 사용량 및 초고속 모델).",
-      "hidden_limit_notes": "Go 플랜은 광고가 포함될 수 있으며, Go와 Plus는 연간 플랜이 없습니다. Pro 500은 웹 가입 중심이며 앱스토어 원화가는 미확인입니다.",
+      "hidden_limit_notes": "Go 플랜은 광고가 포함될 수 있으며, Go와 Plus는 연간 플랜이 없습니다. Pro 500 한국 App Store 인앱 가격은 ₩790,000(2026-12-21 확인)입니다.",
       "verification_status": "verified"
     },
     "api_breakeven_note": {
@@ -640,9 +640,9 @@
               "vat_included": null
             },
             "ios": {
-              "amount": null,
+              "amount": 33000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -700,9 +700,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 214.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -717,9 +717,9 @@
               "vat_included": null
             },
             "ios": {
-              "amount": null,
+              "amount": 349000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -777,9 +777,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 124.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -794,9 +794,9 @@
               "vat_included": null
             },
             "ios": {
-              "amount": null,
+              "amount": 199000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -854,9 +854,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 249.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -871,9 +871,9 @@
               "vat_included": null
             },
             "ios": {
-              "amount": null,
+              "amount": 449000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -927,7 +927,7 @@
     "paid_limits": {
       "summary_en": "Pro (1x 5-hour/weekly limits, Opus, Claude Code, Research), Max (5x 5-hour/weekly, 50% of Fable weekly limit, $100/mo Claude Platform API credit, priority access), Ultra (no 5-hour cap for verified accounts, 10x weekly, 50% of Fable weekly limit, $200/mo API credit, priority access).",
       "summary_ko": "Pro(5시간·주간 한도 1x, Opus·Claude Code·Research 포함), Max(5시간·주간 5x, Fable 주간 한도의 50%, 월 $100 Claude Platform API 크레딧 포함, 우선 접속), Ultra(인증 계정 5시간 한도 없음, 주간 10x, Fable 주간 한도의 50%, 월 $200 API 크레딧 포함, 우선 접속).",
-      "hidden_limit_notes": "5시간 롤링 및 주간 한도가 적용됩니다. Max와 Ultra는 월 결제 전용(연간 플랜 없음)입니다. Pro 연간($200/년)은 공식 월 환산 표기 $17/월(정확 환산 $16.67/월)로 월간 대비 연 $40 절감됩니다. US iOS 연간 총액(약 $215 수준)은 정확한 금액 미확인으로 null 유지.",
+      "hidden_limit_notes": "5시간 롤링 및 주간 한도가 적용됩니다. Max와 Ultra는 월 결제 전용(연간 플랜 없음)입니다. Pro 연간($200/년)은 공식 월 환산 표기 $17/월(정확 환산 $16.67/월)로 월간 대비 연 $40 절감됩니다. US iOS Pro 연간은 $214.99(2026-12-21 App Store 확인)입니다.",
       "verification_status": "verified"
     },
     "api_breakeven_note": {
@@ -1073,9 +1073,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 4.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -1090,9 +1090,9 @@
               "vat_included": true
             },
             "ios": {
-              "amount": null,
+              "amount": 7500,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -1150,9 +1150,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 19.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -1167,9 +1167,9 @@
               "vat_included": true
             },
             "ios": {
-              "amount": null,
+              "amount": 29000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
@@ -1381,9 +1381,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 199.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -1398,9 +1398,9 @@
               "vat_included": true
             },
             "ios": {
-              "amount": null,
+              "amount": 300000,
               "currency": "KRW",
-              "vat_included": null
+              "vat_included": true
             },
             "android": {
               "amount": null,
