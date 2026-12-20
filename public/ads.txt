@@ -1,3 +1,1 @@
-# Google AdSense ads.txt placeholder
-# After AdSense approval, replace pub-0000000000000000 with your verified Publisher ID and uncomment the line below:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6148439325789983, DIRECT, f08c47fec0942fa0
