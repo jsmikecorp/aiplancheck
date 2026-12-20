@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site = process.env.SITE_URL || 'https://example.com';
+const site = process.env.SITE_URL || 'https://aiplancheck.net';
 
 export default defineConfig({
   output: 'static',
