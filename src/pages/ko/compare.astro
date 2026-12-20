@@ -1,0 +1,17 @@
+---
+import ComparePage from '../../components/compare/ComparePage.astro';
+import { getCompareTranslations } from '../../i18n/compare';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const t = getCompareTranslations('ko');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale="ko"
+  enPath="/compare"
+  koPath="/ko/compare"
+>
+  <ComparePage locale="ko" />
+</BaseLayout>

@@ -1,0 +1,1067 @@
+---
+import { REGIONS, getLocalizedPath, type Locale } from '../../i18n/common';
+import {
+  BILLING_CYCLES,
+  ELIGIBILITY_OPTIONS,
+  PLATFORMS,
+  getCompareTranslations,
+  type EligibilityOptionKey,
+} from '../../i18n/compare';
+import type { BillingCycle, Platform } from '../../lib/calculator';
+import type { Discount } from '../../schemas/discount';
+import type { FxData, RegionCode } from '../../schemas/fx';
+import type { Tool } from '../../schemas/tool';
+import {
+  evaluateCalculatorSelection,
+  formatCurrencyAmount,
+  formatPercent,
+  getTodayIsoDate,
+  groupToolPlanTiers,
+  type PlanTierOption,
+} from './compareHelpers';
+
+export interface Props {
+  locale: Locale;
+  tools: Tool[];
+  discounts: Discount[];
+  fx: FxData;
+  buildReferenceDate: string;
+}
+
+const { locale, tools, discounts, fx, buildReferenceDate } = Astro.props;
+const t = getCompareTranslations(locale);
+const defaultCountry: RegionCode = locale === 'ko' ? 'KR' : 'US';
+const defaultCycle: BillingCycle = 'monthly';
+const defaultPlatform: Platform = 'web';
+const defaultEligibility: EligibilityOptionKey = 'none';
+const defaultTool = tools[0];
+const initialTiers: PlanTierOption[] = groupToolPlanTiers(defaultTool);
+const initialTier = initialTiers[0];
+
+const initialEval = evaluateCalculatorSelection({
+  tool: defaultTool,
+  tier: initialTier,
+  country: defaultCountry,
+  billingCycle: defaultCycle,
+  platform: defaultPlatform,
+  eligibility: defaultEligibility,
+  discounts,
+  fx,
+  referenceDate: buildReferenceDate,
+});
+
+const initialCalc = initialEval.calculation;
+const isInitialUnavailable =
+  initialCalc.priceSource === 'unavailable' ||
+  initialCalc.effectiveMonthly === null ||
+  initialCalc.annualTotal === null;
+
+const discountsHref = getLocalizedPath('/discounts', locale);
+const toolDetailBase = getLocalizedPath('/tools', locale);
+
+const clientPayload = {
+  locale,
+  defaultCountry,
+  defaultCycle,
+  defaultPlatform,
+  defaultEligibility,
+  defaultToolSlug: defaultTool.slug,
+  buildReferenceDate: buildReferenceDate || getTodayIsoDate(),
+  tools,
+  discounts,
+  fx,
+  discountsHref,
+  toolDetailBase,
+  labels: {
+    pendingPlanOptionLabel: t.calculator.pendingPlanOptionLabel,
+    regions: t.calculator.regions,
+    result: t.calculator.result,
+    discountTypes: t.matrix.discountTypes,
+  },
+};
+
+const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
+---
+
+<section
+  id="effective-cost-calculator"
+  class="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:p-10"
+  aria-labelledby="calculator-heading"
+>
+  <div class="flex flex-col justify-between gap-3 border-b border-slate-100 pb-6 sm:flex-row sm:items-end">
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.calculator.eyebrow}
+      </p>
+      <h2 id="calculator-heading" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {t.calculator.heading}
+      </h2>
+      <p class="max-w-2xl text-sm leading-relaxed text-slate-600">
+        {t.calculator.subheading}
+      </p>
+    </div>
+
+    <div class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+      <span class="font-semibold text-slate-700">{t.calculator.result.referenceDateLabel}: </span>
+      <span id="calc-reference-date" class="font-mono font-semibold text-slate-900">
+        {buildReferenceDate}
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-7 grid gap-8 lg:grid-cols-12 lg:items-start">
+    <!-- Controls -->
+    <div class="space-y-5 lg:col-span-6">
+      <h3 class="text-sm font-bold text-slate-900">{t.calculator.controlsHeading}</h3>
+
+      <!-- AI Service -->
+      <fieldset class="space-y-2">
+        <legend class="text-xs font-semibold text-slate-700">{t.calculator.labels.tool}</legend>
+        <div class="flex flex-wrap gap-2" role="group" aria-label={t.calculator.labels.tool}>
+          {tools.map((tool, index) => {
+            const selected = index === 0;
+            return (
+              <button
+                type="button"
+                data-calc-tool={tool.slug}
+                aria-pressed={selected ? 'true' : 'false'}
+                class:list={[
+                  'rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                  selected
+                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-slate-900',
+                ]}
+              >
+                {tool.name}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <!-- Plan Tier -->
+      <label class="block space-y-1.5">
+        <span class="block text-xs font-semibold text-slate-700">{t.calculator.labels.plan}</span>
+        <select
+          id="calc-plan"
+          class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          {initialTiers.map((tier) => (
+            <option value={tier.tierKey}>
+              {tier.isPendingPlaceholder
+                ? `${t.calculator.pendingPlanOptionLabel} (${tier.label})`
+                : tier.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <!-- Country / Region -->
+      <fieldset class="space-y-2">
+        <legend class="text-xs font-semibold text-slate-700">{t.calculator.labels.country}</legend>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={t.calculator.labels.country}>
+          {REGIONS.map((region) => {
+            const selected = region === defaultCountry;
+            return (
+              <button
+                type="button"
+                data-calc-country={region}
+                aria-pressed={selected ? 'true' : 'false'}
+                class:list={[
+                  'rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                  selected
+                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-slate-900',
+                ]}
+              >
+                {t.calculator.regions[region]}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <!-- Billing Cycle & Platform -->
+      <div class="grid gap-5 sm:grid-cols-2">
+        <fieldset class="space-y-2">
+          <legend class="text-xs font-semibold text-slate-700">
+            {t.calculator.labels.billingCycle}
+          </legend>
+          <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            {BILLING_CYCLES.map((cycle) => {
+              const selected = cycle === defaultCycle;
+              return (
+                <button
+                  type="button"
+                  data-calc-cycle={cycle}
+                  aria-pressed={selected ? 'true' : 'false'}
+                  class:list={[
+                    'rounded-lg px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                    selected
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-white hover:text-slate-900',
+                  ]}
+                >
+                  {t.calculator.billingCycles[cycle]}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-2">
+          <legend class="text-xs font-semibold text-slate-700">
+            {t.calculator.labels.platform}
+          </legend>
+          <div class="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            {PLATFORMS.map((platform) => {
+              const selected = platform === defaultPlatform;
+              return (
+                <button
+                  type="button"
+                  data-calc-platform={platform}
+                  aria-pressed={selected ? 'true' : 'false'}
+                  class:list={[
+                    'rounded-lg px-2 py-2 text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                    selected
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-white hover:text-slate-900',
+                  ]}
+                >
+                  {platform === 'web'
+                    ? t.calculator.platforms.web
+                    : platform === 'ios'
+                      ? 'iOS'
+                      : 'Android'}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Discount Eligibility -->
+      <label class="block space-y-1.5">
+        <span class="block text-xs font-semibold text-slate-700">
+          {t.calculator.labels.eligibility}
+        </span>
+        <select
+          id="calc-eligibility"
+          class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          {ELIGIBILITY_OPTIONS.map((option) => (
+            <option value={option}>{t.calculator.eligibilityOptions[option]}</option>
+          ))}
+        </select>
+      </label>
+
+      <!-- Neutral VPN / Regional Notice -->
+      <p class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+        {t.calculator.result.vpnNeutralNotice}
+      </p>
+    </div>
+
+    <!-- Result Card -->
+    <div class="space-y-4 lg:col-span-6">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-slate-900">{t.calculator.resultHeading}</h3>
+        <span
+          id="calc-selected-summary"
+          class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
+        >
+          {`${defaultTool.name} · ${defaultCountry} · ${t.calculator.billingCycles[defaultCycle]} · ${t.calculator.platforms[defaultPlatform]}`}
+        </span>
+      </div>
+
+      <div
+        class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6"
+        aria-live="polite"
+      >
+        <!-- Affiliate Disclosure (visible only when tool.monetization_type === 'affiliate') -->
+        <div
+          id="calc-affiliate-banner"
+          class:list={[
+            'rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs leading-relaxed text-indigo-900',
+            defaultTool.monetization_type !== 'affiliate' && 'hidden',
+          ]}
+        >
+          {t.calculator.result.affiliateNotice}
+        </div>
+
+        <!-- Pending / Unavailable State Banner -->
+        <div
+          id="calc-pending-banner"
+          class:list={[
+            'rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900',
+            !isInitialUnavailable && 'hidden',
+          ]}
+        >
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 ring-1 ring-inset ring-amber-300">
+              {t.calculator.result.selectedPlanPendingTag}
+            </span>
+            <p class="text-sm font-bold">{t.calculator.result.pendingBannerTitle}</p>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-amber-800">
+            {t.calculator.result.pendingBannerDescription}
+          </p>
+        </div>
+
+        <!-- Primary Numeric Output -->
+        <div
+          id="calc-price-grid"
+          class:list={['grid gap-3 sm:grid-cols-2', isInitialUnavailable && 'hidden']}
+        >
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-medium text-slate-500">
+              {t.calculator.result.effectiveMonthly}
+            </p>
+            <p
+              id="calc-effective-monthly"
+              class="mt-1 text-2xl font-bold tracking-tight text-slate-900"
+            >
+              {!isInitialUnavailable && initialCalc.effectiveMonthly !== null
+                ? initialCalc.effectiveMonthly === 0
+                  ? t.calculator.result.freePrice
+                  : `${formatCurrencyAmount(initialCalc.effectiveMonthly, initialCalc.currency, locale)}${t.calculator.result.perMonthSuffix}`
+                : '—'}
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-medium text-slate-500">
+              {t.calculator.result.annualTotal}
+            </p>
+            <p
+              id="calc-annual-total"
+              class="mt-1 text-2xl font-bold tracking-tight text-slate-900"
+            >
+              {!isInitialUnavailable && initialCalc.annualTotal !== null
+                ? initialCalc.annualTotal === 0
+                  ? t.calculator.result.freePrice
+                  : `${formatCurrencyAmount(initialCalc.annualTotal, initialCalc.currency, locale)}${t.calculator.result.perYearSuffix}`
+                : '—'}
+            </p>
+          </div>
+        </div>
+
+        <!-- Price Source & VAT Details -->
+        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">{t.calculator.result.priceSourceLabel}</span>
+            <span
+              id="calc-price-source-badge"
+              class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 ring-1 ring-inset ring-amber-200"
+            >
+              {initialCalc.priceSource === 'official_local'
+                ? t.calculator.result.officialLocal
+                : initialCalc.priceSource === 'fx_converted'
+                  ? t.calculator.result.fxConverted
+                  : t.calculator.result.selectedPlanPendingTag}
+            </span>
+          </div>
+          <p id="calc-fx-note" class="hidden text-slate-500"></p>
+
+          <div class="border-t border-slate-100 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold text-slate-700">{t.calculator.result.vatSectionLabel}</span>
+              <span id="calc-vat-status" class="font-medium text-slate-600">
+                {t.calculator.result.vatPending}
+              </span>
+            </div>
+            <p id="calc-vat-detail" class="mt-1 hidden text-slate-600"></p>
+            <div id="calc-tax-breakdown" class="mt-2 hidden grid grid-cols-3 gap-2 rounded-lg bg-slate-50 p-2 text-[11px]">
+              <div>
+                <span class="block text-slate-500">{t.calculator.result.basePriceLabel}</span>
+                <span id="calc-base-price" class="font-semibold text-slate-900"></span>
+              </div>
+              <div>
+                <span class="block text-slate-500">{t.calculator.result.vatAmountLabel}</span>
+                <span id="calc-vat-amount" class="font-semibold text-slate-900"></span>
+              </div>
+              <div>
+                <span class="block text-slate-500">{t.calculator.result.subtotalWithVatLabel}</span>
+                <span id="calc-subtotal-vat" class="font-semibold text-slate-900"></span>
+              </div>
+            </div>
+            <p
+              id="calc-us-tax-notice"
+              class:list={[
+                'mt-2 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-[11px] font-medium text-sky-800',
+                !initialCalc.usStateTaxExcluded && 'hidden',
+              ]}
+            >
+              {t.calculator.result.usStateTaxNotice}
+            </p>
+          </div>
+        </div>
+
+        <!-- Annual vs Monthly Savings -->
+        <div class="rounded-xl border border-slate-200 bg-white p-4 text-xs">
+          <p class="font-semibold text-slate-700">{t.calculator.result.annualSavingsLabel}</p>
+          <p id="calc-annual-savings" class="mt-1 text-slate-600">
+            {initialCalc.annualSavings
+              ? t.calculator.result.annualSavingsSummaryTemplate
+                  .replace(
+                    '{amount}',
+                    formatCurrencyAmount(
+                      initialCalc.annualSavings.savingsAmount,
+                      initialCalc.annualSavings.currency,
+                      locale,
+                    ),
+                  )
+                  .replace('{percent}', formatPercent(initialCalc.annualSavings.savingsPercent, locale))
+              : t.calculator.result.annualSavingsUnavailable}
+          </p>
+        </div>
+
+        <!-- Web vs App Store Price Gap -->
+        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+          <p class="font-semibold text-slate-700">{t.calculator.result.appStoreGapLabel}</p>
+          <div id="calc-appstore-gaps" class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-slate-600">{t.calculator.result.iosLabel}</span>
+              <span class="inline-flex items-center rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+                {t.calculator.result.appStoreNotAvailable}
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-slate-600">{t.calculator.result.androidLabel}</span>
+              <span class="inline-flex items-center rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+                {t.calculator.result.appStoreNotAvailable}
+              </span>
+            </div>
+          </div>
+          <p id="calc-appstore-fallback-note" class="hidden rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
+            {t.calculator.result.appStoreFallbackNotice}
+          </p>
+        </div>
+
+        <!-- Auto-Applied Optimal Discounts -->
+        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-semibold text-slate-700">{t.calculator.result.discountsLabel}</p>
+            <a href={discountsHref} class="font-semibold text-indigo-700 hover:underline">
+              {t.calculator.result.viewDiscountsCta} →
+            </a>
+          </div>
+          <div id="calc-discounts-body" class="text-slate-600">
+            <p>{t.calculator.result.discountNoneSelected}</p>
+          </div>
+          <p id="calc-discounts-pending-note" class="hidden text-[11px] font-medium text-amber-800"></p>
+        </div>
+
+        <!-- Action Links -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            id="calc-detail-link"
+            href={`${toolDetailBase}/${defaultTool.slug}`}
+            class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+          >
+            {t.calculator.result.viewToolDetailCta}
+          </a>
+          <a
+            id="calc-official-link"
+            href={defaultTool.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+          >
+            {t.calculator.result.officialSourceCta} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="compare-calculator-payload"
+    set:html={safeJsonPayload}
+  />
+</section>
+
+<script>
+  import { calculatePrice, type AppStoreGap, type BillingCycle, type Platform } from '../../lib/calculator';
+  import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+  import type { Discount } from '../../schemas/discount';
+  import type { FxData, RegionCode } from '../../schemas/fx';
+  import type { Tool } from '../../schemas/tool';
+  import type { CompareTranslations, EligibilityOptionKey } from '../../i18n/compare';
+  import {
+    formatCurrencyAmount,
+    formatPercent,
+    formatSignedCurrencyDiff,
+    getTodayIsoDate,
+    groupToolPlanTiers,
+    parseCompareQueryParams,
+    resolvePlanIdForCycle,
+    type PlanTierOption,
+  } from './compareHelpers';
+
+  interface CalculatorPayload {
+    locale: 'en' | 'ko';
+    defaultCountry: RegionCode;
+    defaultCycle: BillingCycle;
+    defaultPlatform: Platform;
+    defaultEligibility: EligibilityOptionKey;
+    defaultToolSlug: string;
+    buildReferenceDate: string;
+    tools: Tool[];
+    discounts: Discount[];
+    fx: FxData;
+    discountsHref: string;
+    toolDetailBase: string;
+    labels: {
+      pendingPlanOptionLabel: string;
+      regions: CompareTranslations['calculator']['regions'];
+      result: CompareTranslations['calculator']['result'];
+      discountTypes: CompareTranslations['matrix']['discountTypes'];
+    };
+  }
+
+  const payloadEl = document.getElementById('compare-calculator-payload');
+  if (payloadEl?.textContent) {
+    const payload = JSON.parse(payloadEl.textContent) as CalculatorPayload;
+    const { locale, tools, discounts, fx, labels, toolDetailBase } = payload;
+    const res = labels.result;
+
+    const toolBySlug = new Map<string, Tool>(tools.map((tool) => [tool.slug, tool]));
+    const runtimeReferenceDate = getTodayIsoDate();
+
+    const refDateEl = document.getElementById('calc-reference-date');
+    if (refDateEl) {
+      refDateEl.textContent = runtimeReferenceDate;
+    }
+
+    let selectedToolSlug = payload.defaultToolSlug;
+    let selectedCountry: RegionCode = payload.defaultCountry;
+    let selectedCycle: BillingCycle = payload.defaultCycle;
+    let selectedPlatform: Platform = payload.defaultPlatform;
+    let selectedEligibility: EligibilityOptionKey = payload.defaultEligibility;
+    let currentTiers: PlanTierOption[] = [];
+    let selectedTierKey = '';
+
+    const toolButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-calc-tool]'),
+    );
+    const countryButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-calc-country]'),
+    );
+    const cycleButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-calc-cycle]'),
+    );
+    const platformButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-calc-platform]'),
+    );
+    const planSelect = document.getElementById('calc-plan') as HTMLSelectElement | null;
+    const eligibilitySelect = document.getElementById('calc-eligibility') as HTMLSelectElement | null;
+
+    const summaryEl = document.getElementById('calc-selected-summary');
+    const affiliateBanner = document.getElementById('calc-affiliate-banner');
+    const pendingBanner = document.getElementById('calc-pending-banner');
+    const priceGrid = document.getElementById('calc-price-grid');
+    const monthlyEl = document.getElementById('calc-effective-monthly');
+    const annualEl = document.getElementById('calc-annual-total');
+    const priceSourceBadge = document.getElementById('calc-price-source-badge');
+    const fxNoteEl = document.getElementById('calc-fx-note');
+    const vatStatusEl = document.getElementById('calc-vat-status');
+    const vatDetailEl = document.getElementById('calc-vat-detail');
+    const taxBreakdownEl = document.getElementById('calc-tax-breakdown');
+    const basePriceEl = document.getElementById('calc-base-price');
+    const vatAmountEl = document.getElementById('calc-vat-amount');
+    const subtotalVatEl = document.getElementById('calc-subtotal-vat');
+    const usTaxNoticeEl = document.getElementById('calc-us-tax-notice');
+    const annualSavingsEl = document.getElementById('calc-annual-savings');
+    const appStoreGapsEl = document.getElementById('calc-appstore-gaps');
+    const appStoreFallbackEl = document.getElementById('calc-appstore-fallback-note');
+    const discountsBodyEl = document.getElementById('calc-discounts-body');
+    const discountsPendingNoteEl = document.getElementById('calc-discounts-pending-note');
+    const detailLinkEl = document.getElementById('calc-detail-link') as HTMLAnchorElement | null;
+    const officialLinkEl = document.getElementById('calc-official-link') as HTMLAnchorElement | null;
+
+    const updateButtonGroupState = (
+      buttons: HTMLButtonElement[],
+      dataKey: string,
+      activeValue: string,
+      mode: 'bordered' | 'segmented',
+    ): void => {
+      for (const btn of buttons) {
+        const isActive = btn.dataset[dataKey] === activeValue;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (mode === 'bordered') {
+          btn.classList.toggle('border-indigo-600', isActive);
+          btn.classList.toggle('bg-indigo-600', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('shadow-xs', isActive);
+          btn.classList.toggle('border-slate-200', !isActive);
+          btn.classList.toggle('bg-slate-50', !isActive);
+          btn.classList.toggle('text-slate-700', !isActive);
+        } else {
+          btn.classList.toggle('bg-indigo-600', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('shadow-xs', isActive);
+          btn.classList.toggle('text-slate-700', !isActive);
+        }
+      }
+    };
+
+    const syncPlanOptions = (tool: Tool): void => {
+      currentTiers = groupToolPlanTiers(tool);
+      selectedTierKey = currentTiers[0]?.tierKey ?? '';
+      if (!planSelect) return;
+
+      planSelect.replaceChildren();
+      for (const tier of currentTiers) {
+        const opt = document.createElement('option');
+        opt.value = tier.tierKey;
+        opt.textContent = tier.isPendingPlaceholder
+          ? `${labels.pendingPlanOptionLabel} (${tier.label})`
+          : tier.label;
+        planSelect.appendChild(opt);
+      }
+      planSelect.value = selectedTierKey;
+    };
+
+    const renderGapRow = (platformLabel: string, gap: AppStoreGap | null): HTMLElement => {
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-center justify-between gap-2';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'text-slate-600 font-medium';
+      nameEl.textContent = platformLabel;
+      row.appendChild(nameEl);
+
+      if (!gap) {
+        const badge = document.createElement('span');
+        badge.className =
+          'inline-flex items-center rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-600';
+        badge.textContent = res.appStoreNotAvailable;
+        row.appendChild(badge);
+        return row;
+      }
+
+      const detail = document.createElement('div');
+      detail.className = 'flex flex-col items-end text-right';
+
+      const primaryLine = document.createElement('span');
+      const percentText =
+        gap.diffPercent === null
+          ? '—'
+          : formatPercent(gap.diffPercent, locale, true);
+
+      if (gap.monthlyDiffAmount > 0) {
+        primaryLine.className = 'font-semibold text-rose-700';
+        primaryLine.textContent = res.appStoreMoreExpensiveTemplate
+          .replace('{diff}', formatSignedCurrencyDiff(gap.monthlyDiffAmount, gap.currency, locale))
+          .replace('{percent}', percentText);
+      } else if (gap.monthlyDiffAmount < 0) {
+        primaryLine.className = 'font-semibold text-emerald-700';
+        primaryLine.textContent = res.appStoreCheaperTemplate
+          .replace('{diff}', formatSignedCurrencyDiff(gap.monthlyDiffAmount, gap.currency, locale))
+          .replace('{percent}', percentText);
+      } else {
+        primaryLine.className = 'font-semibold text-slate-700';
+        primaryLine.textContent = res.appStoreSamePrice;
+      }
+
+      const subLine = document.createElement('span');
+      subLine.className = 'text-[11px] text-slate-500';
+      subLine.textContent = `${res.annualDiffLabel}: ${formatSignedCurrencyDiff(gap.annualDiffAmount, gap.currency, locale)}`;
+
+      detail.appendChild(primaryLine);
+      detail.appendChild(subLine);
+      row.appendChild(detail);
+      return row;
+    };
+
+    const renderCalculation = (): void => {
+      const tool = toolBySlug.get(selectedToolSlug) ?? tools[0];
+      if (!tool) return;
+      const tier = currentTiers.find((item) => item.tierKey === selectedTierKey) ?? currentTiers[0];
+      if (!tier) return;
+
+      const resolvedPlanId = resolvePlanIdForCycle(tier, selectedCycle);
+
+      // Direct call into unit-tested Stage 3 calculator engine (zero duplicated math)
+      const calc = calculatePrice({
+        tool,
+        planId: resolvedPlanId,
+        country: selectedCountry,
+        billingCycle: selectedCycle,
+        platform: selectedPlatform,
+        eligibility: selectedEligibility,
+        discounts,
+        fx,
+        referenceDate: runtimeReferenceDate,
+      });
+
+      const activeEligibleDiscounts =
+        selectedEligibility === 'none'
+          ? []
+          : filterDiscounts(discounts, {
+              referenceDate: runtimeReferenceDate,
+              region: selectedCountry,
+              toolSlug: tool.slug,
+              eligibility: selectedEligibility,
+            });
+      const pendingEligibleCount = activeEligibleDiscounts.filter(
+        (d) => d.verification_status === 'pending' || d.discount_value === null,
+      ).length;
+
+      updateButtonGroupState(toolButtons, 'calcTool', tool.slug, 'bordered');
+      updateButtonGroupState(countryButtons, 'calcCountry', selectedCountry, 'bordered');
+      updateButtonGroupState(cycleButtons, 'calcCycle', selectedCycle, 'segmented');
+      updateButtonGroupState(platformButtons, 'calcPlatform', selectedPlatform, 'segmented');
+
+      if (summaryEl) {
+        const cycleLabel = locale === 'ko'
+          ? (selectedCycle === 'monthly' ? '월간' : '연간')
+          : (selectedCycle === 'monthly' ? 'Monthly' : 'Annual');
+        const platLabel = selectedPlatform === 'web' ? 'Web' : selectedPlatform === 'ios' ? 'iOS' : 'Android';
+        summaryEl.textContent = `${tool.name} · ${selectedCountry} · ${cycleLabel} · ${platLabel}`;
+      }
+
+      if (affiliateBanner) {
+        affiliateBanner.classList.toggle('hidden', tool.monetization_type !== 'affiliate');
+      }
+
+      const unavailable =
+        calc.priceSource === 'unavailable' ||
+        calc.effectiveMonthly === null ||
+        calc.annualTotal === null;
+
+      if (pendingBanner) {
+        pendingBanner.classList.toggle('hidden', !unavailable);
+      }
+      if (priceGrid) {
+        priceGrid.classList.toggle('hidden', unavailable);
+      }
+
+      if (!unavailable && calc.effectiveMonthly !== null && calc.annualTotal !== null) {
+        if (monthlyEl) {
+          monthlyEl.textContent =
+            calc.effectiveMonthly === 0
+              ? res.freePrice
+              : `${formatCurrencyAmount(calc.effectiveMonthly, calc.currency, locale)}${res.perMonthSuffix}`;
+        }
+        if (annualEl) {
+          annualEl.textContent =
+            calc.annualTotal === 0
+              ? res.freePrice
+              : `${formatCurrencyAmount(calc.annualTotal, calc.currency, locale)}${res.perYearSuffix}`;
+        }
+      }
+
+      // Price source badge + FX rate
+      if (priceSourceBadge) {
+        if (calc.priceSource === 'official_local') {
+          priceSourceBadge.className =
+            'inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200';
+          priceSourceBadge.textContent = res.officialLocal;
+        } else if (calc.priceSource === 'fx_converted') {
+          priceSourceBadge.className =
+            'inline-flex items-center rounded-md bg-sky-50 px-2 py-0.5 font-semibold text-sky-700 ring-1 ring-inset ring-sky-200';
+          priceSourceBadge.textContent = res.fxConverted;
+        } else {
+          priceSourceBadge.className =
+            'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 ring-1 ring-inset ring-amber-200';
+          priceSourceBadge.textContent = res.selectedPlanPendingTag;
+        }
+      }
+
+      if (fxNoteEl) {
+        if (
+          calc.priceSource === 'fx_converted' &&
+          calc.appliedFxRate !== null &&
+          calc.currency !== 'USD'
+        ) {
+          const rateFormatted = new Intl.NumberFormat(locale === 'ko' ? 'ko-KR' : 'en-US', {
+            maximumFractionDigits: 4,
+          }).format(calc.appliedFxRate);
+          fxNoteEl.textContent = res.appliedFxRateTemplate
+            .replace('{rate}', rateFormatted)
+            .replace('{currency}', calc.currency)
+            .replace('{updatedAt}', fx.updated_at);
+          fxNoteEl.classList.remove('hidden');
+        } else {
+          fxNoteEl.textContent = '';
+          fxNoteEl.classList.add('hidden');
+        }
+      }
+
+      // VAT section
+      if (vatStatusEl && vatDetailEl && taxBreakdownEl && usTaxNoticeEl) {
+        if (calc.priceSource === 'unavailable' || calc.vatIncludedInSource === null) {
+          vatStatusEl.textContent = res.vatPending;
+          vatDetailEl.classList.add('hidden');
+          taxBreakdownEl.classList.add('hidden');
+          usTaxNoticeEl.classList.toggle('hidden', selectedCountry !== 'US');
+        } else {
+          vatStatusEl.textContent = calc.vatIncludedInSource ? res.vatIncluded : res.vatExcluded;
+          const ratePct = formatPercent((calc.vatAppliedRate ?? 0) * 100, locale);
+          const vatAmtStr = formatCurrencyAmount(calc.vatAmount ?? 0, calc.currency, locale);
+
+          if (!calc.vatIncludedInSource) {
+            vatDetailEl.textContent = res.vatAppliedTemplate
+              .replace('{rate}', ratePct.replace('%', ''))
+              .replace('{amount}', vatAmtStr);
+            vatDetailEl.classList.remove('hidden');
+          } else {
+            vatDetailEl.textContent = '';
+            vatDetailEl.classList.add('hidden');
+          }
+
+          if (
+            calc.basePriceBeforeVat !== null &&
+            calc.vatAmount !== null &&
+            calc.subtotalWithVat !== null
+          ) {
+            if (basePriceEl) {
+              basePriceEl.textContent = formatCurrencyAmount(calc.basePriceBeforeVat, calc.currency, locale);
+            }
+            if (vatAmountEl) {
+              vatAmountEl.textContent = formatCurrencyAmount(calc.vatAmount, calc.currency, locale);
+            }
+            if (subtotalVatEl) {
+              subtotalVatEl.textContent = formatCurrencyAmount(calc.subtotalWithVat, calc.currency, locale);
+            }
+            taxBreakdownEl.classList.remove('hidden');
+          } else {
+            taxBreakdownEl.classList.add('hidden');
+          }
+
+          usTaxNoticeEl.classList.toggle('hidden', !calc.usStateTaxExcluded);
+        }
+      }
+
+      // Annual vs monthly savings
+      if (annualSavingsEl) {
+        if (!calc.annualSavings) {
+          annualSavingsEl.className = 'mt-1 text-slate-500';
+          annualSavingsEl.textContent = res.annualSavingsUnavailable;
+        } else if (calc.annualSavings.savingsAmount === 0) {
+          annualSavingsEl.className = 'mt-1 text-slate-600';
+          annualSavingsEl.textContent = res.annualSavingsZero;
+        } else {
+          annualSavingsEl.className = 'mt-1 font-semibold text-emerald-700';
+          annualSavingsEl.textContent = res.annualSavingsSummaryTemplate
+            .replace(
+              '{amount}',
+              formatCurrencyAmount(
+                calc.annualSavings.savingsAmount,
+                calc.annualSavings.currency,
+                locale,
+              ),
+            )
+            .replace('{percent}', formatPercent(calc.annualSavings.savingsPercent, locale));
+        }
+      }
+
+      // Web vs App Store gap
+      if (appStoreGapsEl) {
+        appStoreGapsEl.replaceChildren();
+        if (selectedPlatform === 'ios') {
+          appStoreGapsEl.appendChild(renderGapRow(res.iosLabel, calc.webVsAppStoreGap));
+        } else if (selectedPlatform === 'android') {
+          appStoreGapsEl.appendChild(renderGapRow(res.androidLabel, calc.webVsAppStoreGap));
+        } else {
+          appStoreGapsEl.appendChild(renderGapRow(res.iosLabel, calc.appStoreGaps.ios));
+          appStoreGapsEl.appendChild(renderGapRow(res.androidLabel, calc.appStoreGaps.android));
+        }
+      }
+
+      if (appStoreFallbackEl) {
+        const showFallback =
+          selectedPlatform !== 'web' &&
+          calc.priceSource === 'fx_converted' &&
+          calc.webVsAppStoreGap === null;
+        appStoreFallbackEl.classList.toggle('hidden', !showFallback);
+      }
+
+      // Applied optimal discounts
+      if (discountsBodyEl) {
+        discountsBodyEl.replaceChildren();
+        if (selectedEligibility === 'none') {
+          const p = document.createElement('p');
+          p.textContent = res.discountNoneSelected;
+          discountsBodyEl.appendChild(p);
+        } else if (calc.appliedDiscounts.length === 0) {
+          const p = document.createElement('p');
+          p.textContent = res.discountNoActiveMatch;
+          discountsBodyEl.appendChild(p);
+        } else {
+          const list = document.createElement('ul');
+          list.className = 'space-y-2';
+
+          for (const applied of calc.appliedDiscounts) {
+            const li = document.createElement('li');
+            li.className = 'rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5';
+
+            const top = document.createElement('div');
+            top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+            const title = document.createElement('span');
+            title.className = 'font-semibold text-emerald-950';
+            title.textContent = locale === 'ko' ? applied.titleKo : applied.titleEn;
+
+            const saving = document.createElement('span');
+            saving.className = 'font-bold text-emerald-800';
+            saving.textContent = res.discountAnnualSavingTemplate.replace(
+              '{amount}',
+              formatCurrencyAmount(applied.annualDiscountAmount, calc.currency, locale),
+            );
+
+            top.appendChild(title);
+            top.appendChild(saving);
+
+            const meta = document.createElement('div');
+            meta.className = 'mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]';
+
+            const stackBadge = document.createElement('span');
+            stackBadge.className = applied.stackable
+              ? 'inline-flex items-center rounded bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-800'
+              : 'inline-flex items-center rounded bg-indigo-100 px-1.5 py-0.5 font-semibold text-indigo-800';
+            stackBadge.textContent = applied.stackable
+              ? res.stackableBadge
+              : res.nonStackableBestBadge;
+            meta.appendChild(stackBadge);
+
+            const typeBadge = document.createElement('span');
+            typeBadge.className =
+              'inline-flex items-center rounded bg-white px-1.5 py-0.5 font-medium text-slate-700 ring-1 ring-inset ring-slate-200';
+            typeBadge.textContent = labels.discountTypes[applied.type];
+            meta.appendChild(typeBadge);
+
+            const expBadge = document.createElement('span');
+            expBadge.className = 'text-slate-600';
+            if (applied.expiresAt === null) {
+              expBadge.textContent = res.discountOngoing;
+            } else {
+              const daysLeft = getDaysUntilExpiration(
+                { expires_at: applied.expiresAt },
+                runtimeReferenceDate,
+              );
+              const dDay =
+                daysLeft === 0
+                  ? res.discountExpiresToday
+                  : daysLeft !== null && daysLeft > 0
+                    ? res.discountDaysLeftTemplate.replace('{days}', String(daysLeft))
+                    : '';
+              expBadge.textContent = `${res.discountExpiresPrefix} ${applied.expiresAt}${dDay ? ` (${dDay})` : ''}`;
+            }
+            meta.appendChild(expBadge);
+
+            li.appendChild(top);
+            li.appendChild(meta);
+            list.appendChild(li);
+          }
+
+          discountsBodyEl.appendChild(list);
+        }
+      }
+
+      if (discountsPendingNoteEl) {
+        if (pendingEligibleCount > 0) {
+          discountsPendingNoteEl.textContent = res.discountPendingEligibleTemplate.replace(
+            '{count}',
+            String(pendingEligibleCount),
+          );
+          discountsPendingNoteEl.classList.remove('hidden');
+        } else {
+          discountsPendingNoteEl.textContent = '';
+          discountsPendingNoteEl.classList.add('hidden');
+        }
+      }
+
+      if (detailLinkEl) {
+        detailLinkEl.href = `${toolDetailBase}/${tool.slug}`;
+      }
+      if (officialLinkEl) {
+        officialLinkEl.href = tool.source_url;
+      }
+    };
+
+    const selectTool = (slug: string, shouldScroll = false): void => {
+      const target = toolBySlug.get(slug);
+      if (!target) return;
+      selectedToolSlug = target.slug;
+      syncPlanOptions(target);
+      renderCalculation();
+      if (shouldScroll) {
+        document.getElementById('effective-cost-calculator')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }
+    };
+
+    // Wire events
+    for (const btn of toolButtons) {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.calcTool;
+        if (slug) selectTool(slug);
+      });
+    }
+
+    for (const btn of countryButtons) {
+      btn.addEventListener('click', () => {
+        const country = btn.dataset.calcCountry as RegionCode | undefined;
+        if (country) {
+          selectedCountry = country;
+          renderCalculation();
+        }
+      });
+    }
+
+    for (const btn of cycleButtons) {
+      btn.addEventListener('click', () => {
+        const cycle = btn.dataset.calcCycle as BillingCycle | undefined;
+        if (cycle) {
+          selectedCycle = cycle;
+          renderCalculation();
+        }
+      });
+    }
+
+    for (const btn of platformButtons) {
+      btn.addEventListener('click', () => {
+        const platform = btn.dataset.calcPlatform as Platform | undefined;
+        if (platform) {
+          selectedPlatform = platform;
+          renderCalculation();
+        }
+      });
+    }
+
+    planSelect?.addEventListener('change', () => {
+      selectedTierKey = planSelect.value;
+      renderCalculation();
+    });
+
+    eligibilitySelect?.addEventListener('change', () => {
+      selectedEligibility = eligibilitySelect.value as EligibilityOptionKey;
+      renderCalculation();
+    });
+
+    window.addEventListener('compare:select-tool', (event: Event) => {
+      const customEvent = event as CustomEvent<{ slug?: string }>;
+      if (customEvent.detail?.slug) {
+        selectTool(customEvent.detail.slug, true);
+      }
+    });
+
+    // Apply Home quiz query params if present
+    const parsedQuery = parseCompareQueryParams(
+      window.location.search,
+      tools.map((tool) => tool.slug),
+    );
+    if (parsedQuery.toolSlug) {
+      selectedToolSlug = parsedQuery.toolSlug;
+    }
+
+    const initialToolObj = toolBySlug.get(selectedToolSlug) ?? tools[0];
+    syncPlanOptions(initialToolObj);
+    renderCalculation();
+  }
+</script>

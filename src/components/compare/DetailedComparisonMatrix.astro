@@ -1,0 +1,1144 @@
+---
+import { REGIONS, getLocalizedPath, type CoreToolSlug, type Locale } from '../../i18n/common';
+import {
+  COMPARISON_AXES,
+  USE_CASE_HIGHLIGHT_MAP,
+  USE_CASE_TABS,
+  getCompareTranslations,
+  type ComparisonAxisKey,
+  type UseCaseTabKey,
+} from '../../i18n/compare';
+import { calculatePrice } from '../../lib/calculator';
+import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+import type { Discount } from '../../schemas/discount';
+import type { FxData, RegionCode } from '../../schemas/fx';
+import type { Tool } from '../../schemas/tool';
+import {
+  formatCurrencyAmount,
+  formatPercent,
+  formatSignedCurrencyDiff,
+  formatTokenCount,
+  selectRepresentativePlan,
+} from './compareHelpers';
+
+export interface Props {
+  locale: Locale;
+  tools: Tool[];
+  discounts: Discount[];
+  fx: FxData;
+  buildReferenceDate: string;
+}
+
+const { locale, tools, discounts, fx, buildReferenceDate } = Astro.props;
+const t = getCompareTranslations(locale);
+const defaultCountry: RegionCode = locale === 'ko' ? 'KR' : 'US';
+const discountsHref = getLocalizedPath('/discounts', locale);
+
+function getLocalizedText(en: string | null, ko: string | null): string | null {
+  return locale === 'ko' ? (ko ?? en) : (en ?? ko);
+}
+
+function getToolStrengthTags(slug: string): readonly string[] {
+  return t.matrix.toolStrengthTags[slug as CoreToolSlug] ?? [];
+}
+
+function getToolStrengthNote(slug: string): string | null {
+  return t.matrix.toolStrengthNotes[slug as CoreToolSlug] ?? null;
+}
+
+function getBoolLabel(val: boolean | null): { text: string; className: string } {
+  if (val === true) {
+    return {
+      text: t.matrix.status.yes,
+      className: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    };
+  }
+  if (val === false) {
+    return {
+      text: t.matrix.status.no,
+      className: 'bg-slate-100 text-slate-600 ring-slate-200',
+    };
+  }
+  return {
+    text: t.matrix.status.pending,
+    className: 'bg-amber-50 text-amber-800 ring-amber-200',
+  };
+}
+
+function getCancelRatingBadge(rating: 'easy' | 'moderate' | 'hard' | null): {
+  text: string;
+  className: string;
+} {
+  if (rating === 'easy') {
+    return {
+      text: t.matrix.cancelRefund.ratings.easy,
+      className: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    };
+  }
+  if (rating === 'moderate') {
+    return {
+      text: t.matrix.cancelRefund.ratings.moderate,
+      className: 'bg-sky-50 text-sky-700 ring-sky-200',
+    };
+  }
+  if (rating === 'hard') {
+    return {
+      text: t.matrix.cancelRefund.ratings.hard,
+      className: 'bg-rose-50 text-rose-700 ring-rose-200',
+    };
+  }
+  return {
+    text: t.matrix.status.pending,
+    className: 'bg-amber-50 text-amber-800 ring-amber-200',
+  };
+}
+
+const initialRowsData = tools.map((tool) => {
+  const repPlan = selectRepresentativePlan(tool);
+  const priceCalc = calculatePrice({
+    tool,
+    planId: repPlan.plan_id,
+    country: defaultCountry,
+    billingCycle: repPlan.billing_cycle,
+    platform: 'web',
+    eligibility: 'none',
+    discounts,
+    fx,
+    referenceDate: buildReferenceDate,
+  });
+
+  const activeDiscounts = filterDiscounts(discounts, {
+    referenceDate: buildReferenceDate,
+    region: defaultCountry,
+    toolSlug: tool.slug,
+    verifiedOnly: false,
+  });
+
+  return { tool, priceCalc, activeDiscounts };
+});
+
+const clientPayload = {
+  locale,
+  defaultCountry,
+  tools,
+  discounts,
+  fx,
+  discountsHref,
+  highlightMap: USE_CASE_HIGHLIGHT_MAP,
+  labels: {
+    tabNotes: Object.fromEntries(
+      USE_CASE_TABS.map((key) => [key, t.matrix.tabs[key].note]),
+    ) as Record<UseCaseTabKey, string>,
+    pending: t.matrix.status.pending,
+    pricing: t.matrix.pricing,
+    discounts: t.matrix.discounts,
+    discountTypes: t.matrix.discountTypes,
+  },
+};
+
+const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
+---
+
+<section id="comparison-matrix" class="scroll-mt-24 space-y-5" aria-labelledby="matrix-heading">
+  <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.matrix.eyebrow}
+      </p>
+      <h2 id="matrix-heading" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {t.matrix.heading}
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        {t.matrix.subheading}
+      </p>
+    </div>
+
+    <!-- Matrix Pricing Region Switcher -->
+    <div class="shrink-0">
+      <span class="block text-xs font-semibold text-slate-700">
+        {t.matrix.countrySwitcherLabel}
+      </span>
+      <div
+        class="mt-1.5 grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs"
+        role="group"
+        aria-label={t.matrix.countrySwitcherLabel}
+      >
+        {REGIONS.map((region) => {
+          const selected = region === defaultCountry;
+          return (
+            <button
+              type="button"
+              data-matrix-country={region}
+              aria-pressed={selected ? 'true' : 'false'}
+              class:list={[
+                'rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                selected
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
+              ]}
+            >
+              {region}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <!-- Use-case Recommendation Tabs -->
+  <div class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+    <div
+      class="flex flex-wrap gap-2"
+      role="tablist"
+      aria-label={t.matrix.tabsAriaLabel}
+    >
+      {USE_CASE_TABS.map((tabKey) => {
+        const selected = tabKey === 'all';
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`matrix-tab-${tabKey}`}
+            data-use-case-tab={tabKey}
+            aria-selected={selected ? 'true' : 'false'}
+            aria-controls="matrix-table-panel"
+            class:list={[
+              'rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+              selected
+                ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-slate-900',
+            ]}
+          >
+            {t.matrix.tabs[tabKey].label}
+          </button>
+        );
+      })}
+    </div>
+
+    <p id="matrix-active-tab-note" class="text-xs leading-relaxed text-slate-600" aria-live="polite">
+      {t.matrix.tabs.all.note}
+    </p>
+  </div>
+
+  <!-- Mobile Scroll Hint -->
+  <p class="flex items-center justify-end text-xs font-medium text-slate-500 md:hidden">
+    {t.matrix.mobileScrollHint}
+  </p>
+
+  <!-- 10-Axis Scrollable Matrix Table with Sticky First Column -->
+  <div
+    id="matrix-table-panel"
+    role="tabpanel"
+    aria-labelledby="matrix-tab-all"
+    class="overflow-x-auto touch-pan-x rounded-2xl border border-slate-200 bg-white shadow-xs"
+  >
+    <table class="min-w-[2350px] border-collapse text-left text-xs leading-relaxed text-slate-700">
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+          <th
+            scope="col"
+            class="sticky left-0 z-20 min-w-[164px] max-w-[196px] border-r border-slate-200 bg-slate-50 px-4 py-3.5 align-bottom text-xs font-bold tracking-wide text-slate-900 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] sm:min-w-[200px]"
+          >
+            {t.matrix.stickyToolHeader}
+          </th>
+          {COMPARISON_AXES.map((axisKey: ComparisonAxisKey) => (
+            <th
+              scope="col"
+              data-axis-header={axisKey}
+              class="min-w-[215px] max-w-[260px] border-r border-slate-100 bg-slate-50 px-4 py-3.5 align-top transition-colors last:border-r-0"
+            >
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs font-bold text-slate-900">
+                    {t.matrix.axes[axisKey].title}
+                  </span>
+                  <span
+                    data-axis-highlight-badge={axisKey}
+                    class="hidden shrink-0 rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-semibold text-white"
+                  >
+                    {t.matrix.highlightedAxisBadge}
+                  </span>
+                </div>
+                <span class="text-[11px] font-normal text-slate-500">
+                  {t.matrix.axes[axisKey].subtitle}
+                </span>
+                {axisKey === 'pricing' && (
+                  <span
+                    data-matrix-country-badge
+                    class="mt-0.5 inline-flex w-fit rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700"
+                  >
+                    {defaultCountry}
+                  </span>
+                )}
+              </div>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 bg-white">
+        {initialRowsData.map(({ tool, priceCalc, activeDiscounts }) => {
+          const detailUrl = getLocalizedPath(`/tools/${tool.slug}`, locale);
+          const freeSummary =
+            tool.free_limits.verification_status === 'verified'
+              ? getLocalizedText(tool.free_limits.summary_en, tool.free_limits.summary_ko)
+              : null;
+          const paidSummary =
+            tool.paid_limits.verification_status === 'verified'
+              ? getLocalizedText(tool.paid_limits.summary_en, tool.paid_limits.summary_ko)
+              : null;
+          const apiNote =
+            tool.api_breakeven_note.verification_status === 'verified'
+              ? getLocalizedText(tool.api_breakeven_note.summary_en, tool.api_breakeven_note.summary_ko)
+              : null;
+          const contextFree =
+            tool.context_window.verification_status === 'verified'
+              ? formatTokenCount(tool.context_window.free_tokens, locale)
+              : null;
+          const contextPaid =
+            tool.context_window.verification_status === 'verified'
+              ? formatTokenCount(tool.context_window.paid_tokens, locale)
+              : null;
+          const contextNotes =
+            tool.context_window.verification_status === 'verified'
+              ? getLocalizedText(tool.context_window.notes_en, tool.context_window.notes_ko)
+              : null;
+          const privacyNotes =
+            tool.privacy_opt_out.verification_status === 'verified'
+              ? getLocalizedText(tool.privacy_opt_out.notes_en, tool.privacy_opt_out.notes_ko)
+              : null;
+          const cancelNotes =
+            tool.cancel_refund_difficulty.verification_status === 'verified'
+              ? getLocalizedText(
+                  tool.cancel_refund_difficulty.notes_en,
+                  tool.cancel_refund_difficulty.notes_ko,
+                )
+              : null;
+          const cancelBadge = getCancelRatingBadge(
+            tool.cancel_refund_difficulty.verification_status === 'verified'
+              ? tool.cancel_refund_difficulty.rating
+              : null,
+          );
+          const verifiedPlans =
+            tool.verification_status === 'verified'
+              ? Array.from(
+                  new Set(
+                    tool.plans
+                      .filter(
+                        (plan) =>
+                          plan.plan_name.trim().toLowerCase() !== 'pending verification',
+                      )
+                      .map((plan) => plan.plan_name),
+                  ),
+                )
+              : [];
+          const strengthTags = getToolStrengthTags(tool.slug);
+          const strengthNote = getToolStrengthNote(tool.slug);
+
+          return (
+            <tr data-matrix-row={tool.slug} class="group transition-colors hover:bg-slate-50/70">
+              <!-- Sticky First Column: Tool Name & Quick Action -->
+              <th
+                scope="row"
+                data-matrix-sticky={tool.slug}
+                class="sticky left-0 z-10 min-w-[164px] max-w-[196px] border-r border-slate-200 bg-white px-4 py-4 align-top font-normal shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] transition-colors group-hover:bg-slate-50 sm:min-w-[200px]"
+              >
+                <div class="flex flex-col items-start gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <a
+                      href={detailUrl}
+                      class="text-sm font-bold text-slate-900 hover:text-indigo-700 hover:underline"
+                    >
+                      {tool.name}
+                    </a>
+                    <span
+                      class:list={[
+                        'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                        tool.verification_status === 'pending'
+                          ? 'bg-amber-50 text-amber-800 ring-amber-200'
+                          : 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+                      ]}
+                    >
+                      {tool.verification_status === 'pending'
+                        ? t.matrix.status.pending
+                        : t.matrix.status.verified}
+                    </span>
+                  </div>
+
+                  <span
+                    data-tool-highlight-badge={tool.slug}
+                    class="hidden items-center rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white"
+                  >
+                    {t.matrix.highlightedToolBadge}
+                  </span>
+
+                  {tool.monetization_type === 'affiliate' && (
+                    <span class="inline-flex items-center rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                      {t.matrix.affiliateBadge}
+                    </span>
+                  )}
+
+                  <p class="text-[11px] text-slate-500">
+                    {t.matrix.lastVerifiedPrefix}: {tool.last_verified}
+                  </p>
+
+                  <button
+                    type="button"
+                    data-load-calculator={tool.slug}
+                    class="mt-1 inline-flex w-full items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-semibold text-indigo-700 transition-colors hover:bg-indigo-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  >
+                    {t.matrix.loadInCalculatorCta}
+                  </button>
+
+                  <div class="flex items-center gap-2.5 pt-0.5 text-[11px]">
+                    <a href={detailUrl} class="font-medium text-slate-600 hover:text-indigo-700 hover:underline">
+                      {t.matrix.viewDetailsCta}
+                    </a>
+                    <a
+                      href={tool.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-medium text-slate-500 hover:text-indigo-700 hover:underline"
+                    >
+                      {t.matrix.officialSourceCta} ↗
+                    </a>
+                  </div>
+                </div>
+              </th>
+
+              <!-- ① Pricing & Billing -->
+              <td
+                data-axis-cell="pricing"
+                data-pricing-cell={tool.slug}
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                <div class="space-y-2">
+                  <div>
+                    <span class="block text-[11px] text-slate-500">
+                      {t.matrix.pricing.webPriceLabel}
+                    </span>
+                    {priceCalc.priceSource === 'unavailable' || priceCalc.effectiveMonthly === null ? (
+                      <span class="mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                        {t.matrix.status.pending}
+                      </span>
+                    ) : (
+                      <div class="mt-0.5 space-y-1">
+                        <p class="text-sm font-bold text-slate-900">
+                          {priceCalc.effectiveMonthly === 0
+                            ? t.matrix.pricing.freePrice
+                            : `${formatCurrencyAmount(priceCalc.effectiveMonthly, priceCalc.currency, locale)}${t.matrix.pricing.perMonthSuffix}`}
+                        </p>
+                        <div class="flex flex-wrap gap-1">
+                          <span
+                            class:list={[
+                              'inline-flex rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset',
+                              priceCalc.priceSource === 'official_local'
+                                ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                                : 'bg-sky-50 text-sky-700 ring-sky-200',
+                            ]}
+                          >
+                            {priceCalc.priceSource === 'official_local'
+                              ? t.matrix.pricing.officialLocal
+                              : t.matrix.pricing.fxConverted}
+                          </span>
+                          <span class="inline-flex rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                            {priceCalc.usStateTaxExcluded
+                              ? t.matrix.pricing.usStateTaxExcluded
+                              : priceCalc.vatIncludedInSource
+                                ? t.matrix.pricing.vatIncluded
+                                : t.matrix.pricing.vatExcluded}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <dl class="space-y-1 border-t border-slate-100 pt-2 text-[11px]">
+                    <div class="flex items-center justify-between gap-2">
+                      <dt class="text-slate-500">{t.matrix.pricing.iosGapLabel}</dt>
+                      <dd class="font-medium text-slate-700">
+                        {priceCalc.appStoreGaps.ios
+                          ? `${formatSignedCurrencyDiff(priceCalc.appStoreGaps.ios.monthlyDiffAmount, priceCalc.appStoreGaps.ios.currency, locale)} (${priceCalc.appStoreGaps.ios.diffPercent === null ? '—' : formatPercent(priceCalc.appStoreGaps.ios.diffPercent, locale, true)})`
+                          : t.matrix.pricing.notAvailable}
+                      </dd>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <dt class="text-slate-500">{t.matrix.pricing.androidGapLabel}</dt>
+                      <dd class="font-medium text-slate-700">
+                        {priceCalc.appStoreGaps.android
+                          ? `${formatSignedCurrencyDiff(priceCalc.appStoreGaps.android.monthlyDiffAmount, priceCalc.appStoreGaps.android.currency, locale)} (${priceCalc.appStoreGaps.android.diffPercent === null ? '—' : formatPercent(priceCalc.appStoreGaps.android.diffPercent, locale, true)})`
+                          : t.matrix.pricing.notAvailable}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </td>
+
+              <!-- ② Free Plan Limits -->
+              <td
+                data-axis-cell="freeLimits"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                {freeSummary || tool.free_limits.hard_cap_notes ? (
+                  <div class="space-y-1.5">
+                    {freeSummary && <p class="text-slate-800">{freeSummary}</p>}
+                    {tool.free_limits.hard_cap_notes && (
+                      <p class="text-[11px] text-slate-500">{tool.free_limits.hard_cap_notes}</p>
+                    )}
+                  </div>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.matrix.status.pending}
+                  </span>
+                )}
+              </td>
+
+              <!-- ③ Hidden Limits (5h / weekly / downgrade / API break-even) -->
+              <td
+                data-axis-cell="hiddenLimits"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                {paidSummary || tool.paid_limits.hidden_limit_notes || apiNote ? (
+                  <div class="space-y-1.5">
+                    {paidSummary && (
+                      <p>
+                        <span class="font-semibold text-slate-800">
+                          {t.matrix.hiddenLimits.paidLimitsLabel}:{' '}
+                        </span>
+                        {paidSummary}
+                      </p>
+                    )}
+                    {tool.paid_limits.hidden_limit_notes && (
+                      <p class="text-[11px] text-slate-600">
+                        <span class="font-semibold text-slate-700">
+                          {t.matrix.hiddenLimits.hiddenNotesLabel}:{' '}
+                        </span>
+                        {tool.paid_limits.hidden_limit_notes}
+                      </p>
+                    )}
+                    {apiNote && (
+                      <p class="border-t border-slate-100 pt-1 text-[11px] text-slate-600">
+                        <span class="font-semibold text-slate-700">
+                          {t.matrix.hiddenLimits.apiBreakevenLabel}:{' '}
+                        </span>
+                        {apiNote}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.matrix.status.pending}
+                  </span>
+                )}
+              </td>
+
+              <!-- ④ Model Access -->
+              <td
+                data-axis-cell="modelAccess"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                {verifiedPlans.length > 0 ? (
+                  <div class="space-y-1.5">
+                    <span class="block text-[11px] font-semibold text-slate-700">
+                      {t.matrix.modelAccess.verifiedPlansLabel}
+                    </span>
+                    <div class="flex flex-wrap gap-1">
+                      {verifiedPlans.map((planName) => (
+                        <span class="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800">
+                          {planName}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div class="space-y-1">
+                    <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                      {t.matrix.status.pending}
+                    </span>
+                    <p class="text-[11px] text-slate-500">{t.matrix.modelAccess.pendingPlansNote}</p>
+                  </div>
+                )}
+              </td>
+
+              <!-- ⑤ Use-Case Strengths -->
+              <td
+                data-axis-cell="useCaseStrengths"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                <div class="space-y-1.5">
+                  {strengthTags.length > 0 && (
+                    <div class="flex flex-wrap gap-1">
+                      {strengthTags.map((tag) => (
+                        <span class="inline-flex rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {strengthNote ? (
+                    <p class="text-[11px] text-slate-600">{strengthNote}</p>
+                  ) : (
+                    <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                      {t.matrix.status.pending}
+                    </span>
+                  )}
+                </div>
+              </td>
+
+              <!-- ⑥ Context & File Upload -->
+              <td
+                data-axis-cell="contextFiles"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                {contextFree || contextPaid || contextNotes ? (
+                  <div class="space-y-1">
+                    {contextFree && (
+                      <p>
+                        <span class="font-semibold text-slate-700">
+                          {t.matrix.context.freeTokensLabel}:{' '}
+                        </span>
+                        {contextFree} {t.matrix.context.tokensSuffix}
+                      </p>
+                    )}
+                    {contextPaid && (
+                      <p>
+                        <span class="font-semibold text-slate-700">
+                          {t.matrix.context.paidTokensLabel}:{' '}
+                        </span>
+                        {contextPaid} {t.matrix.context.tokensSuffix}
+                      </p>
+                    )}
+                    {contextNotes && <p class="text-[11px] text-slate-500">{contextNotes}</p>}
+                  </div>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.matrix.status.pending}
+                  </span>
+                )}
+              </td>
+
+              <!-- ⑦ Privacy (Opt-out & Org Options) -->
+              <td
+                data-axis-cell="privacy"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                {tool.privacy_opt_out.verification_status === 'verified' ? (
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span class="text-slate-600">{t.matrix.privacy.optOutAvailableLabel}</span>
+                      <span
+                        class:list={[
+                          'inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                          getBoolLabel(tool.privacy_opt_out.training_opt_out_available).className,
+                        ]}
+                      >
+                        {getBoolLabel(tool.privacy_opt_out.training_opt_out_available).text}
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span class="text-slate-600">{t.matrix.privacy.defaultOptInLabel}</span>
+                      <span
+                        class:list={[
+                          'inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                          getBoolLabel(tool.privacy_opt_out.default_opt_in).className,
+                        ]}
+                      >
+                        {getBoolLabel(tool.privacy_opt_out.default_opt_in).text}
+                      </span>
+                    </div>
+                    {privacyNotes && <p class="text-[11px] text-slate-500">{privacyNotes}</p>}
+                  </div>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.matrix.status.pending}
+                  </span>
+                )}
+              </td>
+
+              <!-- ⑧ Cancel & Refund Difficulty -->
+              <td
+                data-axis-cell="cancelRefund"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                <div class="space-y-1.5">
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                      cancelBadge.className,
+                    ]}
+                  >
+                    {cancelBadge.text}
+                  </span>
+                  {cancelNotes && <p class="text-[11px] text-slate-600">{cancelNotes}</p>}
+                </div>
+              </td>
+
+              <!-- ⑨ Localization (Korean, HWP, Corporate Card, Tax Invoice) -->
+              <td
+                data-axis-cell="localization"
+                class="border-r border-slate-100 px-4 py-4 align-top transition-colors"
+              >
+                <dl class="space-y-1 text-[11px]">
+                  {[
+                    { label: t.matrix.localization.koreanUi, value: tool.localization.korean_ui },
+                    { label: t.matrix.localization.hwpSupport, value: tool.localization.hwp_support },
+                    {
+                      label: t.matrix.localization.corporateCard,
+                      value: tool.localization.korean_corporate_card_support,
+                    },
+                    {
+                      label: t.matrix.localization.taxInvoice,
+                      value: tool.localization.korean_tax_invoice_available,
+                    },
+                  ].map((item) => {
+                    const badge = getBoolLabel(
+                      tool.localization.verification_status === 'verified' ? item.value : null,
+                    );
+                    return (
+                      <div class="flex items-center justify-between gap-2">
+                        <dt class="text-slate-600">{item.label}</dt>
+                        <dd>
+                          <span
+                            class:list={[
+                              'inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                              badge.className,
+                            ]}
+                          >
+                            {badge.text}
+                          </span>
+                        </dd>
+                      </div>
+                    );
+                  })}
+                  {tool.localization.verification_status === 'verified' &&
+                    tool.localization.korean_quality_note && (
+                      <p class="border-t border-slate-100 pt-1 text-[11px] text-slate-500">
+                        <span class="font-semibold text-slate-700">
+                          {t.matrix.localization.qualityNote}:{' '}
+                        </span>
+                        {tool.localization.korean_quality_note}
+                      </p>
+                    )}
+                </dl>
+              </td>
+
+              <!-- ⑩ Discount Summary -->
+              <td
+                data-axis-cell="discounts"
+                data-discount-cell={tool.slug}
+                class="px-4 py-4 align-top transition-colors"
+              >
+                <div class="space-y-1.5">
+                  {activeDiscounts.length === 0 ? (
+                    <p class="text-[11px] text-slate-500">{t.matrix.discounts.noActiveOffers}</p>
+                  ) : (
+                    <>
+                      <p class="font-semibold text-emerald-800">
+                        {t.matrix.discounts.activeCountTemplate.replace(
+                          '{count}',
+                          String(activeDiscounts.length),
+                        )}
+                      </p>
+                      <ul class="space-y-1 text-[11px]">
+                        {activeDiscounts.slice(0, 2).map((disc) => {
+                          const daysLeft = getDaysUntilExpiration(disc, buildReferenceDate);
+                          const dLabel =
+                            daysLeft === null
+                              ? t.matrix.discounts.ongoingLabel
+                              : daysLeft === 0
+                                ? t.matrix.discounts.expiresToday
+                                : t.matrix.discounts.daysLeftTemplate.replace(
+                                    '{days}',
+                                    String(daysLeft),
+                                  );
+                          return (
+                            <li class="rounded bg-emerald-50 px-2 py-1 text-emerald-900">
+                              <span class="font-semibold">{t.matrix.discountTypes[disc.type]}</span>
+                              {' · '}
+                              <span>{dLabel}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </>
+                  )}
+                  <a
+                    href={discountsHref}
+                    class="inline-flex text-[11px] font-semibold text-indigo-700 hover:underline"
+                  >
+                    {t.matrix.discounts.viewAllCta} →
+                  </a>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex flex-col gap-1.5 text-xs leading-relaxed text-slate-500">
+    <p>{t.matrix.footerMethodologyNote}</p>
+    <p>{t.matrix.vpnNotice}</p>
+  </div>
+
+  <script
+    type="application/json"
+    id="compare-matrix-payload"
+    set:html={safeJsonPayload}
+  />
+</section>
+
+<script>
+  import { calculatePrice } from '../../lib/calculator';
+  import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+  import type { Discount } from '../../schemas/discount';
+  import type { FxData, RegionCode } from '../../schemas/fx';
+  import type { Tool } from '../../schemas/tool';
+  import type {
+    ComparisonAxisKey,
+    CompareTranslations,
+    UseCaseTabKey,
+  } from '../../i18n/compare';
+  import {
+    formatCurrencyAmount,
+    formatPercent,
+    formatSignedCurrencyDiff,
+    getTodayIsoDate,
+    parseCompareQueryParams,
+    selectRepresentativePlan,
+  } from './compareHelpers';
+
+  interface MatrixPayload {
+    locale: 'en' | 'ko';
+    defaultCountry: RegionCode;
+    tools: Tool[];
+    discounts: Discount[];
+    fx: FxData;
+    discountsHref: string;
+    highlightMap: Record<UseCaseTabKey, { tools: string[]; axes: ComparisonAxisKey[] }>;
+    labels: {
+      tabNotes: Record<UseCaseTabKey, string>;
+      pending: string;
+      pricing: CompareTranslations['matrix']['pricing'];
+      discounts: CompareTranslations['matrix']['discounts'];
+      discountTypes: CompareTranslations['matrix']['discountTypes'];
+    };
+  }
+
+  const payloadEl = document.getElementById('compare-matrix-payload');
+  if (payloadEl?.textContent) {
+    const payload = JSON.parse(payloadEl.textContent) as MatrixPayload;
+    const { locale, tools, discounts, fx, highlightMap, labels, discountsHref } = payload;
+    const runtimeReferenceDate = getTodayIsoDate();
+
+    let activeCountry: RegionCode = payload.defaultCountry;
+    let activeTab: UseCaseTabKey = 'all';
+
+    const tabButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-use-case-tab]'),
+    );
+    const countryButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-matrix-country]'),
+    );
+    const tabNoteEl = document.getElementById('matrix-active-tab-note');
+    const tabPanelEl = document.getElementById('matrix-table-panel');
+    const countryBadges = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-matrix-country-badge]'),
+    );
+    const loadCalcButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-load-calculator]'),
+    );
+
+    const applyTabHighlight = (tab: UseCaseTabKey): void => {
+      activeTab = tab;
+      const config = highlightMap[tab];
+      const toolSet = new Set(config.tools);
+      const axisSet = new Set<ComparisonAxisKey>(config.axes);
+
+      for (const btn of tabButtons) {
+        const isSelected = btn.dataset.useCaseTab === tab;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.classList.toggle('border-indigo-600', isSelected);
+        btn.classList.toggle('bg-indigo-600', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('shadow-xs', isSelected);
+        btn.classList.toggle('border-slate-200', !isSelected);
+        btn.classList.toggle('bg-slate-50', !isSelected);
+        btn.classList.toggle('text-slate-700', !isSelected);
+      }
+
+      if (tabPanelEl) {
+        tabPanelEl.setAttribute('aria-labelledby', `matrix-tab-${tab}`);
+      }
+
+      if (tabNoteEl) {
+        tabNoteEl.textContent = labels.tabNotes[tab];
+      }
+
+      // Highlight tool rows & sticky header cells
+      const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-matrix-row]'));
+      for (const row of rows) {
+        const slug = row.dataset.matrixRow ?? '';
+        const isToolHighlighted = toolSet.has(slug);
+        row.classList.toggle('bg-indigo-50/40', isToolHighlighted);
+
+        const sticky = row.querySelector<HTMLElement>('[data-matrix-sticky]');
+        if (sticky) {
+          sticky.classList.toggle('bg-indigo-50', isToolHighlighted);
+          sticky.classList.toggle('bg-white', !isToolHighlighted);
+        }
+
+        const badge = row.querySelector<HTMLElement>('[data-tool-highlight-badge]');
+        if (badge) {
+          badge.classList.toggle('hidden', !isToolHighlighted);
+          badge.classList.toggle('inline-flex', isToolHighlighted);
+        }
+      }
+
+      // Highlight axis column headers and cells
+      const axisHeaders = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-axis-header]'),
+      );
+      for (const header of axisHeaders) {
+        const axis = header.dataset.axisHeader as ComparisonAxisKey;
+        const isAxisHighlighted = axisSet.has(axis);
+        header.classList.toggle('bg-indigo-50', isAxisHighlighted);
+        header.classList.toggle('bg-slate-50', !isAxisHighlighted);
+        const badge = header.querySelector<HTMLElement>('[data-axis-highlight-badge]');
+        if (badge) {
+          badge.classList.toggle('hidden', !isAxisHighlighted);
+          badge.classList.toggle('inline-flex', isAxisHighlighted);
+        }
+      }
+
+      const axisCells = Array.from(document.querySelectorAll<HTMLElement>('[data-axis-cell]'));
+      for (const cell of axisCells) {
+        const axis = cell.dataset.axisCell as ComparisonAxisKey;
+        cell.classList.toggle('bg-indigo-50/25', axisSet.has(axis));
+      }
+    };
+
+    const renderDynamicCellsForRegion = (country: RegionCode): void => {
+      activeCountry = country;
+
+      for (const btn of countryButtons) {
+        const isSelected = btn.dataset.matrixCountry === country;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.classList.toggle('bg-indigo-600', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('shadow-xs', isSelected);
+        btn.classList.toggle('text-slate-700', !isSelected);
+        btn.classList.toggle('hover:bg-slate-100', !isSelected);
+      }
+
+      for (const badge of countryBadges) {
+        badge.textContent = country;
+      }
+
+      for (const tool of tools) {
+        // Axis ① Pricing & Billing via Stage 3 calculatePrice
+        const pricingCell = document.querySelector<HTMLElement>(
+          `[data-pricing-cell="${tool.slug}"]`,
+        );
+        if (pricingCell) {
+          const repPlan = selectRepresentativePlan(tool);
+          const calc = calculatePrice({
+            tool,
+            planId: repPlan.plan_id,
+            country,
+            billingCycle: repPlan.billing_cycle,
+            platform: 'web',
+            eligibility: 'none',
+            discounts,
+            fx,
+            referenceDate: runtimeReferenceDate,
+          });
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'space-y-2';
+
+          const priceBlock = document.createElement('div');
+          const priceLabel = document.createElement('span');
+          priceLabel.className = 'block text-[11px] text-slate-500';
+          priceLabel.textContent = labels.pricing.webPriceLabel;
+          priceBlock.appendChild(priceLabel);
+
+          if (calc.priceSource === 'unavailable' || calc.effectiveMonthly === null) {
+            const pendingBadge = document.createElement('span');
+            pendingBadge.className =
+              'mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200';
+            pendingBadge.textContent = labels.pending;
+            priceBlock.appendChild(pendingBadge);
+          } else {
+            const valueWrap = document.createElement('div');
+            valueWrap.className = 'mt-0.5 space-y-1';
+
+            const amountP = document.createElement('p');
+            amountP.className = 'text-sm font-bold text-slate-900';
+            amountP.textContent =
+              calc.effectiveMonthly === 0
+                ? labels.pricing.freePrice
+                : `${formatCurrencyAmount(calc.effectiveMonthly, calc.currency, locale)}${labels.pricing.perMonthSuffix}`;
+            valueWrap.appendChild(amountP);
+
+            const badgesDiv = document.createElement('div');
+            badgesDiv.className = 'flex flex-wrap gap-1';
+
+            const sourceSpan = document.createElement('span');
+            sourceSpan.className =
+              calc.priceSource === 'official_local'
+                ? 'inline-flex rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200'
+                : 'inline-flex rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 ring-1 ring-inset ring-sky-200';
+            sourceSpan.textContent =
+              calc.priceSource === 'official_local'
+                ? labels.pricing.officialLocal
+                : labels.pricing.fxConverted;
+            badgesDiv.appendChild(sourceSpan);
+
+            const vatSpan = document.createElement('span');
+            vatSpan.className =
+              'inline-flex rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600';
+            vatSpan.textContent = calc.usStateTaxExcluded
+              ? labels.pricing.usStateTaxExcluded
+              : calc.vatIncludedInSource
+                ? labels.pricing.vatIncluded
+                : labels.pricing.vatExcluded;
+            badgesDiv.appendChild(vatSpan);
+
+            valueWrap.appendChild(badgesDiv);
+            priceBlock.appendChild(valueWrap);
+          }
+
+          wrapper.appendChild(priceBlock);
+
+          const dl = document.createElement('dl');
+          dl.className = 'space-y-1 border-t border-slate-100 pt-2 text-[11px]';
+
+          const appendGapRow = (labelText: string, gap: typeof calc.appStoreGaps.ios): void => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2';
+            const dt = document.createElement('dt');
+            dt.className = 'text-slate-500';
+            dt.textContent = labelText;
+            const dd = document.createElement('dd');
+            dd.className = 'font-medium text-slate-700';
+            if (gap) {
+              const pct =
+                gap.diffPercent === null ? '—' : formatPercent(gap.diffPercent, locale, true);
+              dd.textContent = `${formatSignedCurrencyDiff(gap.monthlyDiffAmount, gap.currency, locale)} (${pct})`;
+            } else {
+              dd.textContent = labels.pricing.notAvailable;
+            }
+            row.appendChild(dt);
+            row.appendChild(dd);
+            dl.appendChild(row);
+          };
+
+          appendGapRow(labels.pricing.iosGapLabel, calc.appStoreGaps.ios);
+          appendGapRow(labels.pricing.androidGapLabel, calc.appStoreGaps.android);
+          wrapper.appendChild(dl);
+
+          pricingCell.replaceChildren(wrapper);
+        }
+
+        // Axis ⑩ Discounts via Stage 3 filterDiscounts using runtime browser date
+        const discountCell = document.querySelector<HTMLElement>(
+          `[data-discount-cell="${tool.slug}"]`,
+        );
+        if (discountCell) {
+          const activeDiscounts = filterDiscounts(discounts, {
+            referenceDate: runtimeReferenceDate,
+            region: country,
+            toolSlug: tool.slug,
+          });
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'space-y-1.5';
+
+          if (activeDiscounts.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'text-[11px] text-slate-500';
+            p.textContent = labels.discounts.noActiveOffers;
+            wrapper.appendChild(p);
+          } else {
+            const countP = document.createElement('p');
+            countP.className = 'font-semibold text-emerald-800';
+            countP.textContent = labels.discounts.activeCountTemplate.replace(
+              '{count}',
+              String(activeDiscounts.length),
+            );
+            wrapper.appendChild(countP);
+
+            const ul = document.createElement('ul');
+            ul.className = 'space-y-1 text-[11px]';
+            for (const disc of activeDiscounts.slice(0, 2)) {
+              const li = document.createElement('li');
+              li.className = 'rounded bg-emerald-50 px-2 py-1 text-emerald-900';
+              const daysLeft = getDaysUntilExpiration(disc, runtimeReferenceDate);
+              const dLabel =
+                daysLeft === null
+                  ? labels.discounts.ongoingLabel
+                  : daysLeft === 0
+                    ? labels.discounts.expiresToday
+                    : labels.discounts.daysLeftTemplate.replace('{days}', String(daysLeft));
+              const strong = document.createElement('span');
+              strong.className = 'font-semibold';
+              strong.textContent = labels.discountTypes[disc.type];
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(` · ${dLabel}`));
+              ul.appendChild(li);
+            }
+            wrapper.appendChild(ul);
+          }
+
+          const link = document.createElement('a');
+          link.href = discountsHref;
+          link.className = 'inline-flex text-[11px] font-semibold text-indigo-700 hover:underline';
+          link.textContent = `${labels.discounts.viewAllCta} →`;
+          wrapper.appendChild(link);
+
+          discountCell.replaceChildren(wrapper);
+        }
+      }
+    };
+
+    for (const btn of tabButtons) {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.useCaseTab as UseCaseTabKey | undefined;
+        if (tab) {
+          applyTabHighlight(tab);
+        }
+      });
+    }
+
+    for (const btn of countryButtons) {
+      btn.addEventListener('click', () => {
+        const country = btn.dataset.matrixCountry as RegionCode | undefined;
+        if (country) {
+          renderDynamicCellsForRegion(country);
+        }
+      });
+    }
+
+    for (const btn of loadCalcButtons) {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.loadCalculator;
+        if (slug) {
+          window.dispatchEvent(new CustomEvent('compare:select-tool', { detail: { slug } }));
+        }
+      });
+    }
+
+    // Apply Home quiz query params if present
+    const parsedQuery = parseCompareQueryParams(
+      window.location.search,
+      tools.map((tool) => tool.slug),
+    );
+    if (parsedQuery.tab) {
+      activeTab = parsedQuery.tab;
+    }
+
+    applyTabHighlight(activeTab);
+    renderDynamicCellsForRegion(activeCountry);
+  }
+</script>
