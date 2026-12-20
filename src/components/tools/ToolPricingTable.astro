@@ -1,0 +1,282 @@
+---
+import { getCommonTranslations, REGIONS, type Locale } from '../../i18n/common';
+import { getToolsTranslations } from '../../i18n/tools';
+import type { FxData, RegionCode } from '../../schemas/fx';
+import type { OfficialLocalPriceEntry, Tool } from '../../schemas/tool';
+import { buildToolPlanPricingMatrix, formatCurrencyAmount } from './toolHelpers';
+
+export interface Props {
+  locale: Locale;
+  tool: Tool;
+  fx: FxData;
+  buildReferenceDate: string;
+}
+
+const { locale, tool, fx, buildReferenceDate } = Astro.props;
+const t = getToolsTranslations(locale);
+const common = getCommonTranslations(locale);
+
+const defaultRegion: RegionCode = locale === 'ko' ? 'KR' : 'US';
+const matrix = buildToolPlanPricingMatrix(tool, fx, buildReferenceDate);
+
+function getVatMeta(
+  vatIncluded: boolean | null,
+  isUs: boolean,
+): { label: string; tone: string } {
+  if (vatIncluded === true) {
+    return {
+      label: t.pricing.badges.vatIncluded,
+      tone: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    };
+  }
+  if (vatIncluded === false) {
+    return {
+      label: isUs ? t.pricing.badges.usStateTaxExcluded : t.pricing.badges.vatExcluded,
+      tone: 'bg-slate-100 text-slate-700 ring-slate-200',
+    };
+  }
+  return {
+    label: t.pricing.badges.vatPending,
+    tone: 'bg-amber-50 text-amber-800 ring-amber-200',
+  };
+}
+
+function renderEntryMeta(entry: OfficialLocalPriceEntry | null, region: RegionCode) {
+  if (!entry || entry.amount === null) {
+    return null;
+  }
+  return {
+    formatted: formatCurrencyAmount(entry.amount, entry.currency, locale),
+    vat: getVatMeta(entry.vat_included, region === 'US'),
+  };
+}
+---
+
+<section
+  id="tool-pricing"
+  class="space-y-6"
+  aria-labelledby="tool-pricing-heading"
+  data-tool-pricing
+>
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="space-y-2">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.pricing.eyebrow}
+      </p>
+      <h2
+        id="tool-pricing-heading"
+        class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+      >
+        {t.pricing.heading}
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        {t.pricing.subheading}
+      </p>
+    </div>
+
+    <div
+      role="tablist"
+      aria-label={t.pricing.regionSwitcherLabel}
+      class="flex shrink-0 flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1"
+    >
+      {REGIONS.map((region) => {
+        const isDefault = region === defaultRegion;
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`tool-region-tab-${region}`}
+            aria-selected={isDefault ? 'true' : 'false'}
+            aria-controls={`tool-region-panel-${region}`}
+            data-tool-region-tab={region}
+            class:list={[
+              'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+              isDefault
+                ? 'bg-white text-indigo-700 shadow-xs ring-1 ring-slate-200'
+                : 'text-slate-600 hover:text-slate-900',
+            ]}
+          >
+            {common.regions[region].label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  {REGIONS.map((region) => {
+    const isDefault = region === defaultRegion;
+    const rows = matrix[region];
+    return (
+      <div
+        id={`tool-region-panel-${region}`}
+        role="tabpanel"
+        aria-labelledby={`tool-region-tab-${region}`}
+        data-tool-region-panel={region}
+        class:list={[
+          'overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs',
+          isDefault ? '' : 'hidden',
+        ]}
+      >
+        <div class="overflow-x-auto">
+          <table
+            aria-label={t.pricing.tableAriaLabel}
+            class="min-w-full divide-y divide-slate-200 text-left text-sm"
+          >
+            <thead class="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 sm:px-5">{t.pricing.columns.plan}</th>
+                <th scope="col" class="px-4 py-3.5 whitespace-nowrap">{t.pricing.columns.cycle}</th>
+                <th scope="col" class="px-4 py-3.5 whitespace-nowrap">{t.pricing.columns.web}</th>
+                <th scope="col" class="px-4 py-3.5 whitespace-nowrap">{t.pricing.columns.ios}</th>
+                <th scope="col" class="px-4 py-3.5 whitespace-nowrap">{t.pricing.columns.android}</th>
+                <th scope="col" class="px-4 py-3.5 whitespace-nowrap">{t.pricing.columns.fxEstimateWeb}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              {rows.map((row) => {
+                const webMeta = renderEntryMeta(row.officialWeb, region);
+                const iosMeta = renderEntryMeta(row.officialIos, region);
+                const androidMeta = renderEntryMeta(row.officialAndroid, region);
+                return (
+                  <tr class="align-top transition-colors hover:bg-slate-50/70">
+                    <td class="px-4 py-4 font-bold text-slate-900 sm:px-5">
+                      {row.planName}
+                    </td>
+                    <td class="px-4 py-4 whitespace-nowrap text-xs font-medium text-slate-700">
+                      {t.pricing.cycles[row.billingCycle]}
+                    </td>
+
+                    {[webMeta, iosMeta, androidMeta].map((meta) => (
+                      <td class="px-4 py-4 whitespace-nowrap">
+                        {meta ? (
+                          <div class="space-y-1">
+                            <div class="font-bold text-slate-900 tabular-nums">
+                              {meta.formatted}
+                            </div>
+                            <div class="flex flex-wrap gap-1">
+                              <span class="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                                {t.pricing.badges.officialLocal}
+                              </span>
+                              <span
+                                class:list={[
+                                  'rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                                  meta.vat.tone,
+                                ]}
+                              >
+                                {meta.vat.label}
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                            {t.pricing.badges.pending}
+                          </span>
+                        )}
+                      </td>
+                    ))}
+
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      {webMeta ? (
+                        <span class="text-xs font-medium text-slate-500">
+                          {t.pricing.badges.officialUsed}
+                        </span>
+                      ) : row.fxEstimateWeb ? (
+                        <div class="space-y-1">
+                          <div class="font-semibold text-slate-800 tabular-nums">
+                            {formatCurrencyAmount(
+                              row.fxEstimateWeb.amount,
+                              row.fxEstimateWeb.currency,
+                              locale,
+                            )}
+                          </div>
+                          <div class="flex flex-wrap gap-1">
+                            <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">
+                              {t.pricing.badges.fxEstimate}
+                            </span>
+                            {(() => {
+                              const fxVat = getVatMeta(
+                                row.fxEstimateWeb.vatIncludedInSource,
+                                row.fxEstimateWeb.usStateTaxExcluded,
+                              );
+                              return (
+                                <span
+                                  class:list={[
+                                    'rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                                    fxVat.tone,
+                                  ]}
+                                >
+                                  {fxVat.label}
+                                </span>
+                              );
+                            })()}
+                          </div>
+                          {row.fxEstimateWeb.appliedFxRate !== null && (
+                            <p class="text-[10px] text-slate-500">
+                              {t.pricing.fxRateTemplate
+                                .replace('{rate}', String(row.fxEstimateWeb.appliedFxRate))
+                                .replace('{currency}', row.fxEstimateWeb.currency)
+                                .replace('{updatedAt}', row.fxEstimateWeb.fxUpdatedAt)}
+                            </p>
+                          )}
+                        </div>
+                      ) : (
+                        <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                          {t.pricing.badges.pending}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  })}
+
+  <div
+    role="note"
+    data-vpn-neutral-notice
+    class="rounded-2xl border border-slate-300 bg-slate-50 px-5 py-4 text-xs leading-relaxed text-slate-700"
+  >
+    <p class="font-bold text-slate-900">{t.pricing.vpnNoticeTitle}</p>
+    <p class="mt-1">{t.pricing.vpnNoticeBody}</p>
+  </div>
+</section>
+
+<script>
+  const pricingRoot = document.querySelector<HTMLElement>('[data-tool-pricing]');
+  if (pricingRoot) {
+    const tabs = Array.from(
+      pricingRoot.querySelectorAll<HTMLButtonElement>('[data-tool-region-tab]'),
+    );
+    const panels = Array.from(
+      pricingRoot.querySelectorAll<HTMLElement>('[data-tool-region-panel]'),
+    );
+
+    const activateRegion = (region: string): void => {
+      for (const tab of tabs) {
+        const active = tab.dataset.toolRegionTab === region;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-white', active);
+        tab.classList.toggle('text-indigo-700', active);
+        tab.classList.toggle('shadow-xs', active);
+        tab.classList.toggle('ring-1', active);
+        tab.classList.toggle('ring-slate-200', active);
+        tab.classList.toggle('text-slate-600', !active);
+      }
+      for (const panel of panels) {
+        const active = panel.dataset.toolRegionPanel === region;
+        panel.classList.toggle('hidden', !active);
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        const region = tab.dataset.toolRegionTab;
+        if (region) activateRegion(region);
+      });
+    }
+  }
+</script>

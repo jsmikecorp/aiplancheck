@@ -1,0 +1,114 @@
+---
+import type { Locale } from '../../i18n/common';
+import { getToolsTranslations } from '../../i18n/tools';
+import type { Tool } from '../../schemas/tool';
+
+export interface Props {
+  locale: Locale;
+  tool: Tool;
+}
+
+const { locale, tool } = Astro.props;
+const t = getToolsTranslations(locale);
+
+const freeSummary = locale === 'ko' ? tool.free_limits.summary_ko : tool.free_limits.summary_en;
+const paidSummary = locale === 'ko' ? tool.paid_limits.summary_ko : tool.paid_limits.summary_en;
+const apiSummary =
+  locale === 'ko' ? tool.api_breakeven_note.summary_ko : tool.api_breakeven_note.summary_en;
+
+const badgeClass = (status: 'verified' | 'pending') =>
+  status === 'verified'
+    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+    : 'bg-amber-50 text-amber-800 ring-amber-200';
+---
+
+<section id="tool-limits" class="space-y-6" aria-labelledby="tool-limits-heading">
+  <div class="space-y-2">
+    <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+      {t.limits.eyebrow}
+    </p>
+    <h2
+      id="tool-limits-heading"
+      class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+    >
+      {t.limits.heading}
+    </h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+      {t.limits.subheading}
+    </p>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    <!-- Free Limits -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.limits.freeTitle}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            badgeClass(tool.free_limits.verification_status),
+          ]}
+        >
+          {tool.free_limits.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-slate-700">
+        {freeSummary ?? t.limits.pendingText}
+      </p>
+      {tool.free_limits.hard_cap_notes && (
+        <div class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
+          <p class="font-semibold text-slate-700">{t.limits.freeHardCapLabel}</p>
+          <p class="mt-1 leading-relaxed">{tool.free_limits.hard_cap_notes}</p>
+        </div>
+      )}
+    </article>
+
+    <!-- Paid & Hidden Limits -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.limits.paidTitle}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            badgeClass(tool.paid_limits.verification_status),
+          ]}
+        >
+          {tool.paid_limits.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-slate-700">
+        {paidSummary ?? t.limits.pendingText}
+      </p>
+      {tool.paid_limits.hidden_limit_notes && (
+        <div class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
+          <p class="font-semibold text-slate-700">{t.limits.paidHiddenNoteLabel}</p>
+          <p class="mt-1 leading-relaxed">{tool.paid_limits.hidden_limit_notes}</p>
+        </div>
+      )}
+    </article>
+
+    <!-- API Break-even Note -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.limits.apiBreakevenTitle}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            badgeClass(tool.api_breakeven_note.verification_status),
+          ]}
+        >
+          {tool.api_breakeven_note.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-slate-700">
+        {apiSummary ?? t.limits.pendingText}
+      </p>
+    </article>
+  </div>
+</section>

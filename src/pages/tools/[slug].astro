@@ -1,0 +1,31 @@
+---
+import ToolDetailPage from '../../components/tools/ToolDetailPage.astro';
+import { getToolsTranslations } from '../../i18n/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTools } from '../../lib/data';
+import type { Tool } from '../../schemas/tool';
+
+export function getStaticPaths() {
+  return getTools().map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+export interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const t = getToolsTranslations('en');
+---
+
+<BaseLayout
+  title={t.meta.titleTemplate(tool.name)}
+  description={t.meta.descriptionTemplate(tool.name)}
+  locale="en"
+  enPath={`/tools/${tool.slug}`}
+  koPath={`/ko/tools/${tool.slug}`}
+>
+  <ToolDetailPage locale="en" tool={tool} />
+</BaseLayout>

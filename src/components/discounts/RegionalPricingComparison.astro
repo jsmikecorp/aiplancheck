@@ -1,0 +1,219 @@
+---
+import { getLocalizedPath, REGIONS, type Locale } from '../../i18n/common';
+import { getDiscountsTranslations } from '../../i18n/discounts';
+import type { FxData } from '../../schemas/fx';
+import type { Tool } from '../../schemas/tool';
+import { buildRegionalPricingRows, formatCurrencyAmount } from './discountHelpers';
+
+export interface Props {
+  locale: Locale;
+  tools: Tool[];
+  fx: FxData;
+  buildReferenceDate: string;
+}
+
+const { locale, tools, fx, buildReferenceDate } = Astro.props;
+const t = getDiscountsTranslations(locale);
+const rows = buildRegionalPricingRows(tools, fx, buildReferenceDate);
+
+function getVatBadge(
+  vatIncluded: boolean | null,
+  isUs: boolean,
+): { label: string; tone: string } {
+  if (vatIncluded === true) {
+    return {
+      label: t.regionalSection.badges.vatIncluded,
+      tone: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    };
+  }
+  if (vatIncluded === false) {
+    return {
+      label: isUs
+        ? t.regionalSection.badges.usStateTaxExcluded
+        : t.regionalSection.badges.vatExcluded,
+      tone: 'bg-slate-100 text-slate-700 ring-slate-200',
+    };
+  }
+  return {
+    label: t.regionalSection.badges.vatPending,
+    tone: 'bg-amber-50 text-amber-800 ring-amber-200',
+  };
+}
+---
+
+<section
+  id="regional-pricing"
+  class="space-y-6"
+  aria-labelledby="regional-pricing-heading"
+>
+  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <div class="space-y-2">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.regionalSection.eyebrow}
+      </p>
+      <h2
+        id="regional-pricing-heading"
+        class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+      >
+        {t.regionalSection.heading}
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        {t.regionalSection.subheading}
+      </p>
+    </div>
+
+    <span class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+      {t.regionalSection.fxUpdatedPrefix}:{' '}
+      <time datetime={fx.updated_at} class="font-semibold text-slate-900">
+        {fx.updated_at}
+      </time>
+    </span>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <div class="overflow-x-auto">
+      <table
+        aria-label={t.regionalSection.tableAriaLabel}
+        class="min-w-full divide-y divide-slate-200 text-left text-sm"
+      >
+        <thead class="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+          <tr>
+            <th scope="col" class="px-4 py-3.5 sm:px-5">
+              {t.regionalSection.columns.service}
+            </th>
+            <th scope="col" class="px-4 py-3.5">
+              {t.regionalSection.columns.plan}
+            </th>
+            {REGIONS.map((region) => (
+              <th scope="col" class="px-4 py-3.5 whitespace-nowrap">
+                {t.regionalSection.columns.regions[region]}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 bg-white">
+          {rows.map((row) => {
+            const toolHref = getLocalizedPath(`/tools/${row.toolSlug}`, locale);
+            return (
+              <tr class="align-top transition-colors hover:bg-slate-50/70">
+                <td class="px-4 py-4 whitespace-nowrap sm:px-5">
+                  <div class="flex flex-col gap-1">
+                    <a
+                      href={toolHref}
+                      class="font-bold text-slate-900 hover:text-indigo-700 hover:underline"
+                    >
+                      {row.toolName}
+                    </a>
+                    <a
+                      href={toolHref}
+                      class="text-[11px] font-medium text-indigo-700 hover:underline"
+                    >
+                      {t.regionalSection.viewToolDetailsCta} →
+                    </a>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-xs text-slate-700">
+                  <span class="font-medium">{row.planName}</span>
+                </td>
+                {REGIONS.map((region) => {
+                  const cell = row.cells[region];
+                  const isUs = region === 'US';
+
+                  if (cell.officialWeb && cell.officialWeb.amount !== null) {
+                    const vat = getVatBadge(cell.officialWeb.vat_included, isUs);
+                    return (
+                      <td class="px-4 py-4 whitespace-nowrap">
+                        <div class="space-y-1.5">
+                          <div class="font-bold text-slate-900 tabular-nums">
+                            {formatCurrencyAmount(
+                              cell.officialWeb.amount,
+                              cell.officialWeb.currency,
+                              locale,
+                            )}
+                          </div>
+                          <div class="flex flex-wrap gap-1">
+                            <span class="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                              {t.regionalSection.badges.officialLocal}
+                            </span>
+                            <span
+                              class:list={[
+                                'rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                                vat.tone,
+                              ]}
+                            >
+                              {vat.label}
+                            </span>
+                          </div>
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  if (cell.fxFallbackWeb) {
+                    const vat = getVatBadge(
+                      cell.fxFallbackWeb.vatIncludedInSource,
+                      cell.fxFallbackWeb.usStateTaxExcluded,
+                    );
+                    return (
+                      <td class="px-4 py-4 whitespace-nowrap">
+                        <div class="space-y-1.5">
+                          <div class="text-xs font-semibold text-slate-500">
+                            {t.regionalSection.badges.pending}
+                          </div>
+                          <div class="text-xs font-medium text-slate-700 tabular-nums">
+                            {t.regionalSection.fxNoteLabel}{' '}
+                            {formatCurrencyAmount(
+                              cell.fxFallbackWeb.amount,
+                              cell.fxFallbackWeb.currency,
+                              locale,
+                            )}
+                          </div>
+                          <div class="flex flex-wrap gap-1">
+                            <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">
+                              {t.regionalSection.badges.fxEstimate}
+                            </span>
+                            <span
+                              class:list={[
+                                'rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                                vat.tone,
+                              ]}
+                            >
+                              {vat.label}
+                            </span>
+                          </div>
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  return (
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      <div class="space-y-1">
+                        <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                          {t.regionalSection.badges.pending}
+                        </span>
+                        <p class="text-[11px] text-slate-500">
+                          {t.regionalSection.badges.vatPending}
+                        </p>
+                      </div>
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mandatory neutral VPN / Terms-of-Service notice -->
+  <div
+    role="note"
+    data-vpn-neutral-notice
+    class="rounded-2xl border border-slate-300 bg-slate-50 px-5 py-4 text-xs leading-relaxed text-slate-700"
+  >
+    <p class="font-bold text-slate-900">{t.regionalSection.vpnNoticeTitle}</p>
+    <p class="mt-1">{t.regionalSection.vpnNoticeBody}</p>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import { serializeJsonLd, type AllowedJsonLdSchema } from './jsonLdHelpers';
+
+export interface Props {
+  schema: AllowedJsonLdSchema | readonly AllowedJsonLdSchema[];
+}
+
+const { schema } = Astro.props;
+const schemas = Array.isArray(schema) ? schema : [schema];
+const serializedItems = schemas.map((item) => serializeJsonLd(item));
+---
+
+{serializedItems.map((json) => (
+  <script type="application/ld+json" set:html={json} />
+))}

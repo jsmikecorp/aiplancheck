@@ -1,0 +1,250 @@
+---
+import { getLocalizedPath, type Locale } from '../../i18n/common';
+import { getToolsTranslations } from '../../i18n/tools';
+import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+import type { Discount } from '../../schemas/discount';
+import type { Tool } from '../../schemas/tool';
+import { formatDiscountBadgeValue } from '../discounts/discountHelpers';
+
+export interface Props {
+  locale: Locale;
+  tool: Tool;
+  discounts: Discount[];
+  buildReferenceDate: string;
+}
+
+const { locale, tool, discounts, buildReferenceDate } = Astro.props;
+const t = getToolsTranslations(locale);
+const discountsHref = getLocalizedPath('/discounts', locale);
+
+const toolDiscounts = filterDiscounts(discounts, {
+  referenceDate: buildReferenceDate,
+  toolSlug: tool.slug,
+});
+
+function getExpiryMeta(discount: Discount): { label: string; urgent: boolean } {
+  const days = getDaysUntilExpiration(discount, buildReferenceDate);
+  if (days === null) return { label: t.discounts.card.ongoingLabel, urgent: false };
+  if (days === 0) return { label: t.discounts.card.expiresTodayLabel, urgent: true };
+  return {
+    label: t.discounts.card.daysLeftTemplate.replace('{days}', String(days)),
+    urgent: days <= 7,
+  };
+}
+---
+
+<section
+  id="tool-discounts"
+  class="space-y-6"
+  aria-labelledby="tool-discounts-heading"
+  data-tool-discounts
+  data-tool-name={tool.name}
+  data-empty-desc-template={t.discounts.emptyDescriptionTemplate}
+  data-expired-hidden-template={t.discounts.expiredHiddenTemplate}
+>
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="space-y-2">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.discounts.eyebrow}
+      </p>
+      <h2
+        id="tool-discounts-heading"
+        class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+      >
+        {t.discounts.heading}
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+        {t.discounts.subheading}
+      </p>
+    </div>
+
+    <a
+      href={discountsHref}
+      class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline"
+    >
+      {t.discounts.viewAllCta}
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+
+  <p
+    data-tool-expired-hidden
+    class="hidden rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200"
+  ></p>
+
+  <div
+    data-tool-discount-list
+    class:list={[
+      'grid gap-4 sm:grid-cols-2 lg:grid-cols-3',
+      toolDiscounts.length === 0 ? 'hidden' : '',
+    ]}
+  >
+    {toolDiscounts.map((discount) => {
+      const valueLabel = formatDiscountBadgeValue(discount, locale);
+      const expiry = getExpiryMeta(discount);
+      const title = locale === 'ko' ? discount.title_ko : discount.title_en;
+      const description = locale === 'ko' ? discount.description_ko : discount.description_en;
+
+      return (
+        <article
+          data-tool-discount-card
+          data-expires-at={discount.expires_at ?? ''}
+          class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                {t.discounts.discountTypes[discount.type]}
+              </span>
+              <span
+                class:list={[
+                  'rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                  discount.verification_status === 'verified'
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    : 'bg-amber-50 text-amber-800 ring-amber-200',
+                ]}
+              >
+                {discount.verification_status === 'verified'
+                  ? t.discounts.card.verifiedBadge
+                  : t.discounts.card.pendingBadge}
+              </span>
+            </div>
+            <span
+              class:list={[
+                'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                expiry.urgent
+                  ? 'bg-rose-50 text-rose-700 ring-rose-200'
+                  : 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+              ]}
+            >
+              {expiry.label}
+            </span>
+          </div>
+
+          <div class="mt-3">
+            {valueLabel ? (
+              <span class="inline-flex items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                {valueLabel}
+              </span>
+            ) : (
+              <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                {t.discounts.card.pendingBadge}
+              </span>
+            )}
+          </div>
+
+          <h3 class="mt-3 text-base font-bold text-slate-900">{title}</h3>
+          <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">{description}</p>
+
+          <dl class="mt-4 space-y-1 border-t border-slate-100 pt-3 text-[11px] text-slate-600">
+            <div class="flex flex-wrap gap-x-1.5">
+              <dt class="font-semibold text-slate-700">{t.discounts.card.eligibilityLabel}:</dt>
+              <dd>{discount.eligibility}</dd>
+            </div>
+            <div class="flex flex-wrap gap-x-1.5">
+              <dt class="font-semibold text-slate-700">{t.discounts.card.regionsLabel}:</dt>
+              <dd>{discount.regions.join(', ')}</dd>
+            </div>
+            <div class="flex flex-wrap gap-x-1.5">
+              <dt class="font-semibold text-slate-700">{t.discounts.card.expiresLabel}:</dt>
+              <dd>{discount.expires_at ?? t.discounts.card.ongoingLabel}</dd>
+            </div>
+            <div class="flex flex-wrap gap-x-1.5">
+              <dt class="font-semibold text-slate-700">{t.discounts.card.lastVerifiedLabel}:</dt>
+              <dd>{discount.last_verified}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+            <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
+              {discount.stackable
+                ? t.discounts.card.stackableLabel
+                : t.discounts.card.nonStackableLabel}
+            </span>
+            <a
+              href={discount.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-indigo-700 hover:underline"
+            >
+              {t.discounts.card.officialSourceCta} ↗
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div
+    data-tool-discount-empty
+    class:list={[
+      'rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center',
+      toolDiscounts.length > 0 ? 'hidden' : '',
+    ]}
+  >
+    <h3 class="text-base font-bold text-slate-900">{t.discounts.emptyTitle}</h3>
+    <p data-tool-discount-empty-desc class="mx-auto mt-1.5 max-w-lg text-xs leading-relaxed text-slate-600">
+      {t.discounts.emptyDescriptionTemplate
+        .replace('{date}', buildReferenceDate)
+        .replace('{tool}', tool.name)}
+    </p>
+    <a
+      href={discountsHref}
+      class="mt-4 inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+    >
+      {t.discounts.viewAllCta}
+    </a>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-tool-discounts]');
+  if (section) {
+    const now = new Date();
+    const todayIso = `${String(now.getFullYear()).padStart(4, '0')}-${String(
+      now.getMonth() + 1,
+    ).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const cards = Array.from(
+      section.querySelectorAll<HTMLElement>('[data-tool-discount-card]'),
+    );
+    let hiddenCount = 0;
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const expiresAt = (card.dataset.expiresAt ?? '').trim();
+      if (expiresAt.length === 10 && expiresAt < todayIso) {
+        card.classList.add('hidden');
+        card.setAttribute('hidden', '');
+        card.setAttribute('aria-hidden', 'true');
+        hiddenCount += 1;
+      } else {
+        visibleCount += 1;
+      }
+    }
+
+    const hiddenBanner = section.querySelector<HTMLElement>('[data-tool-expired-hidden]');
+    if (hiddenBanner && hiddenCount > 0) {
+      const template = section.dataset.expiredHiddenTemplate ?? '';
+      hiddenBanner.textContent = template.replace('{count}', String(hiddenCount));
+      hiddenBanner.classList.remove('hidden');
+    }
+
+    const listEl = section.querySelector<HTMLElement>('[data-tool-discount-list]');
+    const emptyEl = section.querySelector<HTMLElement>('[data-tool-discount-empty]');
+    const emptyDesc = section.querySelector<HTMLElement>('[data-tool-discount-empty-desc]');
+
+    if (emptyDesc) {
+      const template = section.dataset.emptyDescTemplate ?? '';
+      const toolName = section.dataset.toolName ?? '';
+      emptyDesc.textContent = template
+        .replace('{date}', todayIso)
+        .replace('{tool}', toolName);
+    }
+
+    if (listEl) listEl.classList.toggle('hidden', visibleCount === 0);
+    if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+  }
+</script>

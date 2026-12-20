@@ -1,0 +1,272 @@
+---
+import type { Locale } from '../../i18n/common';
+import { getToolsTranslations } from '../../i18n/tools';
+import type { Tool } from '../../schemas/tool';
+import { formatTokenCount } from './toolHelpers';
+
+export interface Props {
+  locale: Locale;
+  tool: Tool;
+}
+
+const { locale, tool } = Astro.props;
+const t = getToolsTranslations(locale);
+
+const contextNotes =
+  locale === 'ko' ? tool.context_window.notes_ko : tool.context_window.notes_en;
+const privacyNotes =
+  locale === 'ko' ? tool.privacy_opt_out.notes_ko : tool.privacy_opt_out.notes_en;
+const cancelNotes =
+  locale === 'ko'
+    ? tool.cancel_refund_difficulty.notes_ko
+    : tool.cancel_refund_difficulty.notes_en;
+
+const freeTokens = formatTokenCount(tool.context_window.free_tokens, locale);
+const paidTokens = formatTokenCount(tool.context_window.paid_tokens, locale);
+
+function getStatusBadgeClass(status: 'verified' | 'pending'): string {
+  return status === 'verified'
+    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+    : 'bg-amber-50 text-amber-800 ring-amber-200';
+}
+
+function getBoolLabel(value: boolean | null): { label: string; tone: string } {
+  if (value === true) {
+    return {
+      label: t.specs.status.yes,
+      tone: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    };
+  }
+  if (value === false) {
+    return {
+      label: t.specs.status.no,
+      tone: 'bg-slate-100 text-slate-700 ring-slate-200',
+    };
+  }
+  return {
+    label: t.specs.status.pending,
+    tone: 'bg-amber-50 text-amber-800 ring-amber-200',
+  };
+}
+---
+
+<section id="tool-specs" class="space-y-6" aria-labelledby="tool-specs-heading">
+  <div class="space-y-2">
+    <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+      {t.specs.eyebrow}
+    </p>
+    <h2
+      id="tool-specs-heading"
+      class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+    >
+      {t.specs.heading}
+    </h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+      {t.specs.subheading}
+    </p>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <!-- 1. Context Window & File Uploads -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.specs.context.title}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            getStatusBadgeClass(tool.context_window.verification_status),
+          ]}
+        >
+          {tool.context_window.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+
+      <dl class="mt-4 space-y-2.5 text-sm">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+          <dt class="text-slate-600">{t.specs.context.freeTokensLabel}</dt>
+          <dd class="font-semibold text-slate-900 tabular-nums">
+            {freeTokens ? (
+              `${freeTokens} ${t.specs.context.tokensSuffix}`
+            ) : (
+              <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                {t.specs.status.pending}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+          <dt class="text-slate-600">{t.specs.context.paidTokensLabel}</dt>
+          <dd class="font-semibold text-slate-900 tabular-nums">
+            {paidTokens ? (
+              `${paidTokens} ${t.specs.context.tokensSuffix}`
+            ) : (
+              <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                {t.specs.status.pending}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div class="pt-1">
+          <dt class="text-xs font-semibold text-slate-600">{t.specs.context.notesLabel}</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-slate-700">
+            {contextNotes ?? t.specs.context.pendingNotes}
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    <!-- 2. Privacy (Training opt-out & Enterprise options) -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.specs.privacy.title}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            getStatusBadgeClass(tool.privacy_opt_out.verification_status),
+          ]}
+        >
+          {tool.privacy_opt_out.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+
+      <dl class="mt-4 space-y-2.5 text-sm">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+          <dt class="text-slate-600">{t.specs.privacy.optOutAvailableLabel}</dt>
+          <dd>
+            {(() => {
+              const badge = getBoolLabel(tool.privacy_opt_out.training_opt_out_available);
+              return (
+                <span class:list={['rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset', badge.tone]}>
+                  {badge.label}
+                </span>
+              );
+            })()}
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+          <dt class="text-slate-600">{t.specs.privacy.defaultOptInLabel}</dt>
+          <dd>
+            {(() => {
+              const badge = getBoolLabel(tool.privacy_opt_out.default_opt_in);
+              return (
+                <span class:list={['rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset', badge.tone]}>
+                  {badge.label}
+                </span>
+              );
+            })()}
+          </dd>
+        </div>
+        <div class="pt-1">
+          <dt class="text-xs font-semibold text-slate-600">{t.specs.privacy.notesLabel}</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-slate-700">
+            {privacyNotes ?? t.specs.privacy.pendingNotes}
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    <!-- 3. Cancellation & Refund Difficulty -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.specs.cancelRefund.title}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            getStatusBadgeClass(tool.cancel_refund_difficulty.verification_status),
+          ]}
+        >
+          {tool.cancel_refund_difficulty.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+
+      <dl class="mt-4 space-y-2.5 text-sm">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+          <dt class="text-slate-600">{t.specs.cancelRefund.ratingLabel}</dt>
+          <dd>
+            {tool.cancel_refund_difficulty.rating ? (
+              <span
+                class:list={[
+                  'rounded-md px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset',
+                  tool.cancel_refund_difficulty.rating === 'easy'
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    : tool.cancel_refund_difficulty.rating === 'moderate'
+                      ? 'bg-amber-50 text-amber-800 ring-amber-200'
+                      : 'bg-rose-50 text-rose-700 ring-rose-200',
+                ]}
+              >
+                {t.specs.cancelRefund.ratings[tool.cancel_refund_difficulty.rating]}
+              </span>
+            ) : (
+              <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                {t.specs.status.pending}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div class="pt-1">
+          <dt class="text-xs font-semibold text-slate-600">{t.specs.cancelRefund.notesLabel}</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-slate-700">
+            {cancelNotes ?? t.specs.cancelRefund.pendingNotes}
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    <!-- 4. Localization (Korean UI, HWP, Corp Card, Tax Invoice) -->
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-base font-bold text-slate-900">{t.specs.localization.title}</h3>
+        <span
+          class:list={[
+            'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+            getStatusBadgeClass(tool.localization.verification_status),
+          ]}
+        >
+          {tool.localization.verification_status === 'verified'
+            ? t.specs.status.verified
+            : t.specs.status.pending}
+        </span>
+      </div>
+
+      <dl class="mt-4 space-y-2.5 text-sm">
+        {[
+          { label: t.specs.localization.koreanUiLabel, value: tool.localization.korean_ui },
+          { label: t.specs.localization.hwpSupportLabel, value: tool.localization.hwp_support },
+          {
+            label: t.specs.localization.corporateCardLabel,
+            value: tool.localization.korean_corporate_card_support,
+          },
+          {
+            label: t.specs.localization.taxInvoiceLabel,
+            value: tool.localization.korean_tax_invoice_available,
+          },
+        ].map((item) => {
+          const badge = getBoolLabel(item.value);
+          return (
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+              <dt class="text-slate-600">{item.label}</dt>
+              <dd>
+                <span class:list={['rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset', badge.tone]}>
+                  {badge.label}
+                </span>
+              </dd>
+            </div>
+          );
+        })}
+
+        <div class="pt-1">
+          <dt class="text-xs font-semibold text-slate-600">{t.specs.localization.koreanQualityLabel}</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-slate-700">
+            {tool.localization.korean_quality_note ?? t.specs.localization.pendingNote}
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>

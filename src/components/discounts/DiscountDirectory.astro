@@ -1,0 +1,597 @@
+---
+import { CORE_TOOL_SLUGS, getLocalizedPath, type Locale } from '../../i18n/common';
+import {
+  DISCOUNT_FILTER_TABS,
+  DISCOUNT_SORT_MODES,
+  getDiscountsTranslations,
+  type DiscountFilterTabKey,
+} from '../../i18n/discounts';
+import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+import type { Discount } from '../../schemas/discount';
+import type { Tool } from '../../schemas/tool';
+import { formatDiscountBadgeValue, matchesDiscountFilterTab } from './discountHelpers';
+
+export interface Props {
+  locale: Locale;
+  discounts: Discount[];
+  tools: Tool[];
+  buildReferenceDate: string;
+}
+
+const { locale, discounts, tools, buildReferenceDate } = Astro.props;
+const t = getDiscountsTranslations(locale);
+
+const toolNameBySlug = new Map<string, string>(tools.map((tool) => [tool.slug, tool.name]));
+const toolOrderBySlug = new Map<string, number>();
+CORE_TOOL_SLUGS.forEach((slug, index) => toolOrderBySlug.set(slug, index));
+
+// 1st expiration defense: deterministic build-time filtering (soonest expiration first, ongoing last)
+const activeDiscounts = filterDiscounts(discounts, { referenceDate: buildReferenceDate });
+
+const initialCountsByTab: Record<DiscountFilterTabKey, number> = {
+  all: activeDiscounts.length,
+  student: 0,
+  educator: 0,
+  nonprofit: 0,
+  startup: 0,
+  kr_partner: 0,
+  regional: 0,
+};
+
+for (const discount of activeDiscounts) {
+  for (const tab of DISCOUNT_FILTER_TABS) {
+    if (tab !== 'all' && matchesDiscountFilterTab(discount, tab)) {
+      initialCountsByTab[tab] += 1;
+    }
+  }
+}
+
+function getExpiryBadgeMeta(discount: Discount): { label: string; urgent: boolean } {
+  const days = getDaysUntilExpiration(discount, buildReferenceDate);
+  if (days === null) {
+    return { label: t.directory.card.ongoingLabel, urgent: false };
+  }
+  if (days === 0) {
+    return { label: t.directory.card.expiresTodayLabel, urgent: true };
+  }
+  return {
+    label: t.directory.card.daysLeftTemplate.replace('{days}', String(days)),
+    urgent: days <= 7,
+  };
+}
+
+const runtimeLabels = {
+  ongoingLabel: t.directory.card.ongoingLabel,
+  expiresTodayLabel: t.directory.card.expiresTodayLabel,
+  daysLeftTemplate: t.directory.card.daysLeftTemplate,
+  resultCountTemplate: t.directory.resultCountTemplate,
+  expiredHiddenTemplate: t.directory.expiredHiddenTemplate,
+  globalEmptyTitle: t.directory.globalEmptyTitle,
+  globalEmptyDescriptionTemplate: t.directory.globalEmptyDescriptionTemplate,
+  filteredEmptyTitle: t.directory.filteredEmptyTitle,
+  filteredEmptyDescription: t.directory.filteredEmptyDescription,
+  tabHints: Object.fromEntries(
+    DISCOUNT_FILTER_TABS.map((tab) => [tab, t.directory.tabs[tab].hint]),
+  ),
+};
+---
+
+<section
+  id="discount-directory"
+  class="space-y-6"
+  aria-labelledby="discount-directory-heading"
+  data-discount-directory
+  data-build-date={buildReferenceDate}
+  data-labels={JSON.stringify(runtimeLabels)}
+>
+  <div class="space-y-2">
+    <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+      {t.directory.eyebrow}
+    </p>
+    <h2
+      id="discount-directory-heading"
+      class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+    >
+      {t.directory.heading}
+    </h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+      {t.directory.subheading}
+    </p>
+  </div>
+
+  <!-- Filter Tabs + Sort Bar -->
+  <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+    <div
+      role="tablist"
+      aria-label={t.directory.tabsAriaLabel}
+      class="flex flex-wrap gap-2"
+    >
+      {DISCOUNT_FILTER_TABS.map((tabKey) => {
+        const isDefault = tabKey === 'all';
+        const tabMeta = t.directory.tabs[tabKey];
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`discount-tab-${tabKey}`}
+            aria-selected={isDefault ? 'true' : 'false'}
+            aria-controls="discount-directory-panel"
+            data-discount-tab={tabKey}
+            class:list={[
+              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:text-sm',
+              isDefault
+                ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-indigo-700',
+            ]}
+          >
+            <span>{tabMeta.label}</span>
+            <span
+              data-tab-count={tabKey}
+              class:list={[
+                'rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums',
+                isDefault ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700',
+              ]}
+            >
+              {initialCountsByTab[tabKey]}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="flex flex-col justify-between gap-3 border-t border-slate-100 pt-3.5 sm:flex-row sm:items-center">
+      <p data-active-tab-hint class="text-xs leading-relaxed text-slate-600">
+        {t.directory.tabs.all.hint}
+      </p>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <label for="discount-sort-select" class="text-xs font-semibold text-slate-600">
+          {t.directory.sortLabel}
+        </label>
+        <select
+          id="discount-sort-select"
+          data-discount-sort
+          class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          {DISCOUNT_SORT_MODES.map((mode) => (
+            <option value={mode} selected={mode === 'expiring_soon'}>
+              {t.directory.sortOptions[mode]}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-medium text-slate-700" data-result-count>
+          {t.directory.resultCountTemplate.replace('{shown}', String(activeDiscounts.length))}
+        </span>
+        <span class="hidden rounded-md bg-amber-50 px-2 py-0.5 font-medium text-amber-800 ring-1 ring-inset ring-amber-200" data-expired-hidden-badge></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+        <span>
+          {t.directory.buildDateLabel}: <time datetime={buildReferenceDate} class="font-semibold text-slate-700">{buildReferenceDate}</time>
+        </span>
+        <span>
+          {t.directory.runtimeDateLabel}: <time data-runtime-date datetime={buildReferenceDate} class="font-semibold text-slate-700">{buildReferenceDate}</time>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Panel -->
+  <div id="discount-directory-panel" role="tabpanel" aria-labelledby="discount-tab-all">
+    <div
+      data-discount-list
+      class:list={[
+        'grid gap-4 sm:grid-cols-2 lg:grid-cols-3',
+        activeDiscounts.length === 0 ? 'hidden' : '',
+      ]}
+    >
+      {activeDiscounts.map((discount, expIndex) => {
+        const valueLabel = formatDiscountBadgeValue(discount, locale);
+        const expiryMeta = getExpiryBadgeMeta(discount);
+        const toolName = toolNameBySlug.get(discount.tool_slug) ?? discount.tool_slug;
+        const toolOrder = toolOrderBySlug.get(discount.tool_slug) ?? 999;
+        const toolHref = getLocalizedPath(`/tools/${discount.tool_slug}`, locale);
+        const title = locale === 'ko' ? discount.title_ko : discount.title_en;
+        const description = locale === 'ko' ? discount.description_ko : discount.description_en;
+
+        return (
+          <article
+            data-discount-card
+            data-discount-id={discount.id}
+            data-discount-type={discount.type}
+            data-tool-slug={discount.tool_slug}
+            data-tool-order={String(toolOrder)}
+            data-expires-at={discount.expires_at ?? ''}
+            data-sort-exp-index={String(expIndex)}
+            class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <a
+                  href={toolHref}
+                  class="text-xs font-bold text-slate-900 hover:text-indigo-700 hover:underline"
+                >
+                  {toolName}
+                </a>
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                  {t.directory.discountTypes[discount.type]}
+                </span>
+                <span
+                  class:list={[
+                    'rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                    discount.verification_status === 'verified'
+                      ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                      : 'bg-amber-50 text-amber-800 ring-amber-200',
+                  ]}
+                >
+                  {discount.verification_status === 'verified'
+                    ? t.directory.card.verifiedBadge
+                    : t.directory.card.pendingBadge}
+                </span>
+              </div>
+
+              <span
+                data-expiry-badge
+                data-urgent={expiryMeta.urgent ? 'true' : 'false'}
+                class:list={[
+                  'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                  expiryMeta.urgent
+                    ? 'bg-rose-50 text-rose-700 ring-rose-200'
+                    : 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+                ]}
+              >
+                {expiryMeta.label}
+              </span>
+            </div>
+
+            <div class="mt-3">
+              {valueLabel ? (
+                <span class="inline-flex items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                  {valueLabel}
+                </span>
+              ) : (
+                <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                  {t.directory.card.pendingBadge}
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-3 text-base font-bold leading-snug text-slate-900">{title}</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">{description}</p>
+
+            <dl class="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-600">
+              <div class="flex flex-wrap gap-x-1.5">
+                <dt class="font-semibold text-slate-700">{t.directory.card.eligibilityLabel}:</dt>
+                <dd>{discount.eligibility}</dd>
+              </div>
+              <div class="flex flex-wrap gap-x-1.5">
+                <dt class="font-semibold text-slate-700">{t.directory.card.regionsLabel}:</dt>
+                <dd>{discount.regions.join(', ')}</dd>
+              </div>
+              <div class="flex flex-wrap gap-x-1.5">
+                <dt class="font-semibold text-slate-700">{t.directory.card.expiresLabel}:</dt>
+                <dd>
+                  {discount.expires_at ? (
+                    <time datetime={discount.expires_at}>{discount.expires_at}</time>
+                  ) : (
+                    t.directory.card.ongoingLabel
+                  )}
+                </dd>
+              </div>
+              <div class="flex flex-wrap gap-x-1.5">
+                <dt class="font-semibold text-slate-700">{t.directory.card.lastVerifiedLabel}:</dt>
+                <dd>
+                  <time datetime={discount.last_verified}>{discount.last_verified}</time>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+              <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
+                {discount.stackable
+                  ? t.directory.card.stackableLabel
+                  : t.directory.card.nonStackableLabel}
+              </span>
+
+              <div class="flex items-center gap-3">
+                <a
+                  href={toolHref}
+                  class="font-medium text-slate-600 hover:text-indigo-700 hover:underline"
+                >
+                  {t.directory.card.viewToolDetailsCta}
+                </a>
+                <a
+                  href={discount.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-indigo-700 hover:underline"
+                >
+                  {t.directory.card.officialSourceCta} ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div
+      data-discount-empty
+      class:list={[
+        'rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-2xs',
+        activeDiscounts.length > 0 ? 'hidden' : '',
+      ]}
+    >
+      <div
+        class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"
+        aria-hidden="true"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+          <circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <h3 data-empty-title class="mt-4 text-lg font-bold text-slate-900">
+        {t.directory.globalEmptyTitle}
+      </h3>
+      <p data-empty-description class="mx-auto mt-2 max-w-lg text-sm font-medium text-slate-700">
+        {t.directory.globalEmptyDescriptionTemplate.replace('{date}', buildReferenceDate)}
+      </p>
+      <p class="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500">
+        {t.directory.globalEmptyHint}
+      </p>
+      <button
+        type="button"
+        data-reset-discount-filter
+        class="mt-5 hidden items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      >
+        {t.directory.resetFilterLabel}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const directoryRoot = document.querySelector<HTMLElement>('[data-discount-directory]');
+
+  if (directoryRoot) {
+    interface RuntimeLabels {
+      ongoingLabel: string;
+      expiresTodayLabel: string;
+      daysLeftTemplate: string;
+      resultCountTemplate: string;
+      expiredHiddenTemplate: string;
+      globalEmptyTitle: string;
+      globalEmptyDescriptionTemplate: string;
+      filteredEmptyTitle: string;
+      filteredEmptyDescription: string;
+      tabHints: Record<string, string>;
+    }
+
+    const labels = JSON.parse(directoryRoot.dataset.labels ?? '{}') as RuntimeLabels;
+    const now = new Date();
+    const todayIso = `${String(now.getFullYear()).padStart(4, '0')}-${String(
+      now.getMonth() + 1,
+    ).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const runtimeDateEl = directoryRoot.querySelector<HTMLTimeElement>('[data-runtime-date]');
+    if (runtimeDateEl) {
+      runtimeDateEl.textContent = todayIso;
+      runtimeDateEl.setAttribute('datetime', todayIso);
+    }
+
+    const tabButtons = Array.from(
+      directoryRoot.querySelectorAll<HTMLButtonElement>('[data-discount-tab]'),
+    );
+    const sortSelect = directoryRoot.querySelector<HTMLSelectElement>('[data-discount-sort]');
+    const listEl = directoryRoot.querySelector<HTMLElement>('[data-discount-list]');
+    const panelEl = directoryRoot.querySelector<HTMLElement>('#discount-directory-panel');
+    const emptyEl = directoryRoot.querySelector<HTMLElement>('[data-discount-empty]');
+    const emptyTitleEl = directoryRoot.querySelector<HTMLElement>('[data-empty-title]');
+    const emptyDescEl = directoryRoot.querySelector<HTMLElement>('[data-empty-description]');
+    const resetBtn = directoryRoot.querySelector<HTMLButtonElement>('[data-reset-discount-filter]');
+    const resultCountEl = directoryRoot.querySelector<HTMLElement>('[data-result-count]');
+    const tabHintEl = directoryRoot.querySelector<HTMLElement>('[data-active-tab-hint]');
+    const expiredHiddenBadge = directoryRoot.querySelector<HTMLElement>(
+      '[data-expired-hidden-badge]',
+    );
+
+    const cards = Array.from(
+      directoryRoot.querySelectorAll<HTMLElement>('[data-discount-card]'),
+    );
+
+    const parseUtcMs = (iso: string): number => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+
+    const todayMs = parseUtcMs(todayIso);
+    let runtimeExpiredCount = 0;
+
+    // 2nd expiration defense: hide expired cards based on browser local date (YYYY-MM-DD)
+    for (const card of cards) {
+      const expiresAt = (card.dataset.expiresAt ?? '').trim();
+      if (expiresAt.length === 10 && expiresAt < todayIso) {
+        card.dataset.runtimeExpired = 'true';
+        card.classList.add('hidden');
+        card.setAttribute('hidden', '');
+        card.setAttribute('aria-hidden', 'true');
+        runtimeExpiredCount += 1;
+        continue;
+      }
+
+      card.dataset.runtimeExpired = 'false';
+      const badgeEl = card.querySelector<HTMLElement>('[data-expiry-badge]');
+      if (badgeEl) {
+        if (!expiresAt) {
+          badgeEl.textContent = labels.ongoingLabel;
+        } else {
+          const days = Math.round((parseUtcMs(expiresAt) - todayMs) / 86_400_000);
+          const urgent = days <= 7;
+          badgeEl.textContent =
+            days <= 0
+              ? labels.expiresTodayLabel
+              : labels.daysLeftTemplate.replace('{days}', String(days));
+          badgeEl.classList.toggle('bg-rose-50', urgent);
+          badgeEl.classList.toggle('text-rose-700', urgent);
+          badgeEl.classList.toggle('ring-rose-200', urgent);
+          badgeEl.classList.toggle('bg-indigo-50', !urgent);
+          badgeEl.classList.toggle('text-indigo-700', !urgent);
+          badgeEl.classList.toggle('ring-indigo-200', !urgent);
+        }
+      }
+    }
+
+    if (expiredHiddenBadge && runtimeExpiredCount > 0) {
+      expiredHiddenBadge.textContent = labels.expiredHiddenTemplate.replace(
+        '{count}',
+        String(runtimeExpiredCount),
+      );
+      expiredHiddenBadge.classList.remove('hidden');
+    }
+
+    const matchesTab = (card: HTMLElement, tab: string): boolean => {
+      if (tab === 'all') return true;
+      const type = card.dataset.discountType ?? '';
+      if (tab === 'kr_partner') return type === 'telecom_kr' || type === 'card_kr';
+      return type === tab;
+    };
+
+    const activeCards = cards.filter((card) => card.dataset.runtimeExpired !== 'true');
+
+    // Update live tab counts after runtime expiration check
+    for (const btn of tabButtons) {
+      const tabKey = btn.dataset.discountTab ?? 'all';
+      const countEl = btn.querySelector<HTMLElement>(`[data-tab-count="${tabKey}"]`);
+      if (countEl) {
+        const count = activeCards.filter((card) => matchesTab(card, tabKey)).length;
+        countEl.textContent = String(count);
+      }
+    }
+
+    let currentTab = 'all';
+    let currentSort = sortSelect?.value ?? 'expiring_soon';
+
+    const sortCards = (): void => {
+      if (!listEl) return;
+      const ordered = [...cards].sort((a, b) => {
+        const expIndexA = Number(a.dataset.sortExpIndex ?? 0);
+        const expIndexB = Number(b.dataset.sortExpIndex ?? 0);
+        if (currentSort === 'by_tool') {
+          const orderA = Number(a.dataset.toolOrder ?? 999);
+          const orderB = Number(b.dataset.toolOrder ?? 999);
+          if (orderA !== orderB) return orderA - orderB;
+          const slugA = a.dataset.toolSlug ?? '';
+          const slugB = b.dataset.toolSlug ?? '';
+          if (slugA !== slugB) return slugA.localeCompare(slugB);
+        }
+        return expIndexA - expIndexB;
+      });
+      for (const card of ordered) {
+        listEl.appendChild(card);
+      }
+    };
+
+    const renderView = (): void => {
+      sortCards();
+
+      let visibleCount = 0;
+      for (const card of cards) {
+        const isExpired = card.dataset.runtimeExpired === 'true';
+        const show = !isExpired && matchesTab(card, currentTab);
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          card.removeAttribute('hidden');
+          card.removeAttribute('aria-hidden');
+          visibleCount += 1;
+        } else {
+          card.setAttribute('hidden', '');
+          card.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      if (resultCountEl) {
+        resultCountEl.textContent = labels.resultCountTemplate.replace(
+          '{shown}',
+          String(visibleCount),
+        );
+      }
+
+      if (tabHintEl && labels.tabHints[currentTab]) {
+        tabHintEl.textContent = labels.tabHints[currentTab];
+      }
+
+      if (panelEl) {
+        panelEl.setAttribute('aria-labelledby', `discount-tab-${currentTab}`);
+      }
+
+      for (const btn of tabButtons) {
+        const isSelected = btn.dataset.discountTab === currentTab;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.classList.toggle('border-indigo-600', isSelected);
+        btn.classList.toggle('bg-indigo-600', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('shadow-xs', isSelected);
+        btn.classList.toggle('border-slate-200', !isSelected);
+        btn.classList.toggle('bg-slate-50', !isSelected);
+        btn.classList.toggle('text-slate-700', !isSelected);
+
+        const countSpan = btn.querySelector<HTMLElement>('[data-tab-count]');
+        if (countSpan) {
+          countSpan.classList.toggle('bg-white/20', isSelected);
+          countSpan.classList.toggle('text-white', isSelected);
+          countSpan.classList.toggle('bg-slate-200/80', !isSelected);
+          countSpan.classList.toggle('text-slate-700', !isSelected);
+        }
+      }
+
+      if (listEl) {
+        listEl.classList.toggle('hidden', visibleCount === 0);
+      }
+
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visibleCount > 0);
+        if (visibleCount === 0) {
+          const isGlobalEmpty = activeCards.length === 0;
+          if (emptyTitleEl) {
+            emptyTitleEl.textContent = isGlobalEmpty
+              ? labels.globalEmptyTitle
+              : labels.filteredEmptyTitle;
+          }
+          if (emptyDescEl) {
+            emptyDescEl.textContent = isGlobalEmpty
+              ? labels.globalEmptyDescriptionTemplate.replace('{date}', todayIso)
+              : labels.filteredEmptyDescription;
+          }
+          if (resetBtn) {
+            resetBtn.classList.toggle('hidden', isGlobalEmpty || currentTab === 'all');
+            resetBtn.classList.toggle('inline-flex', !isGlobalEmpty && currentTab !== 'all');
+          }
+        }
+      }
+    };
+
+    for (const btn of tabButtons) {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.discountTab ?? 'all';
+        renderView();
+      });
+    }
+
+    sortSelect?.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      renderView();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      currentTab = 'all';
+      renderView();
+    });
+
+    renderView();
+  }
+</script>

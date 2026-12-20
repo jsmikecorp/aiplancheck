@@ -1,0 +1,17 @@
+---
+import DiscountsPage from '../../components/discounts/DiscountsPage.astro';
+import { getDiscountsTranslations } from '../../i18n/discounts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const t = getDiscountsTranslations('ko');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale="ko"
+  enPath="/discounts"
+  koPath="/ko/discounts"
+>
+  <DiscountsPage locale="ko" />
+</BaseLayout>
