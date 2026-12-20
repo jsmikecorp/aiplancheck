@@ -1,15 +1,19 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Locale } from '../i18n/common';
 
 export interface Props {
   title: string;
   description: string;
-  locale: 'en' | 'ko';
+  locale: Locale;
   enPath: string;
   koPath: string;
+  currentPath?: string;
 }
 
-const { title, description, locale, enPath, koPath } = Astro.props;
+const { title, description, locale, enPath, koPath, currentPath } = Astro.props;
 const siteBase = Astro.site ?? new URL('https://example.com');
 const enUrl = new URL(enPath, siteBase).href;
 const koUrl = new URL(koPath, siteBase).href;
@@ -32,29 +36,11 @@ const cmpSlotComment =
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     <Fragment set:html={cmpSlotComment} />
   </head>
-  <body class="bg-white text-slate-900 antialiased">
-    <header class="border-b border-slate-200 px-6 py-4">
-      <nav aria-label="Language switcher" class="mx-auto flex max-w-3xl items-center justify-end gap-4 text-sm">
-        <a
-          href={enPath}
-          hreflang="en"
-          aria-current={locale === 'en' ? 'page' : undefined}
-          class={locale === 'en' ? 'font-semibold underline' : 'text-slate-600 hover:underline'}
-        >
-          English
-        </a>
-        <a
-          href={koPath}
-          hreflang="ko"
-          aria-current={locale === 'ko' ? 'page' : undefined}
-          class={locale === 'ko' ? 'font-semibold underline' : 'text-slate-600 hover:underline'}
-        >
-          한국어
-        </a>
-      </nav>
-    </header>
-    <main class="mx-auto max-w-3xl px-6 py-10">
+  <body class="flex min-h-screen flex-col bg-slate-50/40 text-slate-900 antialiased">
+    <Header locale={locale} enPath={enPath} koPath={koPath} currentPath={currentPath} />
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
       <slot />
     </main>
+    <Footer locale={locale} />
   </body>
 </html>

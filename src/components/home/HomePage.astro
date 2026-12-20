@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../i18n/common';
+import { loadAllData } from '../../lib/data';
+import ComparisonSummaryTable from './ComparisonSummaryTable.astro';
+import DiscountHighlights from './DiscountHighlights.astro';
+import HeroSection from './HeroSection.astro';
+import RightAiQuiz from './RightAiQuiz.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { tools, discounts, fx } = loadAllData();
+const referenceDate = new Date().toISOString().slice(0, 10);
+---
+
+<div class="space-y-14 sm:space-y-16">
+  <HeroSection locale={locale} />
+  <ComparisonSummaryTable
+    locale={locale}
+    tools={tools}
+    discounts={discounts}
+    fx={fx}
+    referenceDate={referenceDate}
+  />
+  <RightAiQuiz locale={locale} tools={tools} />
+  <DiscountHighlights
+    locale={locale}
+    discounts={discounts}
+    tools={tools}
+    referenceDate={referenceDate}
+  />
+</div>

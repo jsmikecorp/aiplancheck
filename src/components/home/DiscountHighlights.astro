@@ -1,0 +1,203 @@
+---
+import {
+  getCommonTranslations,
+  getLocalizedPath,
+  type Locale,
+} from '../../i18n/common';
+import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+import type { Discount } from '../../schemas/discount';
+import type { Tool } from '../../schemas/tool';
+
+export interface Props {
+  locale: Locale;
+  discounts: Discount[];
+  tools: Tool[];
+  referenceDate: string;
+}
+
+const { locale, discounts, tools, referenceDate } = Astro.props;
+const t = getCommonTranslations(locale);
+const discountsHref = getLocalizedPath('/discounts', locale);
+
+const toolNameBySlug = new Map<string, string>(tools.map((tool) => [tool.slug, tool.name]));
+const activeDiscounts = filterDiscounts(discounts, { referenceDate }).slice(0, 6);
+
+function formatDiscountValue(discount: Discount): string | null {
+  if (discount.verification_status !== 'verified' || discount.discount_value === null) {
+    return null;
+  }
+
+  switch (discount.discount_kind) {
+    case 'percent':
+      return `${discount.discount_value}% OFF`;
+    case 'free_months':
+      return locale === 'ko'
+        ? `${discount.discount_value}개월 무료`
+        : `${discount.discount_value} mo free`;
+    case 'fixed_amount':
+    case 'credit': {
+      if (!discount.currency) return null;
+      const decimals = discount.currency === 'KRW' || discount.currency === 'JPY' ? 0 : 2;
+      const formatted = new Intl.NumberFormat(locale === 'ko' ? 'ko-KR' : 'en-US', {
+        style: 'currency',
+        currency: discount.currency,
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      }).format(discount.discount_value);
+      return discount.discount_kind === 'credit'
+        ? locale === 'ko'
+          ? `${formatted} 크레딧`
+          : `${formatted} credit`
+        : locale === 'ko'
+          ? `${formatted} 할인`
+          : `${formatted} off`;
+    }
+  }
+}
+
+function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean } {
+  const days = getDaysUntilExpiration(discount, referenceDate);
+  if (days === null) {
+    return { label: t.home.discounts.permanentLabel, urgent: false };
+  }
+  if (days === 0) {
+    return { label: t.home.discounts.expiresTodayLabel, urgent: true };
+  }
+  return { label: t.home.discounts.daysLeftLabel(days), urgent: days <= 7 };
+}
+---
+
+<section id="discount-highlights" class="space-y-6" aria-labelledby="discounts-heading">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.home.discounts.eyebrow}
+      </p>
+      <h2 id="discounts-heading" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {t.home.discounts.heading}
+      </h2>
+      <p class="max-w-2xl text-sm leading-relaxed text-slate-600">
+        {t.home.discounts.subheading}
+      </p>
+    </div>
+
+    <a
+      href={discountsHref}
+      class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:text-indigo-600 hover:underline"
+    >
+      {t.home.discounts.viewAllCta}
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+
+  {activeDiscounts.length === 0 ? (
+    <div class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-2xs">
+      <div
+        class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"
+        aria-hidden="true"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+          <circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-slate-900">{t.home.discounts.emptyTitle}</h3>
+      <p class="mx-auto mt-2 max-w-lg text-sm font-medium text-slate-700">
+        {t.home.discounts.emptyDescription(referenceDate)}
+      </p>
+      <p class="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500">
+        {t.home.discounts.emptyHint}
+      </p>
+      <a
+        href={discountsHref}
+        class="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      >
+        {t.home.discounts.emptyAction}
+      </a>
+    </div>
+  ) : (
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {activeDiscounts.map((discount) => {
+        const valueLabel = formatDiscountValue(discount);
+        const expiry = formatExpiryBadge(discount);
+        const toolName = toolNameBySlug.get(discount.tool_slug) ?? discount.tool_slug;
+        const title = locale === 'ko' ? discount.title_ko : discount.title_en;
+        const description = locale === 'ko' ? discount.description_ko : discount.description_en;
+
+        return (
+          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-900">{toolName}</span>
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                  {t.discountTypes[discount.type]}
+                </span>
+              </div>
+
+              <span
+                class:list={[
+                  'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                  expiry.urgent
+                    ? 'bg-rose-50 text-rose-700 ring-rose-200'
+                    : 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+                ]}
+              >
+                {expiry.label}
+              </span>
+            </div>
+
+            <div class="mt-3">
+              {valueLabel ? (
+                <span class="inline-flex items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                  {valueLabel}
+                </span>
+              ) : (
+                <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+                  {t.badges.pending}
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-3 text-base font-bold leading-snug text-slate-900">{title}</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">{description}</p>
+
+            <dl class="mt-4 space-y-1 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+              <div class="flex flex-wrap gap-x-1">
+                <dt class="font-semibold text-slate-600">{t.home.discounts.eligibilityPrefix}</dt>
+                <dd>{discount.eligibility}</dd>
+              </div>
+              <div class="flex flex-wrap gap-x-1">
+                <dt class="font-semibold text-slate-600">{t.home.discounts.regionPrefix}</dt>
+                <dd>{discount.regions.join(', ')}</dd>
+              </div>
+              {discount.expires_at && (
+                <div class="flex flex-wrap gap-x-1">
+                  <dt class="font-semibold text-slate-600">{t.home.discounts.expiresOnPrefix}:</dt>
+                  <dd>{discount.expires_at}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div class="mt-4 flex items-center justify-between gap-2 pt-1 text-xs">
+              <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
+                {discount.stackable
+                  ? t.home.discounts.stackableLabel
+                  : t.home.discounts.nonStackableLabel}
+              </span>
+              <a
+                href={discount.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-indigo-700 hover:underline"
+              >
+                {t.home.discounts.officialSource} ↗
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  )}
+</section>

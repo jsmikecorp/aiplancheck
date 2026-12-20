@@ -1,0 +1,54 @@
+---
+import {
+  FOOTER_ROUTES,
+  getCommonTranslations,
+  getLocalizedPath,
+  type Locale,
+} from '../i18n/common';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCommonTranslations(locale);
+const homeHref = getLocalizedPath('/', locale);
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+        <div class="max-w-md space-y-2">
+          <a href={homeHref} class="text-base font-bold tracking-tight text-slate-900">
+            {t.site.name}
+          </a>
+          <p class="text-sm leading-relaxed text-slate-600">{t.site.tagline}</p>
+        </div>
+
+        <nav
+          aria-label={t.footer.legalNavAria}
+          class="flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-slate-600"
+        >
+          {FOOTER_ROUTES.map((route) => (
+            <a
+              href={getLocalizedPath(route.path, locale)}
+              class="transition-colors hover:text-indigo-700 hover:underline"
+            >
+              {t.footer.links[route.key]}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs leading-relaxed text-slate-600">
+        <p class="font-medium text-slate-800">{t.footer.neutralNotice}</p>
+        <p class="mt-1">{t.footer.disclosureNote}</p>
+      </div>
+
+      <div class="flex flex-col justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <p>{t.footer.copyright}</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,932 @@
+---
+import {
+  CORE_TOOL_SLUGS,
+  REGIONS,
+  getCommonTranslations,
+  getLocalizedPath,
+  type Locale,
+} from '../../i18n/common';
+import { calculatePrice, type PriceCalculationResult } from '../../lib/calculator';
+import type { Discount } from '../../schemas/discount';
+import type { CurrencyCode, FxData, RegionCode } from '../../schemas/fx';
+import type { Plan, Tool } from '../../schemas/tool';
+
+export interface Props {
+  locale: Locale;
+  tools: Tool[];
+  discounts: Discount[];
+  fx: FxData;
+  referenceDate: string;
+}
+
+type FreePlanStatus = 'available' | 'none' | 'pending';
+type PriceBucket = 'free' | 'under_20' | 'over_20' | 'pending';
+type VatBadgeKey = 'included' | 'excluded' | 'us_state_tax' | 'pending';
+
+interface SerializedRegionPrice {
+  formatted: string | null;
+  priceSource: PriceCalculationResult['priceSource'];
+  vatStatus: VatBadgeKey;
+  planName: string;
+}
+
+interface SerializedToolRow {
+  slug: string;
+  name: string;
+  category: Tool['category'];
+  categoryLabel: string;
+  freePlanStatus: FreePlanStatus;
+  priceBucket: PriceBucket;
+  isPending: boolean;
+  verificationStatus: Tool['verification_status'];
+  lastVerified: string;
+  isAffiliate: boolean;
+  sourceUrl: string;
+  detailUrl: string;
+  freeLimitsSummary: string | null;
+  contextLabel: string | null;
+  regions: Record<RegionCode, SerializedRegionPrice>;
+}
+
+const { locale, tools, discounts, fx, referenceDate } = Astro.props;
+const t = getCommonTranslations(locale);
+const defaultCountry: RegionCode = locale === 'ko' ? 'KR' : 'US';
+
+const toolBySlug = new Map<string, Tool>(tools.map((tool) => [tool.slug, tool]));
+const orderedCoreTools: Tool[] = [];
+for (const slug of CORE_TOOL_SLUGS) {
+  const found = toolBySlug.get(slug);
+  if (found) {
+    orderedCoreTools.push(found);
+  }
+}
+
+function selectRepresentativePlan(tool: Tool): Plan {
+  const monthlyPaid = tool.plans.find(
+    (plan) => plan.billing_cycle === 'monthly' && plan.usd_base_price !== null && plan.usd_base_price > 0,
+  );
+  if (monthlyPaid) return monthlyPaid;
+
+  const monthlyAny = tool.plans.find((plan) => plan.billing_cycle === 'monthly');
+  if (monthlyAny) return monthlyAny;
+
+  return tool.plans[0];
+}
+
+function resolveFreePlanStatus(tool: Tool): FreePlanStatus {
+  const hasZeroPricePlan = tool.plans.some((plan) => {
+    if (plan.usd_base_price === 0) return true;
+    return Object.values(plan.official_local_prices).some((platforms) =>
+      platforms
+        ? Object.values(platforms).some((entry) => entry && entry.amount === 0)
+        : false,
+    );
+  });
+  if (hasZeroPricePlan) {
+    return 'available';
+  }
+  if (
+    tool.free_limits.verification_status === 'verified' &&
+    (tool.free_limits.summary_en !== null || tool.free_limits.summary_ko !== null)
+  ) {
+    return 'available';
+  }
+  if (
+    tool.verification_status === 'verified' &&
+    tool.plans.every((plan) => plan.usd_base_price !== null && plan.usd_base_price > 0)
+  ) {
+    return 'none';
+  }
+  return 'pending';
+}
+
+function formatAmount(amount: number, currency: CurrencyCode): string {
+  if (amount === 0) {
+    return t.badges.freePrice;
+  }
+  const decimals = currency === 'KRW' || currency === 'JPY' ? 0 : 2;
+  const formatted = new Intl.NumberFormat(locale === 'ko' ? 'ko-KR' : 'en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(amount);
+  return `${formatted}${t.badges.perMonth}`;
+}
+
+function resolveVatStatus(calc: PriceCalculationResult): VatBadgeKey {
+  if (calc.priceSource === 'unavailable' || calc.vatIncludedInSource === null) {
+    return 'pending';
+  }
+  if (calc.usStateTaxExcluded) {
+    return 'us_state_tax';
+  }
+  return calc.vatIncludedInSource ? 'included' : 'excluded';
+}
+
+function formatContextWindow(tool: Tool): string | null {
+  if (tool.context_window.verification_status !== 'verified') {
+    return null;
+  }
+  const tokens = tool.context_window.paid_tokens ?? tool.context_window.free_tokens;
+  if (tokens === null) {
+    return null;
+  }
+  if (tokens >= 1_000_000) {
+    return `${(tokens / 1_000_000).toFixed(tokens % 1_000_000 === 0 ? 0 : 1)}M tokens`;
+  }
+  if (tokens >= 1_000) {
+    return `${Math.round(tokens / 1_000)}K tokens`;
+  }
+  return `${tokens} tokens`;
+}
+
+const rows: SerializedToolRow[] = orderedCoreTools.map((tool) => {
+  const repPlan = selectRepresentativePlan(tool);
+  const freePlanStatus = resolveFreePlanStatus(tool);
+
+  const regions = {} as Record<RegionCode, SerializedRegionPrice>;
+  let usEffectiveMonthly: number | null = null;
+
+  for (const country of REGIONS) {
+    const calc = calculatePrice({
+      tool,
+      planId: repPlan.plan_id,
+      country,
+      billingCycle: repPlan.billing_cycle,
+      platform: 'web',
+      eligibility: 'none',
+      discounts,
+      fx,
+      referenceDate,
+    });
+
+    if (country === 'US') {
+      usEffectiveMonthly = calc.effectiveMonthly;
+    }
+
+    regions[country] = {
+      formatted:
+        calc.priceSource === 'unavailable' || calc.effectiveMonthly === null
+          ? null
+          : formatAmount(calc.effectiveMonthly, calc.currency),
+      priceSource: calc.priceSource,
+      vatStatus: resolveVatStatus(calc),
+      planName: calc.planName,
+    };
+  }
+
+  let priceBucket: PriceBucket;
+  if (tool.verification_status === 'pending' || usEffectiveMonthly === null) {
+    priceBucket = 'pending';
+  } else if (usEffectiveMonthly === 0) {
+    priceBucket = 'free';
+  } else if (usEffectiveMonthly <= 20) {
+    priceBucket = 'under_20';
+  } else {
+    priceBucket = 'over_20';
+  }
+
+  const freeLimitsSummary =
+    tool.free_limits.verification_status === 'verified'
+      ? locale === 'ko'
+        ? (tool.free_limits.summary_ko ?? tool.free_limits.summary_en)
+        : (tool.free_limits.summary_en ?? tool.free_limits.summary_ko)
+      : null;
+
+  return {
+    slug: tool.slug,
+    name: tool.name,
+    category: tool.category,
+    categoryLabel: t.categories[tool.category],
+    freePlanStatus,
+    priceBucket,
+    isPending: tool.verification_status === 'pending',
+    verificationStatus: tool.verification_status,
+    lastVerified: tool.last_verified,
+    isAffiliate: tool.monetization_type === 'affiliate',
+    sourceUrl: tool.source_url,
+    detailUrl: getLocalizedPath(`/tools/${tool.slug}`, locale),
+    freeLimitsSummary,
+    contextLabel: formatContextWindow(tool),
+    regions,
+  };
+});
+
+const categoryOptions = Array.from(new Set(rows.map((row) => row.category)));
+
+const clientPayload = {
+  locale,
+  defaultCountry,
+  totalCount: rows.length,
+  labels: {
+    pending: t.badges.pending,
+    officialLocal: t.badges.officialLocal,
+    fxConverted: t.badges.fxConverted,
+    vatIncluded: t.badges.vatIncluded,
+    vatExcluded: t.badges.vatExcluded,
+    usStateTaxExcluded: t.badges.usStateTaxExcluded,
+    vatPending: t.badges.vatPending,
+    resultTemplate:
+      locale === 'ko' ? '전체 {total}종 중 {shown}종 표시' : 'Showing {shown} of {total} services',
+  },
+  rowsBySlug: Object.fromEntries(rows.map((row) => [row.slug, row.regions])),
+};
+
+const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
+
+function getFreePlanBadgeClass(status: FreePlanStatus): string {
+  if (status === 'available') {
+    return 'bg-emerald-50 text-emerald-700 ring-emerald-200';
+  }
+  if (status === 'none') {
+    return 'bg-slate-100 text-slate-600 ring-slate-200';
+  }
+  return 'bg-amber-50 text-amber-800 ring-amber-200';
+}
+
+function getFreePlanLabel(status: FreePlanStatus): string {
+  if (status === 'available') return t.badges.freePlanAvailable;
+  if (status === 'none') return t.badges.freePlanNone;
+  return t.badges.freePlanPending;
+}
+
+function getVatLabel(vat: VatBadgeKey): string {
+  if (vat === 'included') return t.badges.vatIncluded;
+  if (vat === 'excluded') return t.badges.vatExcluded;
+  if (vat === 'us_state_tax') return t.badges.usStateTaxExcluded;
+  return t.badges.vatPending;
+}
+---
+
+<section id="summary-comparison" class="space-y-6" aria-labelledby="comparison-heading">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.home.comparison.eyebrow}
+      </p>
+      <h2 id="comparison-heading" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {t.home.comparison.heading}
+      </h2>
+      <p class="max-w-2xl text-sm leading-relaxed text-slate-600">
+        {t.home.comparison.subheading}
+      </p>
+    </div>
+
+    <p
+      id="comparison-result-count"
+      class="shrink-0 text-xs font-semibold text-slate-600"
+      aria-live="polite"
+    >
+      {t.home.comparison.resultCountLabel(rows.length, rows.length)}
+    </p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-4">
+        <span class="block text-xs font-semibold text-slate-700">
+          {t.home.comparison.filterLabels.country}
+        </span>
+        <div
+          class="mt-1.5 grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1"
+          role="group"
+          aria-label={t.home.comparison.filterLabels.country}
+        >
+          {REGIONS.map((region) => {
+            const selected = region === defaultCountry;
+            return (
+              <button
+                type="button"
+                data-filter-country={region}
+                aria-pressed={selected ? 'true' : 'false'}
+                class:list={[
+                  'rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+                  selected
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-slate-700 hover:bg-white hover:text-slate-900',
+                ]}
+              >
+                {region}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <label class="block lg:col-span-2">
+        <span class="block text-xs font-semibold text-slate-700">
+          {t.home.comparison.filterLabels.category}
+        </span>
+        <select
+          id="filter-category"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          <option value="all">{t.home.comparison.filterOptions.allCategories}</option>
+          {categoryOptions.map((cat) => (
+            <option value={cat}>{t.categories[cat]}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="block lg:col-span-2">
+        <span class="block text-xs font-semibold text-slate-700">
+          {t.home.comparison.filterLabels.freePlan}
+        </span>
+        <select
+          id="filter-free-plan"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          <option value="all">{t.home.comparison.filterOptions.allFreePlans}</option>
+          <option value="available">{t.home.comparison.filterOptions.freeAvailable}</option>
+          <option value="none">{t.home.comparison.filterOptions.freeNone}</option>
+          <option value="pending">{t.home.comparison.filterOptions.freePending}</option>
+        </select>
+      </label>
+
+      <label class="block lg:col-span-2">
+        <span class="block text-xs font-semibold text-slate-700">
+          {t.home.comparison.filterLabels.priceRange}
+        </span>
+        <select
+          id="filter-price-range"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          <option value="all">{t.home.comparison.filterOptions.allPrices}</option>
+          <option value="free">{t.home.comparison.filterOptions.priceFree}</option>
+          <option value="under_20">{t.home.comparison.filterOptions.priceUnder20}</option>
+          <option value="over_20">{t.home.comparison.filterOptions.priceOver20}</option>
+          <option value="pending">{t.home.comparison.filterOptions.pricePending}</option>
+        </select>
+      </label>
+
+      <div class="lg:col-span-2">
+        <button
+          type="button"
+          id="filter-reset-btn"
+          class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          {t.home.comparison.filterLabels.reset}
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">{t.home.comparison.legendTitle}</span>
+      <span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+        {t.badges.officialLocal}
+      </span>
+      <span class="inline-flex items-center rounded-md bg-sky-50 px-2 py-0.5 font-medium text-sky-700 ring-1 ring-inset ring-sky-200">
+        {t.badges.fxConverted}
+      </span>
+      <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
+        {t.badges.pending}
+      </span>
+    </div>
+  </div>
+
+  <!-- Desktop Table -->
+  <div class="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs md:block">
+    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+        <tr>
+          <th scope="col" class="px-5 py-3.5">{t.home.comparison.columns.service}</th>
+          <th scope="col" class="px-4 py-3.5">{t.home.comparison.columns.category}</th>
+          <th scope="col" class="px-4 py-3.5">{t.home.comparison.columns.freePlan}</th>
+          <th scope="col" class="px-4 py-3.5">
+            <span>{t.home.comparison.columns.effectiveMonthly}</span>
+            <span
+              data-active-country-badge
+              class="ml-1.5 rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700"
+            >
+              {defaultCountry}
+            </span>
+          </th>
+          <th scope="col" class="px-4 py-3.5">{t.home.comparison.columns.keyLimits}</th>
+          <th scope="col" class="px-4 py-3.5">{t.home.comparison.columns.status}</th>
+          <th scope="col" class="px-5 py-3.5 text-right">{t.home.comparison.columns.action}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 bg-white">
+        {rows.map((row) => {
+          const initialPrice = row.regions[defaultCountry];
+          return (
+            <tr
+              data-tool-row
+              data-slug={row.slug}
+              data-category={row.category}
+              data-free-plan={row.freePlanStatus}
+              data-price-bucket={row.priceBucket}
+              class="transition-colors hover:bg-slate-50/70"
+            >
+              <td class="px-5 py-4 align-top">
+                <div class="flex flex-col gap-1">
+                  <a
+                    href={row.detailUrl}
+                    class="font-semibold text-slate-900 hover:text-indigo-700 hover:underline"
+                  >
+                    {row.name}
+                  </a>
+                  {row.isAffiliate && (
+                    <span class="inline-flex w-fit items-center rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
+                      {t.badges.affiliateDisclosure}
+                    </span>
+                  )}
+                </div>
+              </td>
+              <td class="px-4 py-4 align-top text-slate-700">{row.categoryLabel}</td>
+              <td class="px-4 py-4 align-top">
+                <span
+                  class:list={[
+                    'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
+                    getFreePlanBadgeClass(row.freePlanStatus),
+                  ]}
+                >
+                  {getFreePlanLabel(row.freePlanStatus)}
+                </span>
+              </td>
+              <td class="px-4 py-4 align-top">
+                <div class="flex flex-col items-start gap-1">
+                  <span
+                    data-price-pending
+                    class:list={[
+                      'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
+                      initialPrice.formatted !== null && 'hidden',
+                    ]}
+                  >
+                    {t.badges.pending}
+                  </span>
+                  <span
+                    data-price-value
+                    class:list={[
+                      'font-semibold text-slate-900',
+                      initialPrice.formatted === null && 'hidden',
+                    ]}
+                  >
+                    {initialPrice.formatted ?? ''}
+                  </span>
+                  <div class="flex flex-wrap gap-1">
+                    <span
+                      data-price-source
+                      class:list={[
+                        'inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset',
+                        initialPrice.priceSource === 'official_local'
+                          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                          : initialPrice.priceSource === 'fx_converted'
+                            ? 'bg-sky-50 text-sky-700 ring-sky-200'
+                            : 'hidden',
+                      ]}
+                    >
+                      {initialPrice.priceSource === 'official_local'
+                        ? t.badges.officialLocal
+                        : initialPrice.priceSource === 'fx_converted'
+                          ? t.badges.fxConverted
+                          : ''}
+                    </span>
+                    <span
+                      data-price-vat
+                      class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600"
+                    >
+                      {getVatLabel(initialPrice.vatStatus)}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td class="max-w-xs px-4 py-4 align-top text-xs leading-relaxed text-slate-600">
+                {row.freeLimitsSummary || row.contextLabel ? (
+                  <div class="space-y-1">
+                    {row.freeLimitsSummary && (
+                      <p>
+                        <span class="font-semibold text-slate-700">
+                          {t.home.comparison.freeLimitsPrefix}{' '}
+                        </span>
+                        {row.freeLimitsSummary}
+                      </p>
+                    )}
+                    {row.contextLabel && (
+                      <p>
+                        <span class="font-semibold text-slate-700">
+                          {t.home.comparison.contextPrefix}{' '}
+                        </span>
+                        {row.contextLabel}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.home.comparison.limitsPendingLabel}
+                  </span>
+                )}
+              </td>
+              <td class="px-4 py-4 align-top">
+                <div class="flex flex-col items-start gap-1">
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ring-inset',
+                      row.isPending
+                        ? 'bg-amber-50 text-amber-800 ring-amber-200'
+                        : 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+                    ]}
+                  >
+                    {row.isPending ? t.badges.pending : t.badges.verified}
+                  </span>
+                  <span class="text-[11px] text-slate-500">
+                    {t.home.comparison.lastVerifiedPrefix}: {row.lastVerified}
+                  </span>
+                </div>
+              </td>
+              <td class="px-5 py-4 text-right align-top whitespace-nowrap">
+                <div class="inline-flex flex-col items-end gap-1.5">
+                  <a
+                    href={row.detailUrl}
+                    class="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+                  >
+                    {t.home.comparison.viewDetails}
+                  </a>
+                  <a
+                    href={row.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-medium text-slate-500 hover:text-indigo-700 hover:underline"
+                  >
+                    {t.home.comparison.officialSource} ↗
+                  </a>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Cards -->
+  <div class="grid gap-4 md:hidden">
+    {rows.map((row) => {
+      const initialPrice = row.regions[defaultCountry];
+      return (
+        <article
+          data-tool-card
+          data-slug={row.slug}
+          data-category={row.category}
+          data-free-plan={row.freePlanStatus}
+          data-price-bucket={row.priceBucket}
+          class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <a
+                href={row.detailUrl}
+                class="text-base font-bold text-slate-900 hover:text-indigo-700 hover:underline"
+              >
+                {row.name}
+              </a>
+              <p class="mt-0.5 text-xs text-slate-500">{row.categoryLabel}</p>
+            </div>
+            <span
+              class:list={[
+                'inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ring-inset',
+                row.isPending
+                  ? 'bg-amber-50 text-amber-800 ring-amber-200'
+                  : 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+              ]}
+            >
+              {row.isPending ? t.badges.pending : t.badges.verified}
+            </span>
+          </div>
+
+          {row.isAffiliate && (
+            <p class="mt-2 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
+              {t.badges.affiliateDisclosure}
+            </p>
+          )}
+
+          <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-xs">
+            <div>
+              <dt class="font-medium text-slate-500">
+                {t.home.comparison.columns.effectiveMonthly}{' '}
+                <span data-active-country-badge class="font-bold text-indigo-700">
+                  ({defaultCountry})
+                </span>
+              </dt>
+              <dd class="mt-1 flex flex-col items-start gap-1">
+                <span
+                  data-price-pending
+                  class:list={[
+                    'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
+                    initialPrice.formatted !== null && 'hidden',
+                  ]}
+                >
+                  {t.badges.pending}
+                </span>
+                <span
+                  data-price-value
+                  class:list={[
+                    'text-sm font-bold text-slate-900',
+                    initialPrice.formatted === null && 'hidden',
+                  ]}
+                >
+                  {initialPrice.formatted ?? ''}
+                </span>
+                <div class="flex flex-wrap gap-1">
+                  <span
+                    data-price-source
+                    class:list={[
+                      'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset',
+                      initialPrice.priceSource === 'official_local'
+                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                        : initialPrice.priceSource === 'fx_converted'
+                          ? 'bg-sky-50 text-sky-700 ring-sky-200'
+                          : 'hidden',
+                    ]}
+                  >
+                    {initialPrice.priceSource === 'official_local'
+                      ? t.badges.officialLocal
+                      : initialPrice.priceSource === 'fx_converted'
+                        ? t.badges.fxConverted
+                        : ''}
+                  </span>
+                  <span
+                    data-price-vat
+                    class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
+                  >
+                    {getVatLabel(initialPrice.vatStatus)}
+                  </span>
+                </div>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="font-medium text-slate-500">{t.home.comparison.columns.freePlan}</dt>
+              <dd class="mt-1">
+                <span
+                  class:list={[
+                    'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
+                    getFreePlanBadgeClass(row.freePlanStatus),
+                  ]}
+                >
+                  {getFreePlanLabel(row.freePlanStatus)}
+                </span>
+              </dd>
+            </div>
+
+            <div class="col-span-2">
+              <dt class="font-medium text-slate-500">{t.home.comparison.columns.keyLimits}</dt>
+              <dd class="mt-1 text-slate-700">
+                {row.freeLimitsSummary || row.contextLabel ? (
+                  <span>{[row.freeLimitsSummary, row.contextLabel].filter(Boolean).join(' · ')}</span>
+                ) : (
+                  <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
+                    {t.home.comparison.limitsPendingLabel}
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+            <span class="text-[11px] text-slate-500">
+              {t.home.comparison.lastVerifiedPrefix}: {row.lastVerified}
+            </span>
+            <div class="flex items-center gap-3">
+              <a
+                href={row.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-slate-500 hover:text-indigo-700 hover:underline"
+              >
+                {t.home.comparison.officialSource} ↗
+              </a>
+              <a
+                href={row.detailUrl}
+                class="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+              >
+                {t.home.comparison.viewDetails}
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Empty Filter State -->
+  <div
+    id="comparison-empty-state"
+    class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center"
+  >
+    <p class="text-sm font-semibold text-slate-900">{t.home.comparison.emptyFilterTitle}</p>
+    <p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-600">
+      {t.home.comparison.emptyFilterDescription}
+    </p>
+    <button
+      type="button"
+      id="empty-filter-reset-btn"
+      class="mt-4 inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500"
+    >
+      {t.home.comparison.filterLabels.reset}
+    </button>
+  </div>
+
+  <p class="text-xs leading-relaxed text-slate-500">{t.home.comparison.regionalNotice}</p>
+
+  <script
+    type="application/json"
+    id="home-comparison-payload"
+    set:html={safeJsonPayload}
+  />
+</section>
+
+<script>
+  type RegionKey = 'US' | 'KR' | 'EU' | 'JP';
+  type PriceSourceKey = 'official_local' | 'fx_converted' | 'unavailable';
+  type VatKey = 'included' | 'excluded' | 'us_state_tax' | 'pending';
+
+  interface RegionEntry {
+    formatted: string | null;
+    priceSource: PriceSourceKey;
+    vatStatus: VatKey;
+    planName: string;
+  }
+
+  interface ComparisonPayload {
+    locale: 'en' | 'ko';
+    defaultCountry: RegionKey;
+    totalCount: number;
+    labels: {
+      pending: string;
+      officialLocal: string;
+      fxConverted: string;
+      vatIncluded: string;
+      vatExcluded: string;
+      usStateTaxExcluded: string;
+      vatPending: string;
+      resultTemplate: string;
+    };
+    rowsBySlug: Record<string, Record<RegionKey, RegionEntry>>;
+  }
+
+  const payloadEl = document.getElementById('home-comparison-payload');
+  if (payloadEl?.textContent) {
+    const payload = JSON.parse(payloadEl.textContent) as ComparisonPayload;
+    let activeCountry: RegionKey = payload.defaultCountry;
+
+    const countryButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-filter-country]'),
+    );
+    const categorySelect = document.getElementById('filter-category');
+    const freePlanSelect = document.getElementById('filter-free-plan');
+    const priceRangeSelect = document.getElementById('filter-price-range');
+    const resetBtn = document.getElementById('filter-reset-btn');
+    const emptyResetBtn = document.getElementById('empty-filter-reset-btn');
+    const emptyState = document.getElementById('comparison-empty-state');
+    const resultCount = document.getElementById('comparison-result-count');
+    const desktopRows = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-row]'));
+    const mobileCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
+    const countryBadges = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-active-country-badge]'),
+    );
+
+    const vatLabelFor = (vat: VatKey): string => {
+      if (vat === 'included') return payload.labels.vatIncluded;
+      if (vat === 'excluded') return payload.labels.vatExcluded;
+      if (vat === 'us_state_tax') return payload.labels.usStateTaxExcluded;
+      return payload.labels.vatPending;
+    };
+
+    const updateElementPrice = (container: HTMLElement, country: RegionKey): void => {
+      const slug = container.dataset.slug;
+      if (!slug) return;
+      const entry = payload.rowsBySlug[slug]?.[country];
+      if (!entry) return;
+
+      const pendingBadge = container.querySelector('[data-price-pending]');
+      const valueEl = container.querySelector('[data-price-value]');
+      const sourceEl = container.querySelector('[data-price-source]');
+      const vatEl = container.querySelector('[data-price-vat]');
+
+      if (pendingBadge instanceof HTMLElement) {
+        pendingBadge.classList.toggle('hidden', entry.formatted !== null);
+        pendingBadge.textContent = payload.labels.pending;
+      }
+
+      if (valueEl instanceof HTMLElement) {
+        valueEl.classList.toggle('hidden', entry.formatted === null);
+        valueEl.textContent = entry.formatted ?? '';
+      }
+
+      if (sourceEl instanceof HTMLElement) {
+        sourceEl.classList.remove(
+          'hidden',
+          'bg-emerald-50',
+          'text-emerald-700',
+          'ring-emerald-200',
+          'bg-sky-50',
+          'text-sky-700',
+          'ring-sky-200',
+        );
+        if (entry.priceSource === 'official_local') {
+          sourceEl.textContent = payload.labels.officialLocal;
+          sourceEl.classList.add('bg-emerald-50', 'text-emerald-700', 'ring-emerald-200');
+        } else if (entry.priceSource === 'fx_converted') {
+          sourceEl.textContent = payload.labels.fxConverted;
+          sourceEl.classList.add('bg-sky-50', 'text-sky-700', 'ring-sky-200');
+        } else {
+          sourceEl.textContent = '';
+          sourceEl.classList.add('hidden');
+        }
+      }
+
+      if (vatEl instanceof HTMLElement) {
+        vatEl.textContent = vatLabelFor(entry.vatStatus);
+      }
+    };
+
+    const applyFilters = (): void => {
+      const category =
+        categorySelect instanceof HTMLSelectElement ? categorySelect.value : 'all';
+      const freePlan =
+        freePlanSelect instanceof HTMLSelectElement ? freePlanSelect.value : 'all';
+      const priceRange =
+        priceRangeSelect instanceof HTMLSelectElement ? priceRangeSelect.value : 'all';
+
+      let shownDesktop = 0;
+
+      const updateVisibility = (el: HTMLElement, countIt: boolean): void => {
+        const matchesCategory = category === 'all' || el.dataset.category === category;
+        const matchesFreePlan = freePlan === 'all' || el.dataset.freePlan === freePlan;
+        const matchesPrice = priceRange === 'all' || el.dataset.priceBucket === priceRange;
+        const visible = matchesCategory && matchesFreePlan && matchesPrice;
+        el.classList.toggle('hidden', !visible);
+        updateElementPrice(el, activeCountry);
+        if (visible && countIt) {
+          shownDesktop += 1;
+        }
+      };
+
+      desktopRows.forEach((row) => updateVisibility(row, true));
+      mobileCards.forEach((card) => updateVisibility(card, false));
+
+      countryButtons.forEach((btn) => {
+        const isActive = btn.dataset.filterCountry === activeCountry;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('bg-indigo-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-xs', isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+        btn.classList.toggle('hover:bg-white', !isActive);
+        btn.classList.toggle('hover:text-slate-900', !isActive);
+      });
+
+      countryBadges.forEach((badge) => {
+        const isWrapped = badge.textContent?.trim().startsWith('(') ?? false;
+        badge.textContent = isWrapped ? `(${activeCountry})` : activeCountry;
+      });
+
+      if (resultCount instanceof HTMLElement) {
+        resultCount.textContent = payload.labels.resultTemplate
+          .replace('{shown}', String(shownDesktop))
+          .replace('{total}', String(payload.totalCount));
+      }
+
+      if (emptyState instanceof HTMLElement) {
+        emptyState.classList.toggle('hidden', shownDesktop > 0);
+      }
+    };
+
+    const resetAllFilters = (): void => {
+      activeCountry = payload.defaultCountry;
+      if (categorySelect instanceof HTMLSelectElement) categorySelect.value = 'all';
+      if (freePlanSelect instanceof HTMLSelectElement) freePlanSelect.value = 'all';
+      if (priceRangeSelect instanceof HTMLSelectElement) priceRangeSelect.value = 'all';
+      applyFilters();
+    };
+
+    countryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.filterCountry;
+        if (code === 'US' || code === 'KR' || code === 'EU' || code === 'JP') {
+          activeCountry = code;
+          applyFilters();
+        }
+      });
+    });
+
+    if (categorySelect instanceof HTMLSelectElement) {
+      categorySelect.addEventListener('change', applyFilters);
+    }
+    if (freePlanSelect instanceof HTMLSelectElement) {
+      freePlanSelect.addEventListener('change', applyFilters);
+    }
+    if (priceRangeSelect instanceof HTMLSelectElement) {
+      priceRangeSelect.addEventListener('change', applyFilters);
+    }
+    if (resetBtn instanceof HTMLButtonElement) {
+      resetBtn.addEventListener('click', resetAllFilters);
+    }
+    if (emptyResetBtn instanceof HTMLButtonElement) {
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+    }
+  }
+</script>

@@ -1,0 +1,451 @@
+---
+import {
+  CORE_TOOL_SLUGS,
+  getCommonTranslations,
+  getLocalizedPath,
+  type CoreToolSlug,
+  type Locale,
+  type QuizBudget,
+  type QuizKoreanImportance,
+  type QuizUseCase,
+} from '../../i18n/common';
+import type { Tool } from '../../schemas/tool';
+
+export interface Props {
+  locale: Locale;
+  tools: Tool[];
+}
+
+const { locale, tools } = Astro.props;
+const t = getCommonTranslations(locale);
+const compareBaseUrl = getLocalizedPath('/compare', locale);
+
+const useCaseKeys: readonly QuizUseCase[] = ['writing', 'coding', 'research', 'multimodal'];
+const budgetKeys: readonly QuizBudget[] = ['free', 'under_20', 'unlimited'];
+const koreanKeys: readonly QuizKoreanImportance[] = ['high', 'medium', 'low'];
+
+const toolBySlug = new Map<string, Tool>(tools.map((tool) => [tool.slug, tool]));
+
+const toolMeta: Record<
+  CoreToolSlug,
+  {
+    slug: CoreToolSlug;
+    name: string;
+    verificationStatus: Tool['verification_status'];
+    detailUrl: string;
+  }
+> = {
+  chatgpt: {
+    slug: 'chatgpt',
+    name: toolBySlug.get('chatgpt')?.name ?? 'ChatGPT',
+    verificationStatus: toolBySlug.get('chatgpt')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/chatgpt', locale),
+  },
+  claude: {
+    slug: 'claude',
+    name: toolBySlug.get('claude')?.name ?? 'Claude',
+    verificationStatus: toolBySlug.get('claude')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/claude', locale),
+  },
+  gemini: {
+    slug: 'gemini',
+    name: toolBySlug.get('gemini')?.name ?? 'Gemini',
+    verificationStatus: toolBySlug.get('gemini')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/gemini', locale),
+  },
+  perplexity: {
+    slug: 'perplexity',
+    name: toolBySlug.get('perplexity')?.name ?? 'Perplexity',
+    verificationStatus: toolBySlug.get('perplexity')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/perplexity', locale),
+  },
+  grok: {
+    slug: 'grok',
+    name: toolBySlug.get('grok')?.name ?? 'Grok',
+    verificationStatus: toolBySlug.get('grok')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/grok', locale),
+  },
+};
+
+const quizPayload = {
+  locale,
+  compareBaseUrl,
+  coreSlugs: CORE_TOOL_SLUGS,
+  tools: toolMeta,
+  badges: {
+    pending: t.badges.pending,
+    verified: t.badges.verified,
+    primary: t.home.quiz.primaryBadge,
+    secondary: t.home.quiz.secondaryBadge,
+    viewDetails: t.home.quiz.viewToolDetails,
+  },
+  reasons: t.home.quiz.reasons,
+};
+
+const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
+---
+
+<section
+  id="find-right-ai"
+  class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:p-10"
+  aria-labelledby="quiz-heading"
+>
+  <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+    <div class="space-y-6 lg:col-span-7">
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+          {t.home.quiz.eyebrow}
+        </p>
+        <h2 id="quiz-heading" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          {t.home.quiz.heading}
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-600">{t.home.quiz.subheading}</p>
+      </div>
+
+      <form id="right-ai-quiz-form" class="space-y-6">
+        <fieldset class="space-y-2.5">
+          <legend class="text-sm font-semibold text-slate-900">
+            {t.home.quiz.questions.useCase}
+          </legend>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            {useCaseKeys.map((key) => (
+              <label class="group relative flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
+                <input
+                  type="radio"
+                  name="quiz-use-case"
+                  value={key}
+                  class="mt-0.5 h-4 w-4 shrink-0 border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                <span class="min-w-0">
+                  <span class="block text-sm font-semibold text-slate-900">
+                    {t.home.quiz.options.useCase[key].label}
+                  </span>
+                  <span class="mt-0.5 block text-xs text-slate-600">
+                    {t.home.quiz.options.useCase[key].hint}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-2.5">
+          <legend class="text-sm font-semibold text-slate-900">
+            {t.home.quiz.questions.budget}
+          </legend>
+          <div class="grid gap-2.5 sm:grid-cols-3">
+            {budgetKeys.map((key) => (
+              <label class="group relative flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
+                <input
+                  type="radio"
+                  name="quiz-budget"
+                  value={key}
+                  class="mt-0.5 h-4 w-4 shrink-0 border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                <span class="min-w-0">
+                  <span class="block text-sm font-semibold text-slate-900">
+                    {t.home.quiz.options.budget[key].label}
+                  </span>
+                  <span class="mt-0.5 block text-xs text-slate-600">
+                    {t.home.quiz.options.budget[key].hint}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-2.5">
+          <legend class="text-sm font-semibold text-slate-900">
+            {t.home.quiz.questions.korean}
+          </legend>
+          <div class="grid gap-2.5 sm:grid-cols-3">
+            {koreanKeys.map((key) => (
+              <label class="group relative flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
+                <input
+                  type="radio"
+                  name="quiz-korean"
+                  value={key}
+                  class="mt-0.5 h-4 w-4 shrink-0 border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                <span class="min-w-0">
+                  <span class="block text-sm font-semibold text-slate-900">
+                    {t.home.quiz.options.korean[key].label}
+                  </span>
+                  <span class="mt-0.5 block text-xs text-slate-600">
+                    {t.home.quiz.options.korean[key].hint}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="pt-1">
+          <button
+            type="button"
+            id="quiz-reset-btn"
+            class="text-xs font-semibold text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline"
+          >
+            {t.home.quiz.resetQuiz}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div
+        class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+        aria-live="polite"
+      >
+        <div id="quiz-incomplete-state" class="space-y-3 py-8 text-center">
+          <div
+            class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6V16h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 21h4" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">{t.home.quiz.incompleteTitle}</h3>
+          <p class="mx-auto max-w-xs text-xs leading-relaxed text-slate-600">
+            {t.home.quiz.incompleteDescription}
+          </p>
+        </div>
+
+        <div id="quiz-result-state" class="hidden space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-base font-bold text-slate-900">{t.home.quiz.resultHeading}</h3>
+            <p class="text-xs text-slate-600">{t.home.quiz.resultSubheading}</p>
+          </div>
+
+          <div id="quiz-result-list" class="space-y-3"></div>
+
+          <p id="quiz-result-summary" class="rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200"></p>
+
+          <p class="text-[11px] leading-relaxed text-slate-500">
+            {t.home.quiz.pendingPriceNotice}
+          </p>
+
+          <a
+            id="quiz-compare-link"
+            href={compareBaseUrl}
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          >
+            {t.home.quiz.goToCompare}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="home-quiz-payload"
+    set:html={safeQuizPayload}
+  />
+</section>
+
+<script>
+  type UseCase = 'writing' | 'coding' | 'research' | 'multimodal';
+  type Budget = 'free' | 'under_20' | 'unlimited';
+  type KoreanImportance = 'high' | 'medium' | 'low';
+  type CoreSlug = 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+
+  interface ToolMeta {
+    slug: CoreSlug;
+    name: string;
+    verificationStatus: 'verified' | 'pending';
+    detailUrl: string;
+  }
+
+  interface QuizPayload {
+    locale: 'en' | 'ko';
+    compareBaseUrl: string;
+    tools: Record<CoreSlug, ToolMeta>;
+    badges: {
+      pending: string;
+      verified: string;
+      primary: string;
+      secondary: string;
+      viewDetails: string;
+    };
+    reasons: {
+      useCase: Record<UseCase, string>;
+      budget: Record<Budget, string>;
+      korean: Record<KoreanImportance, string>;
+      toolStrength: Record<CoreSlug, string>;
+    };
+  }
+
+  const pickRecommendations = (
+    useCase: UseCase,
+    budget: Budget,
+    korean: KoreanImportance,
+  ): CoreSlug[] => {
+    if (useCase === 'writing') {
+      if (korean === 'high') {
+        return ['chatgpt', 'claude'];
+      }
+      if (budget === 'free') {
+        return ['claude', 'gemini'];
+      }
+      return ['claude', 'chatgpt'];
+    }
+
+    if (useCase === 'coding') {
+      if (budget === 'free') {
+        return ['chatgpt', 'gemini'];
+      }
+      if (budget === 'under_20') {
+        return ['claude', 'chatgpt'];
+      }
+      return ['claude', 'chatgpt'];
+    }
+
+    if (useCase === 'research') {
+      if (korean === 'high') {
+        return ['perplexity', 'chatgpt'];
+      }
+      if (budget === 'unlimited' && korean === 'low') {
+        return ['perplexity', 'grok'];
+      }
+      return ['perplexity', 'gemini'];
+    }
+
+    // multimodal
+    if (korean === 'high') {
+      return ['gemini', 'chatgpt'];
+    }
+    if (budget === 'unlimited' && korean === 'low') {
+      return ['chatgpt', 'grok'];
+    }
+    return ['gemini', 'chatgpt'];
+  };
+
+  const payloadEl = document.getElementById('home-quiz-payload');
+  const formEl = document.getElementById('right-ai-quiz-form');
+
+  if (payloadEl?.textContent && formEl instanceof HTMLFormElement) {
+    const payload = JSON.parse(payloadEl.textContent) as QuizPayload;
+    const incompleteState = document.getElementById('quiz-incomplete-state');
+    const resultState = document.getElementById('quiz-result-state');
+    const resultList = document.getElementById('quiz-result-list');
+    const resultSummary = document.getElementById('quiz-result-summary');
+    const compareLink = document.getElementById('quiz-compare-link');
+    const resetBtn = document.getElementById('quiz-reset-btn');
+
+    const getSelected = (name: string): string | null => {
+      const checked = formEl.querySelector(`input[name="${name}"]:checked`);
+      return checked instanceof HTMLInputElement ? checked.value : null;
+    };
+
+    const renderCard = (tool: ToolMeta, isPrimary: boolean): HTMLElement => {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-slate-200 bg-white p-4 shadow-2xs';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2';
+
+      const titleGroup = document.createElement('div');
+      titleGroup.className = 'flex items-center gap-2';
+
+      const badge = document.createElement('span');
+      badge.className = isPrimary
+        ? 'inline-flex items-center rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200'
+        : 'inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700';
+      badge.textContent = isPrimary ? payload.badges.primary : payload.badges.secondary;
+
+      const name = document.createElement('span');
+      name.className = 'text-sm font-bold text-slate-900';
+      name.textContent = tool.name;
+
+      titleGroup.appendChild(name);
+      titleGroup.appendChild(badge);
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className =
+        tool.verificationStatus === 'pending'
+          ? 'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200'
+          : 'inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200';
+      statusBadge.textContent =
+        tool.verificationStatus === 'pending' ? payload.badges.pending : payload.badges.verified;
+
+      header.appendChild(titleGroup);
+      header.appendChild(statusBadge);
+
+      const desc = document.createElement('p');
+      desc.className = 'mt-2 text-xs leading-relaxed text-slate-600';
+      desc.textContent = payload.reasons.toolStrength[tool.slug];
+
+      const link = document.createElement('a');
+      link.href = tool.detailUrl;
+      link.className =
+        'mt-2.5 inline-flex items-center text-xs font-semibold text-indigo-700 hover:underline';
+      link.textContent = `${payload.badges.viewDetails} →`;
+
+      card.appendChild(header);
+      card.appendChild(desc);
+      card.appendChild(link);
+      return card;
+    };
+
+    const updateQuiz = (): void => {
+      const useCase = getSelected('quiz-use-case') as UseCase | null;
+      const budget = getSelected('quiz-budget') as Budget | null;
+      const korean = getSelected('quiz-korean') as KoreanImportance | null;
+
+      if (!useCase || !budget || !korean) {
+        incompleteState?.classList.remove('hidden');
+        resultState?.classList.add('hidden');
+        return;
+      }
+
+      const picks = pickRecommendations(useCase, budget, korean);
+
+      if (resultList instanceof HTMLElement) {
+        resultList.replaceChildren();
+        picks.forEach((slug, index) => {
+          const tool = payload.tools[slug];
+          if (tool) {
+            resultList.appendChild(renderCard(tool, index === 0));
+          }
+        });
+      }
+
+      if (resultSummary instanceof HTMLElement) {
+        resultSummary.textContent = [
+          payload.reasons.useCase[useCase],
+          payload.reasons.budget[budget],
+          payload.reasons.korean[korean],
+        ].join(' ');
+      }
+
+      if (compareLink instanceof HTMLAnchorElement) {
+        const params = new URLSearchParams({
+          use: useCase,
+          budget,
+          korean,
+          tools: picks.join(','),
+        });
+        compareLink.href = `${payload.compareBaseUrl}?${params.toString()}`;
+      }
+
+      incompleteState?.classList.add('hidden');
+      resultState?.classList.remove('hidden');
+    };
+
+    formEl.addEventListener('change', updateQuiz);
+
+    if (resetBtn instanceof HTMLButtonElement) {
+      resetBtn.addEventListener('click', () => {
+        formEl.reset();
+        updateQuiz();
+      });
+    }
+  }
+</script>
