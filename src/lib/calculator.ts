@@ -607,6 +607,7 @@ export function calculatePrice(input: CalculatePriceInput): PriceCalculationResu
     referenceDate,
     region: country,
     toolSlug: tool.slug,
+    planId: resolvedPlan.plan_id,
     eligibility: normalizedEligibility,
     verifiedOnly: true,
   });
@@ -626,14 +627,22 @@ export function calculatePrice(input: CalculatePriceInput): PriceCalculationResu
   const counterpartPlan = findSiblingPlan(tool.plans, resolvedPlan, oppositeCycle);
 
   if (counterpartPlan) {
+    const counterpartDiscounts = filterDiscounts(discounts, {
+      referenceDate,
+      region: country,
+      toolSlug: tool.slug,
+      planId: counterpartPlan.plan_id,
+      eligibility: normalizedEligibility,
+      verifiedOnly: true,
+    });
     const monthlyEval =
       billingCycle === 'monthly'
         ? primaryEval
-        : evaluatePlanForPlatform(counterpartPlan, country, platform, fx, eligibleDiscounts, false);
+        : evaluatePlanForPlatform(counterpartPlan, country, platform, fx, counterpartDiscounts, false);
     const annualEval =
       billingCycle === 'annual'
         ? primaryEval
-        : evaluatePlanForPlatform(counterpartPlan, country, platform, fx, eligibleDiscounts, false);
+        : evaluatePlanForPlatform(counterpartPlan, country, platform, fx, counterpartDiscounts, false);
 
     if (monthlyEval.priceSource !== 'unavailable' && annualEval.priceSource !== 'unavailable') {
       const annualTotalInMonthlyCurrency = convertCurrency(

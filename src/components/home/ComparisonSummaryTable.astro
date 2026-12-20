@@ -21,7 +21,7 @@ export interface Props {
 
 type FreePlanStatus = 'available' | 'none' | 'pending';
 type PriceBucket = 'free' | 'under_20' | 'over_20' | 'pending';
-type VatBadgeKey = 'included' | 'excluded' | 'us_state_tax' | 'pending';
+type VatBadgeKey = 'included' | 'vat_added' | 'excluded' | 'us_state_tax' | 'pending';
 
 interface SerializedRegionPrice {
   formatted: string | null;
@@ -121,7 +121,13 @@ function resolveVatStatus(calc: PriceCalculationResult): VatBadgeKey {
   if (calc.usStateTaxExcluded) {
     return 'us_state_tax';
   }
-  return calc.vatIncludedInSource ? 'included' : 'excluded';
+  if (calc.vatIncludedInSource) {
+    return 'included';
+  }
+  if ((calc.vatAppliedRate ?? 0) > 0) {
+    return 'vat_added';
+  }
+  return 'excluded';
 }
 
 function formatContextWindow(tool: Tool): string | null {
@@ -224,6 +230,7 @@ const clientPayload = {
     officialLocal: t.badges.officialLocal,
     fxConverted: t.badges.fxConverted,
     vatIncluded: t.badges.vatIncluded,
+    vatAdded: t.badges.vatAdded,
     vatExcluded: t.badges.vatExcluded,
     usStateTaxExcluded: t.badges.usStateTaxExcluded,
     vatPending: t.badges.vatPending,
@@ -253,6 +260,7 @@ function getFreePlanLabel(status: FreePlanStatus): string {
 
 function getVatLabel(vat: VatBadgeKey): string {
   if (vat === 'included') return t.badges.vatIncluded;
+  if (vat === 'vat_added') return t.badges.vatAdded;
   if (vat === 'excluded') return t.badges.vatExcluded;
   if (vat === 'us_state_tax') return t.badges.usStateTaxExcluded;
   return t.badges.vatPending;
@@ -449,10 +457,16 @@ function getVatLabel(vat: VatBadgeKey): string {
               <td class="px-4 py-4 align-top">
                 <div class="flex flex-col items-start gap-1">
                   <span
+                    data-price-plan
+                    class="text-[11px] font-medium text-slate-500"
+                  >
+                    {initialPrice.planName}
+                  </span>
+                  <span
                     data-price-pending
                     class:list={[
-                      'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
-                      initialPrice.formatted !== null && 'hidden',
+                      'items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
+                      initialPrice.formatted !== null ? 'hidden' : 'inline-flex',
                     ]}
                   >
                     {t.badges.pending}
@@ -470,11 +484,11 @@ function getVatLabel(vat: VatBadgeKey): string {
                     <span
                       data-price-source
                       class:list={[
-                        'inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset',
+                        'items-center rounded px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset',
                         initialPrice.priceSource === 'official_local'
-                          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                          ? 'inline-flex bg-emerald-50 text-emerald-700 ring-emerald-200'
                           : initialPrice.priceSource === 'fx_converted'
-                            ? 'bg-sky-50 text-sky-700 ring-sky-200'
+                            ? 'inline-flex bg-sky-50 text-sky-700 ring-sky-200'
                             : 'hidden',
                       ]}
                     >
@@ -612,10 +626,16 @@ function getVatLabel(vat: VatBadgeKey): string {
               </dt>
               <dd class="mt-1 flex flex-col items-start gap-1">
                 <span
+                  data-price-plan
+                  class="text-[11px] font-medium text-slate-500"
+                >
+                  {initialPrice.planName}
+                </span>
+                <span
                   data-price-pending
                   class:list={[
-                    'inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
-                    initialPrice.formatted !== null && 'hidden',
+                    'items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200',
+                    initialPrice.formatted !== null ? 'hidden' : 'inline-flex',
                   ]}
                 >
                   {t.badges.pending}
@@ -633,11 +653,11 @@ function getVatLabel(vat: VatBadgeKey): string {
                   <span
                     data-price-source
                     class:list={[
-                      'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset',
+                      'items-center rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset',
                       initialPrice.priceSource === 'official_local'
-                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                        ? 'inline-flex bg-emerald-50 text-emerald-700 ring-emerald-200'
                         : initialPrice.priceSource === 'fx_converted'
-                          ? 'bg-sky-50 text-sky-700 ring-sky-200'
+                          ? 'inline-flex bg-sky-50 text-sky-700 ring-sky-200'
                           : 'hidden',
                     ]}
                   >
@@ -741,7 +761,7 @@ function getVatLabel(vat: VatBadgeKey): string {
 <script>
   type RegionKey = 'US' | 'KR' | 'EU' | 'JP';
   type PriceSourceKey = 'official_local' | 'fx_converted' | 'unavailable';
-  type VatKey = 'included' | 'excluded' | 'us_state_tax' | 'pending';
+  type VatKey = 'included' | 'vat_added' | 'excluded' | 'us_state_tax' | 'pending';
 
   interface RegionEntry {
     formatted: string | null;
@@ -759,6 +779,7 @@ function getVatLabel(vat: VatBadgeKey): string {
       officialLocal: string;
       fxConverted: string;
       vatIncluded: string;
+      vatAdded: string;
       vatExcluded: string;
       usStateTaxExcluded: string;
       vatPending: string;
@@ -790,6 +811,7 @@ function getVatLabel(vat: VatBadgeKey): string {
 
     const vatLabelFor = (vat: VatKey): string => {
       if (vat === 'included') return payload.labels.vatIncluded;
+      if (vat === 'vat_added') return payload.labels.vatAdded;
       if (vat === 'excluded') return payload.labels.vatExcluded;
       if (vat === 'us_state_tax') return payload.labels.usStateTaxExcluded;
       return payload.labels.vatPending;
@@ -801,13 +823,20 @@ function getVatLabel(vat: VatBadgeKey): string {
       const entry = payload.rowsBySlug[slug]?.[country];
       if (!entry) return;
 
+      const planEl = container.querySelector('[data-price-plan]');
       const pendingBadge = container.querySelector('[data-price-pending]');
       const valueEl = container.querySelector('[data-price-value]');
       const sourceEl = container.querySelector('[data-price-source]');
       const vatEl = container.querySelector('[data-price-vat]');
 
+      if (planEl instanceof HTMLElement) {
+        planEl.textContent = entry.planName;
+      }
+
       if (pendingBadge instanceof HTMLElement) {
-        pendingBadge.classList.toggle('hidden', entry.formatted !== null);
+        const hidePending = entry.formatted !== null;
+        pendingBadge.classList.toggle('hidden', hidePending);
+        pendingBadge.classList.toggle('inline-flex', !hidePending);
         pendingBadge.textContent = payload.labels.pending;
       }
 
@@ -819,6 +848,7 @@ function getVatLabel(vat: VatBadgeKey): string {
       if (sourceEl instanceof HTMLElement) {
         sourceEl.classList.remove(
           'hidden',
+          'inline-flex',
           'bg-emerald-50',
           'text-emerald-700',
           'ring-emerald-200',
@@ -828,10 +858,10 @@ function getVatLabel(vat: VatBadgeKey): string {
         );
         if (entry.priceSource === 'official_local') {
           sourceEl.textContent = payload.labels.officialLocal;
-          sourceEl.classList.add('bg-emerald-50', 'text-emerald-700', 'ring-emerald-200');
+          sourceEl.classList.add('inline-flex', 'bg-emerald-50', 'text-emerald-700', 'ring-emerald-200');
         } else if (entry.priceSource === 'fx_converted') {
           sourceEl.textContent = payload.labels.fxConverted;
-          sourceEl.classList.add('bg-sky-50', 'text-sky-700', 'ring-sky-200');
+          sourceEl.classList.add('inline-flex', 'bg-sky-50', 'text-sky-700', 'ring-sky-200');
         } else {
           sourceEl.textContent = '';
           sourceEl.classList.add('hidden');

@@ -144,20 +144,20 @@ describe('guideHelpers', () => {
     const allPublished = [enGuide, koGuide, unpairedEn];
 
     expect(resolveGuideAlternatePaths(enGuide, allPublished)).toEqual({
-      enPath: '/guides/web-vs-app-store-en',
-      koPath: '/ko/guides/web-vs-app-store-kr',
+      enPath: '/guides/web-vs-app-store-en/',
+      koPath: '/ko/guides/web-vs-app-store-kr/',
       hasPairedTranslation: true,
     });
 
     expect(resolveGuideAlternatePaths(koGuide, allPublished)).toEqual({
-      enPath: '/guides/web-vs-app-store-en',
-      koPath: '/ko/guides/web-vs-app-store-kr',
+      enPath: '/guides/web-vs-app-store-en/',
+      koPath: '/ko/guides/web-vs-app-store-kr/',
       hasPairedTranslation: true,
     });
 
     expect(resolveGuideAlternatePaths(unpairedEn, allPublished)).toEqual({
-      enPath: '/guides/en-only',
-      koPath: '/ko/guides',
+      enPath: '/guides/en-only/',
+      koPath: '/ko/guides/',
       hasPairedTranslation: false,
     });
   });

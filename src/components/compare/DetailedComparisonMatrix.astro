@@ -111,10 +111,19 @@ const initialRowsData = tools.map((tool) => {
     referenceDate: buildReferenceDate,
     region: defaultCountry,
     toolSlug: tool.slug,
-    verifiedOnly: false,
+    verifiedOnly: true,
   });
 
-  return { tool, priceCalc, activeDiscounts };
+  const pendingDiscountsCount = filterDiscounts(discounts, {
+    referenceDate: buildReferenceDate,
+    region: defaultCountry,
+    toolSlug: tool.slug,
+  }).filter(
+    (discount) =>
+      discount.verification_status === 'pending' || discount.discount_value === null,
+  ).length;
+
+  return { tool, repPlan, priceCalc, activeDiscounts, pendingDiscountsCount };
 });
 
 const clientPayload = {
@@ -276,7 +285,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-200 bg-white">
-        {initialRowsData.map(({ tool, priceCalc, activeDiscounts }) => {
+        {initialRowsData.map(({ tool, repPlan, priceCalc, activeDiscounts, pendingDiscountsCount }) => {
           const detailUrl = getLocalizedPath(`/tools/${tool.slug}`, locale);
           const freeSummary =
             tool.free_limits.verification_status === 'verified'
@@ -414,7 +423,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                 <div class="space-y-2">
                   <div>
                     <span class="block text-[11px] text-slate-500">
-                      {t.matrix.pricing.webPriceLabel}
+                      {`${t.matrix.pricing.webPriceLabel} · ${repPlan.plan_name}`}
                     </span>
                     {priceCalc.priceSource === 'unavailable' || priceCalc.effectiveMonthly === null ? (
                       <span class="mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
@@ -445,7 +454,9 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                               ? t.matrix.pricing.usStateTaxExcluded
                               : priceCalc.vatIncludedInSource
                                 ? t.matrix.pricing.vatIncluded
-                                : t.matrix.pricing.vatExcluded}
+                                : (priceCalc.vatAppliedRate ?? 0) > 0
+                                  ? t.matrix.pricing.vatAdded
+                                  : t.matrix.pricing.vatExcluded}
                           </span>
                         </div>
                       </div>
@@ -761,6 +772,14 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                       </ul>
                     </>
                   )}
+                  {pendingDiscountsCount > 0 && (
+                    <p class="text-[11px] font-medium text-amber-800">
+                      {t.matrix.discounts.pendingCountTemplate.replace(
+                        '{count}',
+                        String(pendingDiscountsCount),
+                      )}
+                    </p>
+                  )}
                   <a
                     href={discountsHref}
                     class="inline-flex text-[11px] font-semibold text-indigo-700 hover:underline"
@@ -960,7 +979,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
           const priceBlock = document.createElement('div');
           const priceLabel = document.createElement('span');
           priceLabel.className = 'block text-[11px] text-slate-500';
-          priceLabel.textContent = labels.pricing.webPriceLabel;
+          priceLabel.textContent = `${labels.pricing.webPriceLabel} · ${repPlan.plan_name}`;
           priceBlock.appendChild(priceLabel);
 
           if (calc.priceSource === 'unavailable' || calc.effectiveMonthly === null) {
@@ -1002,7 +1021,9 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
               ? labels.pricing.usStateTaxExcluded
               : calc.vatIncludedInSource
                 ? labels.pricing.vatIncluded
-                : labels.pricing.vatExcluded;
+                : (calc.vatAppliedRate ?? 0) > 0
+                  ? labels.pricing.vatAdded
+                  : labels.pricing.vatExcluded;
             badgesDiv.appendChild(vatSpan);
 
             valueWrap.appendChild(badgesDiv);
@@ -1050,7 +1071,15 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
             referenceDate: runtimeReferenceDate,
             region: country,
             toolSlug: tool.slug,
+            verifiedOnly: true,
           });
+          const pendingDiscountsCount = filterDiscounts(discounts, {
+            referenceDate: runtimeReferenceDate,
+            region: country,
+            toolSlug: tool.slug,
+          }).filter(
+            (disc) => disc.verification_status === 'pending' || disc.discount_value === null,
+          ).length;
 
           const wrapper = document.createElement('div');
           wrapper.className = 'space-y-1.5';
@@ -1089,6 +1118,16 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
               ul.appendChild(li);
             }
             wrapper.appendChild(ul);
+          }
+
+          if (pendingDiscountsCount > 0) {
+            const pendingP = document.createElement('p');
+            pendingP.className = 'text-[11px] font-medium text-amber-800';
+            pendingP.textContent = labels.discounts.pendingCountTemplate.replace(
+              '{count}',
+              String(pendingDiscountsCount),
+            );
+            wrapper.appendChild(pendingP);
           }
 
           const link = document.createElement('a');

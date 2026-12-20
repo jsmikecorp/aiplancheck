@@ -144,6 +144,7 @@ export interface CompareTranslations {
       discountNoneSelected: string;
       discountNoActiveMatch: string;
       discountPendingEligibleTemplate: string;
+      discountOtherPlanNoteTemplate: string;
       discountAnnualSavingTemplate: string;
       discountExpiresPrefix: string;
       discountOngoing: string;
@@ -197,6 +198,7 @@ export interface CompareTranslations {
       officialLocal: string;
       fxConverted: string;
       vatIncluded: string;
+      vatAdded: string;
       vatExcluded: string;
       usStateTaxExcluded: string;
       vatPending: string;
@@ -233,6 +235,7 @@ export interface CompareTranslations {
     };
     discounts: {
       activeCountTemplate: string;
+      pendingCountTemplate: string;
       noActiveOffers: string;
       ongoingLabel: string;
       expiresToday: string;
@@ -349,6 +352,8 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
           'No active verified discounts match this service, region, eligibility, and date.',
         discountPendingEligibleTemplate:
           '{count} related offer(s) are currently pending verification and excluded from cost math.',
+        discountOtherPlanNoteTemplate:
+          '{count} verified offer(s) for this eligibility apply to another plan tier or Business/Enterprise/API only and are not deducted from this plan.',
         discountAnnualSavingTemplate: '-{amount}/yr',
         discountExpiresPrefix: 'Expires',
         discountOngoing: 'Ongoing',
@@ -480,6 +485,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
         officialLocal: 'Official local',
         fxConverted: 'FX estimate',
         vatIncluded: 'VAT incl.',
+        vatAdded: 'Incl. est. VAT',
         vatExcluded: 'VAT excl.',
         usStateTaxExcluded: 'State tax excl.',
         vatPending: 'VAT pending',
@@ -520,6 +526,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       },
       discounts: {
         activeCountTemplate: '{count} active offer(s)',
+        pendingCountTemplate: '+{count} pending verification',
         noActiveOffers: 'No active verified offers',
         ongoingLabel: 'Ongoing',
         expiresToday: 'Expires today',
@@ -644,6 +651,8 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
           '현재 선택한 서비스·국가·자격·기준일에 유효한 검증 할인이 없습니다.',
         discountPendingEligibleTemplate:
           '관련 할인 {count}건이 검증 대기 중이며 계산 금액에는 반영되지 않았습니다.',
+        discountOtherPlanNoteTemplate:
+          '이 자격에 해당하는 검증 할인 {count}건은 다른 플랜 티어 또는 기업(Business·Enterprise)·API 전용 혜택이므로 현재 플랜 계산에서 제외되었습니다.',
         discountAnnualSavingTemplate: '연 -{amount}',
         discountExpiresPrefix: '마감일',
         discountOngoing: '상시',
@@ -775,6 +784,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
         officialLocal: '공식 현지 가격',
         fxConverted: '환율 환산 추정가',
         vatIncluded: '부가세 포함',
+        vatAdded: '부가세 반영',
         vatExcluded: '부가세 별도',
         usStateTaxExcluded: '주세 별도',
         vatPending: '부가세 확인 대기',
@@ -815,6 +825,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       },
       discounts: {
         activeCountTemplate: '유효 할인 {count}건',
+        pendingCountTemplate: '검증 대기 {count}건 별도',
         noActiveOffers: '현재 유효한 검증 할인 없음',
         ongoingLabel: '상시',
         expiresToday: '오늘 마감',

@@ -449,13 +449,14 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
             <p>{t.calculator.result.discountNoneSelected}</p>
           </div>
           <p id="calc-discounts-pending-note" class="hidden text-[11px] font-medium text-amber-800"></p>
+          <p id="calc-discounts-other-plan-note" class="hidden text-[11px] font-medium text-slate-600"></p>
         </div>
 
         <!-- Action Links -->
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             id="calc-detail-link"
-            href={`${toolDetailBase}/${defaultTool.slug}`}
+            href={`${toolDetailBase}${defaultTool.slug}/`}
             class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
           >
             {t.calculator.result.viewToolDetailCta}
@@ -483,7 +484,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
 
 <script>
   import { calculatePrice, type AppStoreGap, type BillingCycle, type Platform } from '../../lib/calculator';
-  import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
+  import { filterDiscounts, getDaysUntilExpiration, matchesDiscountPlan } from '../../lib/discounts';
   import type { Discount } from '../../schemas/discount';
   import type { FxData, RegionCode } from '../../schemas/fx';
   import type { Tool } from '../../schemas/tool';
@@ -577,6 +578,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
     const appStoreFallbackEl = document.getElementById('calc-appstore-fallback-note');
     const discountsBodyEl = document.getElementById('calc-discounts-body');
     const discountsPendingNoteEl = document.getElementById('calc-discounts-pending-note');
+    const discountsOtherPlanNoteEl = document.getElementById('calc-discounts-other-plan-note');
     const detailLinkEl = document.getElementById('calc-detail-link') as HTMLAnchorElement | null;
     const officialLinkEl = document.getElementById('calc-official-link') as HTMLAnchorElement | null;
 
@@ -703,11 +705,22 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
               referenceDate: runtimeReferenceDate,
               region: selectedCountry,
               toolSlug: tool.slug,
+              planId: resolvedPlanId,
               eligibility: selectedEligibility,
             });
       const pendingEligibleCount = activeEligibleDiscounts.filter(
         (d) => d.verification_status === 'pending' || d.discount_value === null,
       ).length;
+      const otherPlanVerifiedCount =
+        selectedEligibility === 'none'
+          ? 0
+          : filterDiscounts(discounts, {
+              referenceDate: runtimeReferenceDate,
+              region: selectedCountry,
+              toolSlug: tool.slug,
+              eligibility: selectedEligibility,
+              verifiedOnly: true,
+            }).filter((d) => !matchesDiscountPlan(d, resolvedPlanId)).length;
 
       updateButtonGroupState(toolButtons, 'calcTool', tool.slug, 'bordered');
       updateButtonGroupState(countryButtons, 'calcCountry', selectedCountry, 'bordered');
@@ -974,8 +987,21 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
         }
       }
 
+      if (discountsOtherPlanNoteEl) {
+        if (selectedEligibility !== 'none' && otherPlanVerifiedCount > 0) {
+          discountsOtherPlanNoteEl.textContent = res.discountOtherPlanNoteTemplate.replace(
+            '{count}',
+            String(otherPlanVerifiedCount),
+          );
+          discountsOtherPlanNoteEl.classList.remove('hidden');
+        } else {
+          discountsOtherPlanNoteEl.textContent = '';
+          discountsOtherPlanNoteEl.classList.add('hidden');
+        }
+      }
+
       if (detailLinkEl) {
-        detailLinkEl.href = `${toolDetailBase}/${tool.slug}`;
+        detailLinkEl.href = `${toolDetailBase}${tool.slug}/`;
       }
       if (officialLinkEl) {
         officialLinkEl.href = tool.source_url;

@@ -168,8 +168,8 @@ export function resolveGuideAlternatePaths(
       candidate.data.translationKey === entry.data.translationKey,
   );
 
-  const enPath = enMatch ? `/guides/${extractGuideSlug(enMatch.id, 'en')}` : '/guides';
-  const koPath = koMatch ? `/ko/guides/${extractGuideSlug(koMatch.id, 'ko')}` : '/ko/guides';
+  const enPath = enMatch ? `/guides/${extractGuideSlug(enMatch.id, 'en')}/` : '/guides/';
+  const koPath = koMatch ? `/ko/guides/${extractGuideSlug(koMatch.id, 'ko')}/` : '/ko/guides/';
 
   return {
     enPath,

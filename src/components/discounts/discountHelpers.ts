@@ -204,13 +204,21 @@ export function matchKoreanChannel(discount: Discount): KrLocalChannelKey | null
     .join(' ')
     .toLowerCase();
 
-  if (haystack.includes('t우주') || haystack.includes('t-universe') || haystack.includes('skt')) {
+  if (
+    haystack.includes('t우주') ||
+    haystack.includes('t-universe') ||
+    haystack.includes('t universe')
+  ) {
     return 'skt_t_universe';
   }
   if (haystack.includes('유독') || haystack.includes('udok') || haystack.includes('lg u+') || haystack.includes('lgu')) {
     return 'lgu_udok';
   }
-  if (haystack.includes('kt')) {
+  if (
+    /\bkt\b/.test(haystack) ||
+    haystack.includes('콘텐츠페이') ||
+    haystack.includes('content pay')
+  ) {
     return 'kt_content_pay';
   }
   return null;

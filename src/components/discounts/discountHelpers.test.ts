@@ -22,6 +22,7 @@ const makeDiscount = (overrides: Partial<Discount>): Discount => ({
   discount_kind: 'percent',
   discount_value: 20,
   currency: null,
+  applicable_plan_ids: null,
   stackable: false,
   expires_at: '2026-12-31',
   regions: ['GLOBAL'],
@@ -185,6 +186,18 @@ describe('discountHelpers', () => {
     expect(
       matchKoreanChannel(makeDiscount({ type: 'telecom_kr', title_ko: 'SKT T우주 구독 할인' })),
     ).toBe('skt_t_universe');
+    expect(
+      matchKoreanChannel(
+        makeDiscount({
+          type: 'telecom_kr',
+          title_ko: 'SKT 에이닷(A.) Perplexity Pro 12개월 무료 제휴',
+          title_en: 'SKT A. (Adot) Perplexity Pro 12-Month Free Partner Offer',
+          eligibility: 'SKT 모바일 회선 이용자 대상 에이닷(A.) 앱 연동 시',
+          description_ko: 'SKT 에이닷(A.) 앱 연동 혜택',
+          description_en: 'SKT A. (Adot) app partner benefit',
+        }),
+      ),
+    ).toBeNull();
     expect(
       matchKoreanChannel(makeDiscount({ type: 'telecom_kr', title_ko: 'KT 콘텐츠페이 제휴' })),
     ).toBe('kt_content_pay');

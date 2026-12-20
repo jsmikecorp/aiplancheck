@@ -26,10 +26,12 @@ const homeHref = getLocalizedPath('/', locale);
 const changelogHref = getLocalizedPath('/changelog', locale);
 const siteBase = Astro.site ?? new URL('https://example.com');
 
+const normalizedPath = getLocalizedPath(path, locale);
+
 const breadcrumbSchema = buildBreadcrumbListSchema(
   [
     { name: chrome.breadcrumb.home, path: homeHref },
-    { name: content.heading, path },
+    { name: content.heading, path: normalizedPath },
   ],
   siteBase,
 );

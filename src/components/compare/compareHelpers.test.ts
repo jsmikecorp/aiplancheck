@@ -139,6 +139,7 @@ function makeDiscountFixture(overrides: Partial<Discount> = {}): Discount {
     discount_kind: 'percent',
     discount_value: 10,
     currency: null,
+    applicable_plan_ids: null,
     stackable: false,
     expires_at: '2026-12-31',
     regions: ['GLOBAL'],
@@ -230,6 +231,125 @@ describe('compareHelpers', () => {
     expect(geminiEval.calculation.appliedDiscounts).toEqual([]);
     expect(geminiEval.pendingEligibleCount).toBe(1);
     expect(Number.isNaN(geminiEval.calculation.totalAnnualDiscountAmount)).toBe(false);
+
+    const geminiPlus = groupToolPlanTiers(gemini).find((tier) => tier.label === 'Google AI Plus');
+    const geminiUltra20x = groupToolPlanTiers(gemini).find(
+      (tier) => tier.label === 'Google AI Ultra 20x',
+    );
+    const perplexity = ordered[3];
+    const perplexityPro = groupToolPlanTiers(perplexity).find((tier) => tier.label === 'Pro');
+    expect(geminiPlus).toBeDefined();
+    expect(geminiUltra20x).toBeDefined();
+    expect(perplexityPro).toBeDefined();
+
+    // ChatGPT Plus + nonprofit must NOT deduct org-only 75% discount
+    const chatgptNonprofit = evaluateCalculatorSelection({
+      tool: chatgpt,
+      tier: chatgptPlus!,
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'nonprofit',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(chatgptNonprofit.calculation.appliedDiscounts).toEqual([]);
+    expect(chatgptNonprofit.calculation.effectiveMonthly).toBe(20);
+    expect(chatgptNonprofit.otherPlanVerifiedCount).toBe(1);
+
+    // Perplexity Pro + startup must NOT deduct $5,000 API/Enterprise credit
+    const perplexityStartup = evaluateCalculatorSelection({
+      tool: perplexity,
+      tier: perplexityPro!,
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'startup',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(perplexityStartup.calculation.appliedDiscounts).toEqual([]);
+    expect(perplexityStartup.calculation.effectiveMonthly).toBe(20);
+    expect(perplexityStartup.otherPlanVerifiedCount).toBe(1);
+
+    // Gemini AI Ultra 20x + student (US & KR) must NOT receive Pro/Plus student offer
+    const geminiUltraUs = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiUltra20x!,
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiUltraUs.calculation.appliedDiscounts).toEqual([]);
+    expect(geminiUltraUs.calculation.effectiveMonthly).toBe(199.99);
+    expect(geminiUltraUs.otherPlanVerifiedCount).toBe(1);
+
+    const geminiUltraKr = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiUltra20x!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiUltraKr.calculation.appliedDiscounts).toEqual([]);
+    expect(geminiUltraKr.calculation.effectiveMonthly).toBe(300000);
+    expect(geminiUltraKr.otherPlanVerifiedCount).toBe(1);
+
+    // KR student: applies to Google AI Plus (0 KRW), NOT Google AI Pro (29,000 KRW)
+    const geminiPlusStudentKr = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiPlus!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiPlusStudentKr.calculation.appliedDiscountIds).toEqual([
+      'gemini-student-global-plus-1yr',
+    ]);
+    expect(geminiPlusStudentKr.calculation.effectiveMonthly).toBe(0);
+
+    const geminiProStudentKr = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiPro!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiProStudentKr.calculation.appliedDiscounts).toEqual([]);
+    expect(geminiProStudentKr.calculation.effectiveMonthly).toBe(29000);
+    expect(geminiProStudentKr.otherPlanVerifiedCount).toBe(1);
+
+    // KR telecom_kr on Google AI Plus must show pendingEligibleCount: 0 (pending offer is Pro-only)
+    const geminiPlusTelecomKr = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiPlus!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'telecom_kr',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiPlusTelecomKr.pendingEligibleCount).toBe(0);
   });
 
   it('handles pending/null skeleton fixtures safely without throwing or emitting NaN', () => {

@@ -7,7 +7,7 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-20"
 lastVerified: "2026-12-20"
 category: "pricing_billing"
-isDraft: false
+isDraft: true
 hasOriginalScreenshots: false
 summaryPoints:
   - "결제 전 웹 직접 결제, Apple App Store, Google Play 인앱 결제 화면을 각각 분리해 확인합니다."

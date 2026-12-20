@@ -61,19 +61,30 @@ export function parseDiscountsData(
   raw: unknown,
   validToolSlugs?: ReadonlySet<string>,
   filePath = 'src/data/discounts.json',
+  validPlanIdsByToolSlug?: ReadonlyMap<string, ReadonlySet<string>>,
 ): Discount[] {
   const result = DiscountsFileSchema.safeParse(raw);
   if (!result.success) {
     throw new DataValidationError(filePath, mapZodIssues(result.error));
   }
 
-  if (validToolSlugs) {
+  if (validToolSlugs || validPlanIdsByToolSlug) {
     const crossRefIssues: DataIssueDetail[] = [];
     result.data.forEach((discount, idx) => {
-      if (!validToolSlugs.has(discount.tool_slug)) {
+      if (validToolSlugs && !validToolSlugs.has(discount.tool_slug)) {
         crossRefIssues.push({
           path: `[${idx}].tool_slug`,
           message: `Unknown tool_slug "${discount.tool_slug}" — not found in src/data/tools.json`,
+        });
+      } else if (validPlanIdsByToolSlug && discount.applicable_plan_ids !== null) {
+        const validPlans = validPlanIdsByToolSlug.get(discount.tool_slug);
+        discount.applicable_plan_ids.forEach((planId, pIdx) => {
+          if (!validPlans || !validPlans.has(planId)) {
+            crossRefIssues.push({
+              path: `[${idx}].applicable_plan_ids[${pIdx}]`,
+              message: `Unknown plan_id "${planId}" for tool "${discount.tool_slug}" — not found in src/data/tools.json`,
+            });
+          }
         });
       }
     });
@@ -109,10 +120,14 @@ export function loadAllData(): AllSsotData {
   try {
     const tools = parseToolsData(toolsRaw, 'src/data/tools.json');
     const validToolSlugs = new Set(tools.map((tool) => tool.slug));
+    const validPlanIdsByToolSlug = new Map<string, ReadonlySet<string>>(
+      tools.map((tool) => [tool.slug, new Set(tool.plans.map((plan) => plan.plan_id))]),
+    );
     const discounts = parseDiscountsData(
       discountsRaw,
       validToolSlugs,
       'src/data/discounts.json',
+      validPlanIdsByToolSlug,
     );
     const fx = parseFxData(fxRaw, 'src/data/fx.json');
 

@@ -6,7 +6,7 @@ import {
   type Platform,
   type PriceCalculationResult,
 } from '../../lib/calculator';
-import { filterDiscounts } from '../../lib/discounts';
+import { filterDiscounts, matchesDiscountPlan } from '../../lib/discounts';
 import type { Discount } from '../../schemas/discount';
 import type { CurrencyCode, FxData, RegionCode } from '../../schemas/fx';
 import type { Plan, Tool } from '../../schemas/tool';
@@ -37,6 +37,7 @@ export interface CalculatorEvaluationResult {
   calculation: PriceCalculationResult;
   activeEligibleDiscounts: Discount[];
   pendingEligibleCount: number;
+  otherPlanVerifiedCount: number;
 }
 
 /**
@@ -321,6 +322,7 @@ export function evaluateCalculatorSelection(
           referenceDate: params.referenceDate,
           region: params.country,
           toolSlug: params.tool.slug,
+          planId: resolvedPlanId,
           eligibility: params.eligibility,
         });
 
@@ -329,10 +331,22 @@ export function evaluateCalculatorSelection(
       discount.verification_status === 'pending' || discount.discount_value === null,
   ).length;
 
+  const otherPlanVerifiedCount =
+    params.eligibility === 'none'
+      ? 0
+      : filterDiscounts(params.discounts, {
+          referenceDate: params.referenceDate,
+          region: params.country,
+          toolSlug: params.tool.slug,
+          eligibility: params.eligibility,
+          verifiedOnly: true,
+        }).filter((discount) => !matchesDiscountPlan(discount, resolvedPlanId)).length;
+
   return {
     resolvedPlanId,
     calculation,
     activeEligibleDiscounts,
     pendingEligibleCount,
+    otherPlanVerifiedCount,
   };
 }

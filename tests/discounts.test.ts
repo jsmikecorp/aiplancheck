@@ -6,6 +6,7 @@ import {
   isDiscountActive,
   isDiscountExpired,
   matchesDiscountEligibility,
+  matchesDiscountPlan,
   matchesDiscountRegion,
   sortDiscountsByExpiration,
 } from '../src/lib/discounts';
@@ -22,6 +23,7 @@ function makeDiscount(overrides: Partial<Discount> = {}): Discount {
     discount_kind: 'percent',
     discount_value: 20,
     currency: null,
+    applicable_plan_ids: null,
     stackable: false,
     expires_at: '2026-12-31',
     regions: ['GLOBAL'],
@@ -89,6 +91,38 @@ describe('discounts engine (src/lib/discounts.ts)', () => {
       expect(matchesDiscountRegion(euJpDiscount, 'EU')).toBe(true);
       expect(matchesDiscountRegion(euJpDiscount, 'JP')).toBe(true);
       expect(matchesDiscountRegion(euJpDiscount, 'KR')).toBe(false);
+    });
+  });
+
+  describe('plan scope filtering (applicable_plan_ids)', () => {
+    const allPlansDiscount = makeDiscount({ id: 'disc-all', applicable_plan_ids: null });
+    const orgOnlyDiscount = makeDiscount({ id: 'disc-org', applicable_plan_ids: [] });
+    const proOnlyDiscount = makeDiscount({
+      id: 'disc-pro',
+      applicable_plan_ids: ['pro-monthly', 'pro-annual'],
+    });
+
+    it('matches null for all plans, [] for none, and explicit list only when planId matches', () => {
+      expect(matchesDiscountPlan(allPlansDiscount, 'plus-monthly')).toBe(true);
+      expect(matchesDiscountPlan(orgOnlyDiscount, 'plus-monthly')).toBe(false);
+      expect(matchesDiscountPlan(orgOnlyDiscount, 'pro-monthly')).toBe(false);
+      expect(matchesDiscountPlan(proOnlyDiscount, 'pro-monthly')).toBe(true);
+      expect(matchesDiscountPlan(proOnlyDiscount, 'pro-annual')).toBe(true);
+      expect(matchesDiscountPlan(proOnlyDiscount, 'ultra-monthly')).toBe(false);
+    });
+
+    it('filters discounts by planId inside filterDiscounts', () => {
+      const list = [allPlansDiscount, orgOnlyDiscount, proOnlyDiscount];
+      expect(
+        filterDiscounts(list, { referenceDate: '2026-12-20', planId: 'pro-monthly' }).map(
+          (d) => d.id,
+        ),
+      ).toEqual(['disc-all', 'disc-pro']);
+      expect(
+        filterDiscounts(list, { referenceDate: '2026-12-20', planId: 'ultra-monthly' }).map(
+          (d) => d.id,
+        ),
+      ).toEqual(['disc-all']);
     });
   });
 

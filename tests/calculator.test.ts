@@ -94,6 +94,7 @@ function makeDiscount(overrides: Partial<Discount> = {}): Discount {
     discount_kind: 'percent',
     discount_value: 10,
     currency: null,
+    applicable_plan_ids: null,
     stackable: false,
     expires_at: '2026-12-31',
     regions: ['GLOBAL'],
@@ -759,5 +760,182 @@ describe('pricing calculator engine (src/lib/calculator.ts)', () => {
     expect(result.totalAnnualDiscountAmount).toBe(0);
     expect(result.effectiveMonthly).toBe(29000);
     expect(result.annualTotal).toBe(348000);
+  });
+
+  it('never deducts org/B2B-only discounts (applicable_plan_ids: []) from individual plans', () => {
+    const tool = makeTool([
+      {
+        plan_id: 'plus-monthly',
+        plan_name: 'Plus',
+        billing_cycle: 'monthly',
+        usd_base_price: 20,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 20, currency: 'USD', vat_included: false } },
+        },
+      },
+      {
+        plan_id: 'pro-monthly',
+        plan_name: 'Pro',
+        billing_cycle: 'monthly',
+        usd_base_price: 200,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 200, currency: 'USD', vat_included: false } },
+        },
+      },
+    ]);
+
+    const nonprofitOrgOnly = makeDiscount({
+      id: 'nonprofit-75',
+      type: 'nonprofit',
+      eligibility: 'Verified nonprofit orgs (Business/Enterprise only)',
+      discount_kind: 'percent',
+      discount_value: 75,
+      applicable_plan_ids: [],
+      expires_at: null,
+    });
+    const startupCreditOrgOnly = makeDiscount({
+      id: 'startup-5000',
+      type: 'startup',
+      eligibility: 'Eligible startups (API credit + Enterprise Pro)',
+      discount_kind: 'credit',
+      discount_value: 5000,
+      currency: 'USD',
+      applicable_plan_ids: [],
+      expires_at: null,
+    });
+
+    const plusResult = calculatePrice({
+      tool,
+      planId: 'plus-monthly',
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'nonprofit',
+      discounts: [nonprofitOrgOnly, startupCreditOrgOnly],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+    expect(plusResult.appliedDiscountIds).toEqual([]);
+    expect(plusResult.effectiveMonthly).toBe(20);
+    expect(plusResult.annualTotal).toBe(240);
+
+    const proResult = calculatePrice({
+      tool,
+      planId: 'pro-monthly',
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'startup',
+      discounts: [nonprofitOrgOnly, startupCreditOrgOnly],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+    expect(proResult.appliedDiscountIds).toEqual([]);
+    expect(proResult.effectiveMonthly).toBe(200);
+    expect(proResult.annualTotal).toBe(2400);
+  });
+
+  it('applies plan-scoped discounts only to matching plan_ids and keeps counterpart annual savings accurate', () => {
+    const tool = makeTool([
+      {
+        plan_id: 'plus-monthly',
+        plan_name: 'Plus',
+        billing_cycle: 'monthly',
+        usd_base_price: 5,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 5, currency: 'USD', vat_included: false } },
+        },
+      },
+      {
+        plan_id: 'pro-monthly',
+        plan_name: 'Pro',
+        billing_cycle: 'monthly',
+        usd_base_price: 20,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 20, currency: 'USD', vat_included: false } },
+        },
+      },
+      {
+        plan_id: 'pro-annual',
+        plan_name: 'Pro',
+        billing_cycle: 'annual',
+        usd_base_price: 200,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 200, currency: 'USD', vat_included: false } },
+        },
+      },
+      {
+        plan_id: 'ultra-monthly',
+        plan_name: 'Ultra',
+        billing_cycle: 'monthly',
+        usd_base_price: 200,
+        usd_vat_included: false,
+        official_local_prices: {
+          US: { web: { amount: 200, currency: 'USD', vat_included: false } },
+        },
+      },
+    ]);
+
+    const proMonthlyOnlyDiscount = makeDiscount({
+      id: 'pro-monthly-50',
+      type: 'student',
+      discount_kind: 'percent',
+      discount_value: 50,
+      applicable_plan_ids: ['pro-monthly'],
+      expires_at: null,
+    });
+
+    const proMonthly = calculatePrice({
+      tool,
+      planId: 'pro-monthly',
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts: [proMonthlyOnlyDiscount],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+    expect(proMonthly.appliedDiscountIds).toEqual(['pro-monthly-50']);
+    expect(proMonthly.effectiveMonthly).toBe(10);
+    expect(proMonthly.annualTotal).toBe(120);
+    // Annual counterpart (pro-annual) must NOT receive the monthly-only 50% discount:
+    // monthly discounted annual total = $120 vs annual undiscounted = $200 -> savings = -$80
+    expect(proMonthly.annualSavings?.monthlyPlanAnnualTotal).toBe(120);
+    expect(proMonthly.annualSavings?.annualPlanAnnualTotal).toBe(200);
+    expect(proMonthly.annualSavings?.savingsAmount).toBe(-80);
+
+    const plusMonthly = calculatePrice({
+      tool,
+      planId: 'plus-monthly',
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts: [proMonthlyOnlyDiscount],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+    expect(plusMonthly.appliedDiscountIds).toEqual([]);
+    expect(plusMonthly.effectiveMonthly).toBe(5);
+
+    const ultraMonthly = calculatePrice({
+      tool,
+      planId: 'ultra-monthly',
+      country: 'US',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'student',
+      discounts: [proMonthlyOnlyDiscount],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+    expect(ultraMonthly.appliedDiscountIds).toEqual([]);
+    expect(ultraMonthly.effectiveMonthly).toBe(200);
   });
 });

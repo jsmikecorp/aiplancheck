@@ -98,6 +98,7 @@ export interface DiscountsTranslations {
     subheading: string;
     pendingBadge: string;
     activeCountTemplate: string;
+    pendingCountTemplate: string;
     channelEmptyNote: string;
     offersHeading: string;
     offersEmptyTitle: string;
@@ -240,9 +241,10 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
         'Dedicated tracker for South Korea–specific subscription bundles and card rebates. Unverified rates remain transparently marked as Pending without guesswork.',
       pendingBadge: 'Pending verification',
       activeCountTemplate: '{count} active offer(s)',
+      pendingCountTemplate: '{count} pending check',
       channelEmptyNote:
         'No verified active promotion is registered for this channel yet. Only official source-confirmed offers are published.',
-      offersHeading: 'Active Verified Korean Partner Offers',
+      offersHeading: 'Korean Telecom & Card Partner Offers',
       offersEmptyTitle: 'No active verified Korean partner offers right now',
       offersEmptyDescription:
         'Check official SKT T-Universe, KT Content Pay, LG U+ Udok, and card issuer notices directly until verified entries are added.',
@@ -418,9 +420,10 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
         '국내 이용자를 위한 통신사 구독 번들과 AI 특화 카드 혜택을 별도로 추적합니다. 공식 확인 전 수치는 추측하지 않고 검증 예정으로 표기합니다.',
       pendingBadge: '검증 예정',
       activeCountTemplate: '유효 혜택 {count}건',
+      pendingCountTemplate: '검증 대기 {count}건',
       channelEmptyNote:
         '현재 이 채널에 공식 검증된 유효 혜택이 등록되지 않았습니다. 확인 전 임의 할인율이나 조건은 기재하지 않습니다.',
-      offersHeading: '현재 유효한 국내 제휴 할인',
+      offersHeading: '국내 통신사 · 카드 제휴 현황 (검증 완료 · 확인 대기)',
       offersEmptyTitle: '현재 등록된 국내 통신사·카드 검증 할인이 없습니다',
       offersEmptyDescription:
         '공식 검증 데이터가 등록되기 전까지는 SKT T우주, KT 콘텐츠페이, LG U+ 유독 및 각 카드사의 공식 공지를 직접 확인해 주세요.',

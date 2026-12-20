@@ -64,16 +64,17 @@ export function stripLocalePrefix(pathname: string): string {
 }
 
 /**
- * Generates a locale-prefixed path strictly following `prefixDefaultLocale: false`:
- * - English (`en`): root paths (`/`, `/compare`, ...), NEVER `/en/...`
- * - Korean (`ko`): `/ko/` for root, `/ko/compare` for subpaths
+ * Generates a locale-prefixed path strictly following `prefixDefaultLocale: false`
+ * and `trailingSlash: 'always'`:
+ * - English (`en`): root paths (`/`, `/compare/`, ...), NEVER `/en/...`
+ * - Korean (`ko`): `/ko/` for root, `/ko/compare/` for subpaths
  */
 export function getLocalizedPath(path: string, locale: Locale): string {
   const base = stripLocalePrefix(path);
   if (locale === 'en') {
-    return base;
+    return base === '/' ? '/' : `${base}/`;
   }
-  return base === '/' ? '/ko/' : `/ko${base}`;
+  return base === '/' ? '/ko/' : `/ko${base}/`;
 }
 
 export function getAlternatePaths(pathname: string): { enPath: string; koPath: string } {
@@ -132,6 +133,7 @@ export interface CommonTranslations {
     officialLocal: string;
     fxConverted: string;
     vatIncluded: string;
+    vatAdded: string;
     vatExcluded: string;
     usStateTaxExcluded: string;
     vatPending: string;
@@ -296,6 +298,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       officialLocal: 'Official local',
       fxConverted: 'FX estimate',
       vatIncluded: 'VAT incl.',
+      vatAdded: 'Incl. est. VAT',
       vatExcluded: 'VAT excl.',
       usStateTaxExcluded: 'State tax excl.',
       vatPending: 'VAT pending',
@@ -525,6 +528,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       officialLocal: '공식 현지 가격',
       fxConverted: '환율 계산 추정',
       vatIncluded: '부가세 포함',
+      vatAdded: '부가세 반영',
       vatExcluded: '부가세 별도',
       usStateTaxExcluded: '주세 별도',
       vatPending: '부가세 확인 대기',

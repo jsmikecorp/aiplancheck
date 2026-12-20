@@ -95,6 +95,7 @@ function makeDiscount(overrides: Partial<Discount> = {}): Discount {
     discount_kind: 'percent',
     discount_value: 20,
     currency: null,
+    applicable_plan_ids: null,
     stackable: false,
     expires_at: '2026-12-31',
     regions: ['US'],
@@ -127,16 +128,16 @@ describe('changelogHelpers', () => {
 
     const enTimeline = buildUnifiedChangelogTimeline([tool], [discount], 'en');
     expect(enTimeline.map((item) => [item.date, item.kind, item.toolPath])).toEqual([
-      ['2026-12-20', 'discount_verification', '/tools/chatgpt'],
-      ['2026-12-19', 'tool_change', '/tools/chatgpt'],
-      ['2026-12-18', 'tool_verification', '/tools/chatgpt'],
-      ['2026-12-10', 'tool_change', '/tools/chatgpt'],
+      ['2026-12-20', 'discount_verification', '/tools/chatgpt/'],
+      ['2026-12-19', 'tool_change', '/tools/chatgpt/'],
+      ['2026-12-18', 'tool_verification', '/tools/chatgpt/'],
+      ['2026-12-10', 'tool_change', '/tools/chatgpt/'],
     ]);
-    expect(enTimeline[0].secondaryPath).toBe('/discounts');
+    expect(enTimeline[0].secondaryPath).toBe('/discounts/');
 
     const koTimeline = buildUnifiedChangelogTimeline([tool], [discount], 'ko');
-    expect(koTimeline[0].toolPath).toBe('/ko/tools/chatgpt');
-    expect(koTimeline[0].secondaryPath).toBe('/ko/discounts');
+    expect(koTimeline[0].toolPath).toBe('/ko/tools/chatgpt/');
+    expect(koTimeline[0].secondaryPath).toBe('/ko/discounts/');
     expect(koTimeline[0].title).toBe('학생 할인');
     expect(koTimeline[1].summary).toBe('한도 안내 업데이트.');
   });

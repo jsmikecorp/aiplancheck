@@ -20,7 +20,17 @@ const t = getCommonTranslations(locale);
 const discountsHref = getLocalizedPath('/discounts', locale);
 
 const toolNameBySlug = new Map<string, string>(tools.map((tool) => [tool.slug, tool.name]));
-const activeDiscounts = filterDiscounts(discounts, { referenceDate }).slice(0, 6);
+const activeDiscounts = filterDiscounts(discounts, { referenceDate, verifiedOnly: true }).slice(0, 6);
+
+const runtimeLabels = {
+  permanentLabel: t.home.discounts.permanentLabel,
+  expiresTodayLabel: t.home.discounts.expiresTodayLabel,
+  daysLeftTemplate: locale === 'ko' ? 'D-{days}' : '{days}d left',
+  emptyDescriptionTemplate:
+    locale === 'ko'
+      ? '{date} 기준 데이터베이스에 등록된 유효 할인 건수는 0건입니다.'
+      : 'As of {date}, there are 0 active verified offers published in our database.',
+};
 
 function formatDiscountValue(discount: Discount): string | null {
   if (discount.verification_status !== 'verified' || discount.discount_value === null) {
@@ -67,7 +77,13 @@ function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean
 }
 ---
 
-<section id="discount-highlights" class="space-y-6" aria-labelledby="discounts-heading">
+<section
+  id="discount-highlights"
+  class="space-y-6"
+  aria-labelledby="discounts-heading"
+  data-home-discounts
+  data-labels={JSON.stringify(runtimeLabels)}
+>
   <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
     <div class="space-y-1.5">
       <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
@@ -92,33 +108,39 @@ function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean
     </a>
   </div>
 
-  {activeDiscounts.length === 0 ? (
-    <div class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-2xs">
-      <div
-        class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"
-        aria-hidden="true"
-      >
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
-          <circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-      <h3 class="mt-4 text-lg font-bold text-slate-900">{t.home.discounts.emptyTitle}</h3>
-      <p class="mx-auto mt-2 max-w-lg text-sm font-medium text-slate-700">
-        {t.home.discounts.emptyDescription(referenceDate)}
-      </p>
-      <p class="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500">
-        {t.home.discounts.emptyHint}
-      </p>
-      <a
-        href={discountsHref}
-        class="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-      >
-        {t.home.discounts.emptyAction}
-      </a>
+  <div
+    data-home-discounts-empty
+    class:list={[
+      'rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-2xs',
+      activeDiscounts.length > 0 && 'hidden',
+    ]}
+  >
+    <div
+      class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"
+      aria-hidden="true"
+    >
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+        <circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
     </div>
-  ) : (
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <h3 class="mt-4 text-lg font-bold text-slate-900">{t.home.discounts.emptyTitle}</h3>
+    <p data-home-discounts-empty-desc class="mx-auto mt-2 max-w-lg text-sm font-medium text-slate-700">
+      {t.home.discounts.emptyDescription(referenceDate)}
+    </p>
+    <p class="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500">
+      {t.home.discounts.emptyHint}
+    </p>
+    <a
+      href={discountsHref}
+      class="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+    >
+      {t.home.discounts.emptyAction}
+    </a>
+  </div>
+
+  {activeDiscounts.length > 0 && (
+    <div data-home-discount-list class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {activeDiscounts.map((discount) => {
         const valueLabel = formatDiscountValue(discount);
         const expiry = formatExpiryBadge(discount);
@@ -127,7 +149,11 @@ function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean
         const description = locale === 'ko' ? discount.description_ko : discount.description_en;
 
         return (
-          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
+          <article
+            data-home-discount-card
+            data-expires-at={discount.expires_at ?? ''}
+            class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+          >
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-bold text-slate-900">{toolName}</span>
@@ -137,6 +163,7 @@ function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean
               </div>
 
               <span
+                data-expiry-badge
                 class:list={[
                   'shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
                   expiry.urgent
@@ -201,3 +228,77 @@ function formatExpiryBadge(discount: Discount): { label: string; urgent: boolean
     </div>
   )}
 </section>
+
+<script>
+  const homeDiscountsRoot = document.querySelector<HTMLElement>('[data-home-discounts]');
+  if (homeDiscountsRoot) {
+    interface HomeDiscountRuntimeLabels {
+      permanentLabel: string;
+      expiresTodayLabel: string;
+      daysLeftTemplate: string;
+      emptyDescriptionTemplate: string;
+    }
+
+    const labels = JSON.parse(
+      homeDiscountsRoot.dataset.labels ?? '{}',
+    ) as HomeDiscountRuntimeLabels;
+    const now = new Date();
+    const todayIso = `${String(now.getFullYear()).padStart(4, '0')}-${String(
+      now.getMonth() + 1,
+    ).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const parseUtcMs = (iso: string): number => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+
+    const todayMs = parseUtcMs(todayIso);
+    const cards = Array.from(
+      homeDiscountsRoot.querySelectorAll<HTMLElement>('[data-home-discount-card]'),
+    );
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const expiresAt = (card.dataset.expiresAt ?? '').trim();
+      if (expiresAt.length === 10 && expiresAt < todayIso) {
+        card.classList.add('hidden');
+        card.setAttribute('hidden', '');
+        card.setAttribute('aria-hidden', 'true');
+        continue;
+      }
+
+      visibleCount += 1;
+      const badgeEl = card.querySelector<HTMLElement>('[data-expiry-badge]');
+      if (badgeEl) {
+        if (!expiresAt) {
+          badgeEl.textContent = labels.permanentLabel;
+        } else {
+          const days = Math.round((parseUtcMs(expiresAt) - todayMs) / 86_400_000);
+          const urgent = days <= 7;
+          badgeEl.textContent =
+            days <= 0
+              ? labels.expiresTodayLabel
+              : labels.daysLeftTemplate.replace('{days}', String(days));
+          badgeEl.classList.toggle('bg-rose-50', urgent);
+          badgeEl.classList.toggle('text-rose-700', urgent);
+          badgeEl.classList.toggle('ring-rose-200', urgent);
+          badgeEl.classList.toggle('bg-indigo-50', !urgent);
+          badgeEl.classList.toggle('text-indigo-700', !urgent);
+          badgeEl.classList.toggle('ring-indigo-200', !urgent);
+        }
+      }
+    }
+
+    const listEl = homeDiscountsRoot.querySelector<HTMLElement>('[data-home-discount-list]');
+    const emptyEl = homeDiscountsRoot.querySelector<HTMLElement>('[data-home-discounts-empty]');
+    const emptyDescEl = homeDiscountsRoot.querySelector<HTMLElement>(
+      '[data-home-discounts-empty-desc]',
+    );
+
+    if (emptyDescEl) {
+      emptyDescEl.textContent = labels.emptyDescriptionTemplate.replace('{date}', todayIso);
+    }
+    if (listEl) listEl.classList.toggle('hidden', visibleCount === 0);
+    if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+  }
+</script>

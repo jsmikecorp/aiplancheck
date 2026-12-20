@@ -7,7 +7,7 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-20"
 lastVerified: "2026-12-20"
 category: "pricing_billing"
-isDraft: false
+isDraft: true
 hasOriginalScreenshots: false
 summaryPoints:
   - "Check official web checkout, Apple App Store, and Google Play checkout screens separately before subscribing."

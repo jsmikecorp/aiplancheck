@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import type { Locale } from '../i18n/common';
+import { getLocalizedPath, type Locale } from '../i18n/common';
 
 export interface Props {
   title: string;
@@ -15,8 +15,10 @@ export interface Props {
 
 const { title, description, locale, enPath, koPath, currentPath } = Astro.props;
 const siteBase = Astro.site ?? new URL('https://example.com');
-const enUrl = new URL(enPath, siteBase).href;
-const koUrl = new URL(koPath, siteBase).href;
+const normalizedEnPath = getLocalizedPath(enPath, 'en');
+const normalizedKoPath = getLocalizedPath(koPath, 'ko');
+const enUrl = new URL(normalizedEnPath, siteBase).href;
+const koUrl = new URL(normalizedKoPath, siteBase).href;
 const xDefaultUrl = enUrl;
 const canonicalUrl = locale === 'en' ? enUrl : koUrl;
 const cmpSlotComment =
@@ -37,7 +39,7 @@ const cmpSlotComment =
     <Fragment set:html={cmpSlotComment} />
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50/40 text-slate-900 antialiased">
-    <Header locale={locale} enPath={enPath} koPath={koPath} currentPath={currentPath} />
+    <Header locale={locale} enPath={normalizedEnPath} koPath={normalizedKoPath} currentPath={currentPath} />
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
       <slot />
     </main>

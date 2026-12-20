@@ -38,6 +38,20 @@ describe('SSOT Zod schema validation and fail-fast loader', () => {
           discount.verification_status === 'pending' && discount.type === 'telecom_kr',
       ),
     ).toHaveLength(2);
+    const byId = new Map(data.discounts.map((d) => [d.id, d]));
+    expect(byId.get('chatgpt-nonprofit-75')?.applicable_plan_ids).toEqual([]);
+    expect(byId.get('chatgpt-teachers-us-free')?.applicable_plan_ids).toEqual([]);
+    expect(byId.get('perplexity-startups-credit')?.applicable_plan_ids).toEqual([]);
+    expect(byId.get('gemini-student-us-pro-1yr')?.applicable_plan_ids).toEqual([
+      'gemini-ai-pro-monthly',
+      'gemini-ai-pro-annual',
+    ]);
+    expect(byId.get('gemini-student-global-plus-1yr')?.applicable_plan_ids).toEqual([
+      'gemini-ai-plus-monthly',
+    ]);
+    expect(byId.get('perplexity-education-pro-50')?.applicable_plan_ids).toEqual([
+      'perplexity-pro-monthly',
+    ]);
     expect(data.fx.base_currency).toBe('USD');
     expect(data.fx.updated_at).toBe('2026-12-18');
     expect(data.fx.verification_status).toBe('verified');
@@ -132,6 +146,7 @@ describe('SSOT Zod schema validation and fail-fast loader', () => {
       discount_kind: 'percent',
       discount_value: null,
       currency: null,
+      applicable_plan_ids: null,
       stackable: false,
       expires_at: null,
       regions: ['GLOBAL'],
@@ -161,6 +176,34 @@ describe('SSOT Zod schema validation and fail-fast loader', () => {
       const message = (err as Error).message;
       expect(message).toContain('src/data/discounts.json');
       expect(message).toContain('[0].tool_slug');
+    }
+
+    const validPlansByTool = new Map<string, ReadonlySet<string>>([
+      ['chatgpt', new Set(['chatgpt-plus-monthly'])],
+      ['claude', new Set(['claude-pro-monthly'])],
+    ]);
+    expect(
+      parseDiscountsData(
+        [{ ...validDiscount, applicable_plan_ids: ['chatgpt-plus-monthly'] }],
+        validSlugs,
+        'src/data/discounts.json',
+        validPlansByTool,
+      ),
+    ).toHaveLength(1);
+
+    try {
+      parseDiscountsData(
+        [{ ...validDiscount, applicable_plan_ids: ['nonexistent-plan'] }],
+        validSlugs,
+        'src/data/discounts.json',
+        validPlansByTool,
+      );
+      expect.unreachable('Expected parseDiscountsData to throw for unknown plan_id');
+    } catch (err) {
+      expect(err).toBeInstanceOf(DataValidationError);
+      const message = (err as Error).message;
+      expect(message).toContain('src/data/discounts.json');
+      expect(message).toContain('[0].applicable_plan_ids[0]');
     }
   });
 

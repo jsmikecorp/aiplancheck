@@ -9,6 +9,7 @@ export interface DiscountFilterOptions {
   referenceDate: string;
   region?: RegionCode;
   toolSlug?: string;
+  planId?: string;
   eligibility?: EligibilityInput;
   verifiedOnly?: boolean;
 }
@@ -90,6 +91,25 @@ export function matchesDiscountRegion(
   region: RegionCode,
 ): boolean {
   return discount.regions.includes('GLOBAL') || discount.regions.includes(region);
+}
+
+/**
+ * Returns true if the discount applies to the requested `planId`.
+ * - `applicable_plan_ids === null`: applies to all plans of `tool_slug`.
+ * - `applicable_plan_ids` is `[]`: applies to none of the individual plans in `tools.json`.
+ * - Otherwise matches only when `planId` is explicitly included.
+ */
+export function matchesDiscountPlan(
+  discount: Pick<Discount, 'applicable_plan_ids'>,
+  planId: string,
+): boolean {
+  if (discount.applicable_plan_ids === null) {
+    return true;
+  }
+  if (discount.applicable_plan_ids.length === 0) {
+    return false;
+  }
+  return discount.applicable_plan_ids.includes(planId);
 }
 
 /**
@@ -178,6 +198,9 @@ export function filterDiscounts(
       return false;
     }
     if (options.toolSlug !== undefined && discount.tool_slug !== options.toolSlug) {
+      return false;
+    }
+    if (options.planId !== undefined && !matchesDiscountPlan(discount, options.planId)) {
       return false;
     }
     if (

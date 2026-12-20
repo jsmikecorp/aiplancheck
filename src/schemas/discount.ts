@@ -34,6 +34,7 @@ export const DiscountSchema = z
     discount_kind: DiscountKindSchema,
     discount_value: z.number().positive().nullable(),
     currency: CurrencyCodeSchema.nullable(),
+    applicable_plan_ids: z.array(z.string().min(1)).nullable(),
     stackable: z.boolean(),
     expires_at: IsoDateSchema.nullable(),
     regions: z.array(DiscountRegionSchema).min(1),
