@@ -70,7 +70,7 @@ describe('jsonLdHelpers', () => {
       url: 'https://example.com/guides/pricing',
       datePublished: '2026-12-20',
       inLanguage: 'en',
-      publisherName: 'AI Pricing Compare',
+      publisherName: 'aiplancheck',
     });
     const parsedArticle = JSON.parse(serializeJsonLd(article));
     expect(parsedArticle['@type']).toBe('Article');

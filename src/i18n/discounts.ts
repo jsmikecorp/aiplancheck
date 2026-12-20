@@ -135,7 +135,7 @@ export interface DiscountsTranslations {
 export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
   en: {
     meta: {
-      title: 'Verified AI Discounts, KR Perks & Regional Pricing — AI Pricing Compare',
+      title: 'Verified AI Discounts, KR Perks & Regional Pricing — aiplancheck',
       description:
         'Browse active verified discounts for ChatGPT, Claude, Gemini, Perplexity, and Grok across student, educator, nonprofit, startup, Korean telecom/card, and regional tiers. No VPN bypasses promoted.',
     },
@@ -314,7 +314,7 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
   },
   ko: {
     meta: {
-      title: '검증된 AI 할인 허브 · 한국 통신사/카드 혜택 · 국가별 정가 비교 — AI Pricing Compare',
+      title: '검증된 AI 할인 허브 · 한국 통신사/카드 혜택 · 국가별 정가 비교 — aiplancheck',
       description:
         '학생(SheerID·대학·GitHub 학생팩), 교직원·연구자, 비영리, 스타트업 API 크레딧, SKT T우주·KT 콘텐츠페이·LG U+ 유독·AI 할인카드, 지역 특화 할인을 한곳에서 확인하세요. VPN 우회 결제를 유도하지 않습니다.',
     },

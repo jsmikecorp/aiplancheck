@@ -62,7 +62,7 @@ export interface ChangelogTranslations {
 const CHANGELOG_DICTIONARY: Record<Locale, ChangelogTranslations> = {
   en: {
     meta: {
-      title: 'Verification & Pricing Changelog — AI Pricing Compare',
+      title: 'Verification & Pricing Changelog — aiplancheck',
       description:
         'Reverse-chronological timeline of AI tool change logs, last-verified source checks, and discount verification updates.',
     },
@@ -128,7 +128,7 @@ const CHANGELOG_DICTIONARY: Record<Locale, ChangelogTranslations> = {
   },
   ko: {
     meta: {
-      title: '업데이트 로그 및 검증 이력 — AI Pricing Compare',
+      title: '업데이트 로그 및 검증 이력 — aiplancheck',
       description:
         'AI 도구별 변경 이력(change_log), 최종 검증일(last_verified), 할인 데이터 검증 기록을 날짜 역순으로 통합 제공합니다.',
     },

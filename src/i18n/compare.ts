@@ -251,7 +251,7 @@ export interface CompareTranslations {
 export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   en: {
     meta: {
-      title: '10-Axis AI Plan Comparison & Effective Cost Calculator — AI Pricing Compare',
+      title: '10-Axis AI Plan Comparison & Effective Cost Calculator — aiplancheck',
       description:
         'Compare ChatGPT, Claude, Gemini, Perplexity, and Grok across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.',
     },
@@ -550,7 +550,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   },
   ko: {
     meta: {
-      title: '10축 AI 요금제 상세 비교 · 실부담 계산기 — AI Pricing Compare',
+      title: '10축 AI 요금제 상세 비교 · 실부담 계산기 — aiplancheck',
       description:
         'ChatGPT, Claude, Gemini, Perplexity, Grok을 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
     },

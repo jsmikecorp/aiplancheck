@@ -153,7 +153,7 @@ export const TOOLS_DICTIONARY: Record<Locale, ToolsTranslations> = {
   en: {
     meta: {
       titleTemplate: (toolName: string) =>
-        `${toolName} Pricing, Hidden Limits, Privacy & Discounts — AI Pricing Compare`,
+        `${toolName} Pricing, Hidden Limits, Privacy & Discounts — aiplancheck`,
       descriptionTemplate: (toolName: string) =>
         `Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for ${toolName}.`,
     },
@@ -324,7 +324,7 @@ export const TOOLS_DICTIONARY: Record<Locale, ToolsTranslations> = {
   ko: {
     meta: {
       titleTemplate: (toolName: string) =>
-        `${toolName} 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — AI Pricing Compare`,
+        `${toolName} 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck`,
       descriptionTemplate: (toolName: string) =>
         `${toolName}의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.`,
     },

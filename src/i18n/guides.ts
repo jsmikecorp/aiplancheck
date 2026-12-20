@@ -54,10 +54,10 @@ export interface GuidesTranslations {
 const GUIDES_DICTIONARY: Record<Locale, GuidesTranslations> = {
   en: {
     meta: {
-      title: 'AI Pricing & Verification Guides — AI Pricing Compare',
+      title: 'AI Pricing & Verification Guides — aiplancheck',
       description:
         'Practical verification checklists for checking hidden AI usage limits, web vs. mobile app store fees, VAT rules, and verified discounts without guessed numbers.',
-      detailTitleTemplate: (guideTitle) => `${guideTitle} — AI Pricing Compare`,
+      detailTitleTemplate: (guideTitle) => `${guideTitle} — aiplancheck`,
     },
     breadcrumb: {
       ariaLabel: 'Breadcrumb',
@@ -117,10 +117,10 @@ const GUIDES_DICTIONARY: Record<Locale, GuidesTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 요금제 검증 가이드 — AI Pricing Compare',
+      title: 'AI 요금제 검증 가이드 — aiplancheck',
       description:
         '추측성 수치 없이 AI 숨은 사용량 한도, 웹 vs 앱스토어 결제 수수료, 부가세 처리, 공식 할인 자격을 점검하는 실무 체크리스트입니다.',
-      detailTitleTemplate: (guideTitle) => `${guideTitle} — AI Pricing Compare`,
+      detailTitleTemplate: (guideTitle) => `${guideTitle} — aiplancheck`,
     },
     breadcrumb: {
       ariaLabel: '현재 위치',

@@ -110,12 +110,12 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
     pages: {
       about: {
         meta: {
-          title: 'About & Verification Methodology — AI Pricing Compare',
+          title: 'About & Verification Methodology — aiplancheck',
           description:
-            'Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for AI Pricing Compare.',
+            'Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for aiplancheck.',
         },
         eyebrow: 'About the Platform',
-        heading: 'About AI Pricing Compare',
+        heading: 'About aiplancheck',
         lead: 'An independent static reference built to compare official AI subscription prices, hidden usage limits, tax handling, and verified eligibility discounts without guesswork.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
@@ -123,7 +123,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'purpose',
             heading: '1. Platform Purpose',
             paragraphs: [
-              'AI subscription pages frequently scatter billing details across web checkout screens, mobile app stores, help-center articles, and regional tax notices. AI Pricing Compare consolidates those primary facts into a clean, bilingual (EN/KO) static site.',
+              'AI subscription pages frequently scatter billing details across web checkout screens, mobile app stores, help-center articles, and regional tax notices. aiplancheck consolidates those primary facts into a clean, bilingual (EN/KO) static site.',
               'We publish strictly factual comparisons built from a single validated JSON data source so readers can evaluate effective net costs transparently.',
             ],
           },
@@ -156,13 +156,13 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       privacy: {
         meta: {
-          title: 'Privacy Policy — AI Pricing Compare',
+          title: 'Privacy Policy — aiplancheck',
           description:
-            'How AI Pricing Compare handles static-site data, cookies, Google AdSense advertising readiness, and EU/EEA/UK CMP consent management.',
+            'How aiplancheck handles static-site data, cookies, Google AdSense advertising readiness, and EU/EEA/UK CMP consent management.',
         },
         eyebrow: 'Privacy & Cookies',
         heading: 'Privacy Policy',
-        lead: 'AI Pricing Compare is a static website (SSG). We do not require accounts, store user payment details, or run server-side profiling databases.',
+        lead: 'aiplancheck is a static website (SSG). We do not require accounts, store user payment details, or run server-side profiling databases.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
@@ -206,20 +206,20 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       affiliateDisclosure: {
         meta: {
-          title: 'Affiliate Disclosure — AI Pricing Compare',
+          title: 'Affiliate Disclosure — aiplancheck',
           description:
             'US FTC and South Korea KFTC economic-relationship disclosure, editorial independence policy, and current non-affiliate transparency status for listed AI tools.',
         },
         eyebrow: 'Transparency & Ethics',
         heading: 'Affiliate Disclosure',
-        lead: 'This page explains how AI Pricing Compare handles monetization links in compliance with U.S. FTC guidelines (16 CFR Part 255) and South Korea KFTC endorsement disclosure standards.',
+        lead: 'This page explains how aiplancheck handles monetization links in compliance with U.S. FTC guidelines (16 CFR Part 255) and South Korea KFTC endorsement disclosure standards.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
             id: 'standards',
             heading: '1. FTC & KFTC Economic-Relationship Disclosure',
             paragraphs: [
-              'If a link on this site is an affiliate link, clicking it and completing an eligible purchase may earn AI Pricing Compare a commission at no additional cost to you.',
+              'If a link on this site is an affiliate link, clicking it and completing an eligible purchase may earn aiplancheck a commission at no additional cost to you.',
               'Whenever a tool is configured with monetization_type: "affiliate", clear economic-relationship disclosure text appears directly alongside the link in plain language, matching both U.S. Federal Trade Commission (FTC) and Korea Fair Trade Commission (KFTC) requirements.',
             ],
           },
@@ -242,20 +242,20 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       terms: {
         meta: {
-          title: 'Terms of Service — AI Pricing Compare',
+          title: 'Terms of Service — aiplancheck',
           description:
             'Informational-only terms, pricing volatility disclaimer, and neutral notice regarding VPN regional billing risks and external Terms of Service.',
         },
         eyebrow: 'Terms & Disclaimers',
         heading: 'Terms of Service',
-        lead: 'By using AI Pricing Compare, you agree to treat the information on this site as an independent reference rather than a binding price quote or legal advice.',
+        lead: 'By using aiplancheck, you agree to treat the information on this site as an independent reference rather than a binding price quote or legal advice.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
             id: 'informational',
             heading: '1. Informational Purpose Only',
             paragraphs: [
-              'AI Pricing Compare provides structured comparisons of publicly available subscription terms, tax indicators, usage limits, and verified discount programs for informational purposes only.',
+              'aiplancheck provides structured comparisons of publicly available subscription terms, tax indicators, usage limits, and verified discount programs for informational purposes only.',
               'We are not affiliated with, endorsed by, or acting as a reseller for any listed AI provider unless explicitly stated in our Affiliate Disclosure.',
             ],
           },
@@ -272,7 +272,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             heading: '3. Regional Pricing & VPN Bypass Non-Endorsement',
             paragraphs: [
               'Regional price comparisons across US, KR, EU, and JP are presented strictly for market transparency and legitimate residents or travelers checking their own billing region.',
-              'AI Pricing Compare does not promote, instruct, or encourage using VPNs, proxy services, or inaccurate billing addresses to purchase subscriptions at another country’s local rate. Doing so may violate the provider’s Terms of Service and can result in payment rejection, plan cancellation, or account suspension.',
+              'aiplancheck does not promote, instruct, or encourage using VPNs, proxy services, or inaccurate billing addresses to purchase subscriptions at another country’s local rate. Doing so may violate the provider’s Terms of Service and can result in payment rejection, plan cancellation, or account suspension.',
             ],
           },
           {
@@ -286,9 +286,9 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       contact: {
         meta: {
-          title: 'Contact & Error Reports — AI Pricing Compare',
+          title: 'Contact & Error Reports — aiplancheck',
           description:
-            'Report pricing or hidden-limit inaccuracies, submit verified official AI discounts, or send general inquiries to AI Pricing Compare.',
+            'Report pricing or hidden-limit inaccuracies, submit verified official AI discounts, or send general inquiries to aiplancheck.',
         },
         eyebrow: 'Get in Touch',
         heading: 'Contact',
@@ -375,12 +375,12 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
     pages: {
       about: {
         meta: {
-          title: '소개 및 검증 방법론 — AI Pricing Compare',
+          title: '소개 및 검증 방법론 — aiplancheck',
           description:
-            'AI Pricing Compare의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.',
+            'aiplancheck의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.',
         },
         eyebrow: '플랫폼 소개',
-        heading: 'AI Pricing Compare 소개',
+        heading: 'aiplancheck 소개',
         lead: '추측성 수치를 배제하고 공식 AI 구독 가격, 숨은 사용량 한도, 부가세 포함 여부 및 검증된 할인 혜택을 투명하게 비교하는 정적(SSG) 정보 플랫폼입니다.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
@@ -388,7 +388,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'purpose',
             heading: '1. 운영 목적',
             paragraphs: [
-              'AI 구독 요금 정보는 웹 결제 화면, 모바일 앱스토어, 공식 도움말 문서, 국가별 세금 안내에 흩어져 있어 실제 월 부담액을 비교하기 어렵습니다. AI Pricing Compare는 이 정보를 영어·한국어 이중 언어 구조의 가벼운 정적 사이트로 정리합니다.',
+              'AI 구독 요금 정보는 웹 결제 화면, 모바일 앱스토어, 공식 도움말 문서, 국가별 세금 안내에 흩어져 있어 실제 월 부담액을 비교하기 어렵습니다. aiplancheck는 이 정보를 영어·한국어 이중 언어 구조의 가벼운 정적 사이트로 정리합니다.',
               '모든 비교 화면과 계산기는 검증된 단일 JSON 데이터 출처(SSOT)를 기준으로 생성되어 중복 하드코딩과 정보 불일치를 최소화합니다.',
             ],
           },
@@ -421,13 +421,13 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       privacy: {
         meta: {
-          title: '개인정보 처리방침 — AI Pricing Compare',
+          title: '개인정보 처리방침 — aiplancheck',
           description:
             '정적 사이트 환경에서의 개인정보 처리, 쿠키, Google AdSense 광고 쿠키 및 EU/EEA/UK 방문자용 Google 인증 CMP 동의 관리 안내입니다.',
         },
         eyebrow: '개인정보 · 쿠키',
         heading: '개인정보 처리방침',
-        lead: 'AI Pricing Compare는 정적 웹(SSG)으로 운영되며 회원가입, 결제 정보 수집, 별도의 서버 사용자 프로파일링 DB를 운영하지 않습니다.',
+        lead: 'aiplancheck는 정적 웹(SSG)으로 운영되며 회원가입, 결제 정보 수집, 별도의 서버 사용자 프로파일링 DB를 운영하지 않습니다.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
@@ -471,7 +471,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       affiliateDisclosure: {
         meta: {
-          title: '제휴 및 경제적 이해관계 고지 — AI Pricing Compare',
+          title: '제휴 및 경제적 이해관계 고지 — aiplancheck',
           description:
             '미국 FTC 및 대한민국 공정거래위원회 기준 경제적 이해관계 고지, 빅3 무제휴 투명성 안내 및 편집 독립성 원칙입니다.',
         },
@@ -484,7 +484,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'standards',
             heading: '1. FTC 및 공정위 기준 경제적 이해관계 고지',
             paragraphs: [
-              '본 사이트에 제휴(affiliate) 링크가 포함되는 경우, 이용자가 해당 링크를 통해 유료 결제를 진행하면 이용자의 추가 비용 없이 AI Pricing Compare에 일정 수수료가 지급될 수 있습니다.',
+              '본 사이트에 제휴(affiliate) 링크가 포함되는 경우, 이용자가 해당 링크를 통해 유료 결제를 진행하면 이용자의 추가 비용 없이 aiplancheck에 일정 수수료가 지급될 수 있습니다.',
               'monetization_type이 affiliate로 설정된 모든 도구와 링크 주변에는 미국 FTC 및 한국 공정위 기준을 충족하는 경제적 이해관계 고지 문구를 명확히 표시합니다.',
             ],
           },
@@ -507,13 +507,13 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       terms: {
         meta: {
-          title: '이용약관 및 면책 조항 — AI Pricing Compare',
+          title: '이용약관 및 면책 조항 — aiplancheck',
           description:
             '정보 제공 목적 안내, 가격·한도 변동 면책 조항, 타 국가 VPN 우회 결제 비권장 및 이용약관 위반 리스크에 대한 중립 고지입니다.',
         },
         eyebrow: '약관 · 면책 고지',
         heading: '이용약관',
-        lead: 'AI Pricing Compare의 모든 콘텐츠는 독립적인 참고 정보로 제공되며, 공식 결제 견적서나 법률 자문을 대체하지 않습니다.',
+        lead: 'aiplancheck의 모든 콘텐츠는 독립적인 참고 정보로 제공되며, 공식 결제 견적서나 법률 자문을 대체하지 않습니다.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
@@ -537,7 +537,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             heading: '3. 타 국가 VPN 우회 결제 비권장 및 약관 리스크 고지',
             paragraphs: [
               '미국·한국·유럽·일본 간 지역별 가격 비교는 투명한 시장 정보 확인 및 실제 거주자·출장자의 본인 청구 지역 확인을 위한 목적입니다.',
-              'AI Pricing Compare는 VPN, 프록시 또는 실제 거주지와 다른 청구지 주소를 이용한 타 국가 우회 결제를 유도하거나 권장하지 않습니다. 우회 결제는 각 서비스의 이용약관 위반으로 간주되어 결제 거절, 플랜 해지 또는 계정 이용 제한 등의 불이익이 발생할 수 있습니다.',
+              'aiplancheck는 VPN, 프록시 또는 실제 거주지와 다른 청구지 주소를 이용한 타 국가 우회 결제를 유도하거나 권장하지 않습니다. 우회 결제는 각 서비스의 이용약관 위반으로 간주되어 결제 거절, 플랜 해지 또는 계정 이용 제한 등의 불이익이 발생할 수 있습니다.',
             ],
           },
           {
@@ -551,7 +551,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       contact: {
         meta: {
-          title: '문의하기 및 오류·할인 제보 — AI Pricing Compare',
+          title: '문의하기 및 오류·할인 제보 — aiplancheck',
           description:
             '요금·부가세·숨은 한도 오류 제보, 신규 공식 할인 제보 및 일반 문의를 위한 안내 페이지입니다.',
         },

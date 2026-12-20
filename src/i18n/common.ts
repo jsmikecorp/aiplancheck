@@ -261,7 +261,7 @@ export interface CommonTranslations {
 export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
   en: {
     site: {
-      name: 'AI Pricing Compare',
+      name: 'aiplancheck',
       tagline: 'Official AI subscription pricing, hidden limits, and verified discounts.',
     },
     nav: {
@@ -288,7 +288,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       },
       neutralNotice: 'Pricing & discounts are verified periodically; no VPN bypass is promoted.',
       legalNavAria: 'Legal and informational links',
-      copyright: '© 2026 AI Pricing Compare. All rights reserved.',
+      copyright: '© 2026 aiplancheck. All rights reserved.',
       disclosureNote:
         'Unverified figures remain marked as Pending rather than estimated. Affiliate relationships are disclosed where applicable.',
     },
@@ -333,7 +333,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI Pricing Compare — Find the Best AI Plan & Lowest Net Cost',
+        title: 'aiplancheck — Find the Best AI Plan & Lowest Net Cost',
         description:
           'Compare ChatGPT, Claude, Gemini, Perplexity, and Grok by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.',
       },
@@ -490,7 +490,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
   },
   ko: {
     site: {
-      name: 'AI Pricing Compare',
+      name: 'aiplancheck',
       tagline: '공식 AI 요금제, 숨은 한도, 검증된 할인 혜택 비교 플랫폼.',
     },
     nav: {
@@ -518,7 +518,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       neutralNotice:
         '요금 및 할인 정보는 주기적으로 공식 출처를 검증하며, VPN 등을 이용한 타 국가 우회 결제는 권장하지 않습니다.',
       legalNavAria: '법적 고지 및 안내 링크',
-      copyright: '© 2026 AI Pricing Compare. All rights reserved.',
+      copyright: '© 2026 aiplancheck. All rights reserved.',
       disclosureNote:
         '공식 출처로 확인되지 않은 수치는 추측하지 않고 검증 예정 상태로 투명하게 표시합니다. 제휴 링크가 포함된 경우 경제적 이해관계를 고지합니다.',
     },

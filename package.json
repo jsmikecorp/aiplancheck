@@ -8,7 +8,8 @@
     "check": "astro check && tsc --noEmit",
     "test": "vitest run",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync:data": "tsx scripts/sync-data.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
