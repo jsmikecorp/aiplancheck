@@ -13,7 +13,7 @@ function cloneJson<T>(value: T): T {
 }
 
 describe('SSOT Zod schema validation and fail-fast loader', () => {
-  it('loads and validates the real SSOT JSON files with 5 pending tools', () => {
+  it('loads and validates the real 2026-12-20 verified SSOT JSON files', () => {
     const data = loadAllData();
     expect(data.tools.map((tool) => tool.slug)).toEqual([
       'chatgpt',
@@ -22,10 +22,26 @@ describe('SSOT Zod schema validation and fail-fast loader', () => {
       'perplexity',
       'grok',
     ]);
-    expect(data.tools.every((tool) => tool.verification_status === 'pending')).toBe(true);
-    expect(data.discounts).toEqual([]);
+    expect(data.tools.every((tool) => tool.verification_status === 'verified')).toBe(true);
+    expect(
+      data.tools.every(
+        (tool) => tool.change_log.length >= 1 && tool.change_log[0].date === '2026-12-20',
+      ),
+    ).toBe(true);
+    expect(data.discounts).toHaveLength(8);
+    expect(
+      data.discounts.filter((discount) => discount.verification_status === 'verified'),
+    ).toHaveLength(6);
+    expect(
+      data.discounts.filter(
+        (discount) =>
+          discount.verification_status === 'pending' && discount.type === 'telecom_kr',
+      ),
+    ).toHaveLength(2);
     expect(data.fx.base_currency).toBe('USD');
-    expect(data.fx.verification_status).toBe('pending');
+    expect(data.fx.updated_at).toBe('2026-12-18');
+    expect(data.fx.verification_status).toBe('verified');
+    expect(data.fx.rates.KRW).toBe(1345.54);
   });
 
   it('rejects tools.json when usd_base_price is set without usd_vat_included', () => {

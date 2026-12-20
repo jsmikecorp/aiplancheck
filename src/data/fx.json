@@ -1,16 +1,16 @@
 {
   "base_currency": "USD",
-  "updated_at": "2026-12-20",
-  "verification_status": "pending",
+  "updated_at": "2026-12-18",
+  "verification_status": "verified",
   "rates": {
-    "KRW": null,
-    "EUR": null,
-    "JPY": null
+    "KRW": 1345.54,
+    "EUR": 0.9369,
+    "JPY": 161.688
   },
   "default_vat_rates": {
-    "US": null,
-    "KR": null,
-    "EU": null,
-    "JP": null
+    "US": 0,
+    "KR": 0.1,
+    "EU": 0.2,
+    "JP": 0.1
   }
 }

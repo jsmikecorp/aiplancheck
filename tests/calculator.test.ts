@@ -713,4 +713,51 @@ describe('pricing calculator engine (src/lib/calculator.ts)', () => {
     expect(overCredit.effectiveMonthly).toBe(0);
     expect(overCredit.annualTotal).toBe(0);
   });
+
+  it('excludes pending discounts from cost math even when discount_value is non-null', () => {
+    const tool = makeTool([
+      {
+        plan_id: 'pro-monthly',
+        plan_name: 'Pro',
+        billing_cycle: 'monthly',
+        usd_base_price: 20,
+        usd_vat_included: false,
+        official_local_prices: {
+          KR: {
+            web: { amount: 29000, currency: 'KRW', vat_included: true },
+          },
+        },
+      },
+    ]);
+
+    const pendingDiscount = makeDiscount({
+      id: 'disc-pending-telecom',
+      type: 'telecom_kr',
+      eligibility: 'telecom_kr',
+      discount_kind: 'fixed_amount',
+      discount_value: 2100,
+      currency: 'KRW',
+      regions: ['KR'],
+      expires_at: null,
+      verification_status: 'pending',
+    });
+
+    const result = calculatePrice({
+      tool,
+      planId: 'pro-monthly',
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'telecom_kr',
+      discounts: [pendingDiscount],
+      fx: TEST_FX,
+      referenceDate: '2026-12-20',
+    });
+
+    expect(result.appliedDiscountIds).toEqual([]);
+    expect(result.appliedDiscounts).toEqual([]);
+    expect(result.totalAnnualDiscountAmount).toBe(0);
+    expect(result.effectiveMonthly).toBe(29000);
+    expect(result.annualTotal).toBe(348000);
+  });
 });

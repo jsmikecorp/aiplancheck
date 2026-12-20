@@ -6,14 +6,159 @@
     "category": "general_assistant",
     "plans": [
       {
-        "plan_id": "chatgpt-plan-pending",
-        "plan_name": "Pending Verification",
+        "plan_id": "chatgpt-free-monthly",
+        "plan_name": "Free",
         "billing_cycle": "monthly",
-        "usd_base_price": null,
-        "usd_vat_included": null,
+        "usd_base_price": 0,
+        "usd_vat_included": false,
         "official_local_prices": {
           "US": {
-            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "web": { "amount": 0, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "chatgpt-go-monthly",
+        "plan_name": "Go",
+        "billing_cycle": "monthly",
+        "usd_base_price": 8,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 8, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": 13000, "currency": "KRW", "vat_included": true },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "chatgpt-plus-monthly",
+        "plan_name": "Plus",
+        "billing_cycle": "monthly",
+        "usd_base_price": 20,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 20, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": 29000, "currency": "KRW", "vat_included": true },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "chatgpt-pro-100-monthly",
+        "plan_name": "Pro 100",
+        "billing_cycle": "monthly",
+        "usd_base_price": 100,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 100, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": 159000, "currency": "KRW", "vat_included": true },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "chatgpt-pro-200-monthly",
+        "plan_name": "Pro 200",
+        "billing_cycle": "monthly",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": 299000, "currency": "KRW", "vat_included": true },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "chatgpt-pro-500-monthly",
+        "plan_name": "Pro 500",
+        "billing_cycle": "monthly",
+        "usd_base_price": 500,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 500, "currency": "USD", "vat_included": false },
             "ios": { "amount": null, "currency": "USD", "vat_included": null },
             "android": { "amount": null, "currency": "USD", "vat_included": null }
           },
@@ -36,21 +181,21 @@
       }
     ],
     "free_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hard_cap_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Unlimited default-model text chat; separate usage limits apply to file uploads, image generation, voice, data analysis, and deep research; may include ads.",
+      "summary_ko": "기본 모델 텍스트 대화 무제한(단, 파일 업로드·이미지 생성·음성·데이터 분석·심층 리서치는 별도 사용 한도 적용, 광고 포함 가능).",
+      "hard_cap_notes": "파일 업로드·이미지 생성·음성·데이터 분석·심층 리서치는 별도 사용 한도가 적용되며, 광고가 포함될 수 있습니다.",
+      "verification_status": "verified"
     },
     "paid_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hidden_limit_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Go (10x Free limits, may include ads), Plus (ad-free, advanced reasoning, Projects, scheduled tasks, baseline Work/Codex limits), Pro 100/200/500 (significantly expanded Work/Codex, Pro 200 unlimited voice, Pro 500 top usage & fastest models).",
+      "summary_ko": "Go(무료 대비 10배 확대, 광고 포함 가능), Plus(광고 없음, 고급 추론·프로젝트·예약 작업·Work/Codex 기본 한도), Pro 100/200/500(Work·Codex 대폭 확대, Pro 200 음성 무제한, Pro 500 최상위 사용량 및 초고속 모델).",
+      "hidden_limit_notes": "Go 플랜은 광고가 포함될 수 있으며, Go와 Plus는 연간 플랜이 없습니다. Pro 500은 웹 가입 중심이며 앱스토어 원화가는 미확인입니다.",
+      "verification_status": "verified"
     },
     "api_breakeven_note": {
-      "summary_en": null,
-      "summary_ko": null,
-      "verification_status": "pending"
+      "summary_en": "For mixed chat, file, voice, and Codex users, Plus ($20) is generally better value than pay-as-you-go API; for single-task automation or occasional text calls, the API may be cheaper.",
+      "summary_ko": "대화·파일·음성·Codex 복합 사용자는 Plus($20)가 API 종량제보다 유리; 단일 자동화·간헐적 텍스트 호출만 한다면 API 종량제가 저렴할 수 있음.",
+      "verification_status": "verified"
     },
     "context_window": {
       "free_tokens": null,
@@ -60,19 +205,19 @@
       "verification_status": "pending"
     },
     "privacy_opt_out": {
-      "training_opt_out_available": null,
+      "training_opt_out_available": true,
       "default_opt_in": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Personal plans allow turning off \"Improve the model for everyone\" (Opt-out) in settings. Business (annual $20/mo, monthly $25/mo) and Enterprise exclude data from training by default.",
+      "notes_ko": "개인 플랜 설정에서 \"모두를 위해 모델 개선\" 끄기(Opt-out) 지원; Business(연간 $20/월, 월간 $25/월) 및 Enterprise는 기본 학습 제외.",
+      "verification_status": "verified"
     },
     "localization": {
-      "korean_ui": null,
-      "korean_quality_note": null,
-      "hwp_support": null,
-      "korean_corporate_card_support": null,
+      "korean_ui": true,
+      "korean_quality_note": "한국어 UI·음성·문서 처리 우수, 한국 App Store 원화 결제 지원, HWP 직접 편집은 제한적(변환 필요), 법인 해외결제 카드 사용 가능.",
+      "hwp_support": false,
+      "korean_corporate_card_support": true,
       "korean_tax_invoice_available": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "cancel_refund_difficulty": {
       "rating": null,
@@ -82,14 +227,14 @@
     },
     "monetization_type": "traffic_only",
     "last_verified": "2026-12-20",
-    "verification_status": "pending",
-    "source_url": "https://openai.com/chatgpt/pricing/",
+    "verification_status": "verified",
+    "source_url": "https://chatgpt.com/pricing",
     "affiliate_url": null,
     "change_log": [
       {
         "date": "2026-12-20",
-        "summary_en": "Initial skeleton entry created (pending verification).",
-        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+        "summary_en": "Initial verification of Free, Go, Plus, Pro 100, Pro 200, and Pro 500 pricing, limits, and KR iOS prices (2026-11 check). Secondary official sources: https://openai.com/ko-KR/index/introducing-chatgpt-go/, https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers",
+        "summary_ko": "Free, Go, Plus, Pro 100, Pro 200, Pro 500 요금·한도 및 한국 App Store 원화가(2026-11 확인 기준) 초기 검증 완료. 보조 공식 출처: https://openai.com/ko-KR/index/introducing-chatgpt-go/, https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers"
       }
     ]
   },
@@ -100,14 +245,130 @@
     "category": "general_assistant",
     "plans": [
       {
-        "plan_id": "claude-plan-pending",
-        "plan_name": "Pending Verification",
+        "plan_id": "claude-free-monthly",
+        "plan_name": "Free",
         "billing_cycle": "monthly",
-        "usd_base_price": null,
-        "usd_vat_included": null,
+        "usd_base_price": 0,
+        "usd_vat_included": false,
         "official_local_prices": {
           "US": {
-            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "web": { "amount": 0, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-pro-monthly",
+        "plan_name": "Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 20,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 20, "currency": "USD", "vat_included": false },
+            "ios": { "amount": 20, "currency": "USD", "vat_included": false },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": 18, "currency": "EUR", "vat_included": false },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-pro-annual",
+        "plan_name": "Pro",
+        "billing_cycle": "annual",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-max-monthly",
+        "plan_name": "Max",
+        "billing_cycle": "monthly",
+        "usd_base_price": 100,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 100, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-ultra-monthly",
+        "plan_name": "Ultra",
+        "billing_cycle": "monthly",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
             "ios": { "amount": null, "currency": "USD", "vat_included": null },
             "android": { "amount": null, "currency": "USD", "vat_included": null }
           },
@@ -130,60 +391,60 @@
       }
     ],
     "free_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hard_cap_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Sonnet and Haiku included by default (Opus and Claude Code excluded), limited 5-hour and weekly usage caps, up to 5 projects.",
+      "summary_ko": "Sonnet·Haiku 기본 제공(Opus·Claude Code 미포함), 5시간 및 주간 제한적 한도, 프로젝트 최대 5개.",
+      "hard_cap_notes": "5시간 및 주간 제한적 한도 적용, 프로젝트 최대 5개, Opus·Claude Code 미포함.",
+      "verification_status": "verified"
     },
     "paid_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hidden_limit_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Pro (1x 5-hour/weekly limits, Opus, Claude Code, Research), Max (5x 5-hour/weekly, 50% of Fable weekly limit, $100/mo Claude Platform API credit, priority access), Ultra (no 5-hour cap for verified accounts, 10x weekly, 50% of Fable weekly limit, $200/mo API credit, priority access).",
+      "summary_ko": "Pro(5시간·주간 한도 1x, Opus·Claude Code·Research 포함), Max(5시간·주간 5x, Fable 주간 한도의 50%, 월 $100 Claude Platform API 크레딧 포함, 우선 접속), Ultra(인증 계정 5시간 한도 없음, 주간 10x, Fable 주간 한도의 50%, 월 $200 API 크레딧 포함, 우선 접속).",
+      "hidden_limit_notes": "5시간 롤링 및 주간 한도가 적용됩니다. Max와 Ultra는 월 결제 전용(연간 플랜 없음)입니다. Pro 연간($200/년)은 공식 월 환산 표기 $17/월(정확 환산 $16.67/월)로 월간 대비 연 $40 절감됩니다. US iOS 연간 총액(약 $215 수준)은 정확한 금액 미확인으로 null 유지.",
+      "verification_status": "verified"
     },
     "api_breakeven_note": {
-      "summary_en": null,
-      "summary_ko": null,
-      "verification_status": "pending"
+      "summary_en": "Heavy Claude Code usage on pay-as-you-go API can spike to tens of dollars per active day ($150-$250+/mo), making Pro Annual ($200/yr) or Max ($100/mo, includes $100 API credit) very favorable for coding workflows.",
+      "summary_ko": "Claude Code 집중 사용 시 API 종량제는 활성 일당 수십 달러(월 $150~$250+)까지 급증할 수 있어 Pro 연간($200/년) 또는 Max($100/월, $100 API 크레딧 포함)가 코딩 실무에서 손익분기점이 매우 유리함.",
+      "verification_status": "verified"
     },
     "context_window": {
       "free_tokens": null,
-      "paid_tokens": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "paid_tokens": 1000000,
+      "notes_en": "Supports up to 1M tokens depending on the model.",
+      "notes_ko": "모델별 최대 1M 토큰 지원.",
+      "verification_status": "verified"
     },
     "privacy_opt_out": {
-      "training_opt_out_available": null,
+      "training_opt_out_available": true,
       "default_opt_in": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Training opt-out is supported across Free, Pro, Max, and Ultra. Separate Team (Standard $20/mo annual or $25 monthly; Premium $100/mo annual or $125 monthly) and Enterprise ($20/seat annual + metered API, min 20 seats) plans are available.",
+      "notes_ko": "Free·Pro·Max·Ultra 모두 모델 학습 제외(Opt-out) 지원. Team(표준 연 $20/월 $25, 프리미엄 연 $100/월 $125)·Enterprise(연 $20/좌석 + API 종량제, 최소 20좌석) 별도 제공.",
+      "verification_status": "verified"
     },
     "localization": {
       "korean_ui": null,
-      "korean_quality_note": null,
-      "hwp_support": null,
-      "korean_corporate_card_support": null,
+      "korean_quality_note": "한국어 문체·코드 품질 최상급, 공식 웹 원화 결제 미지원(USD 청구), HWP 직접 지원 없음, 해외 결제 가능 법인카드 사용 가능.",
+      "hwp_support": false,
+      "korean_corporate_card_support": true,
       "korean_tax_invoice_available": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "cancel_refund_difficulty": {
       "rating": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Web subscriptions can be canceled anytime (recommended at least 24 hours before the next billing date); generally non-refundable (take care with annual prepayments). App store subscriptions must be canceled directly via Apple/Google.",
+      "notes_ko": "웹 언제든 해지 가능(다음 결제 24시간 전까지 권장), 원칙적 환불 불가(연간 선납 주의). 앱스토어 구독은 Apple/Google에서 직접 해지.",
+      "verification_status": "verified"
     },
     "monetization_type": "traffic_only",
     "last_verified": "2026-12-20",
-    "verification_status": "pending",
-    "source_url": "https://www.anthropic.com/pricing",
+    "verification_status": "verified",
+    "source_url": "https://claude.com/pricing",
     "affiliate_url": null,
     "change_log": [
       {
         "date": "2026-12-20",
-        "summary_en": "Initial skeleton entry created (pending verification).",
-        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+        "summary_en": "Initial verification of Free, Pro (monthly/annual), Max, and Ultra pricing, limits, 1M max context window, privacy, and cancellation policies. EU web €18/mo (excl. VAT) referenced from French official page (2026-10). KR fixed prices remain null (USD billed on web).",
+        "summary_ko": "Free, Pro(월간/연간), Max, Ultra 요금·한도, 최대 1M 컨텍스트, 개인정보 및 해지 정책 초기 검증 완료. EU 웹 월 €18(세금 별도)는 2026-10 프랑스 공식 페이지 참고, KR 고정 원화가는 미확인(웹 USD 청구)."
       }
     ]
   },
@@ -194,14 +455,101 @@
     "category": "general_assistant",
     "plans": [
       {
-        "plan_id": "gemini-plan-pending",
-        "plan_name": "Pending Verification",
+        "plan_id": "gemini-free-monthly",
+        "plan_name": "Free",
         "billing_cycle": "monthly",
-        "usd_base_price": null,
-        "usd_vat_included": null,
+        "usd_base_price": 0,
+        "usd_vat_included": false,
         "official_local_prices": {
           "US": {
-            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "web": { "amount": 0, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": 0, "currency": "KRW", "vat_included": true },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "gemini-ai-plus-monthly",
+        "plan_name": "Google AI Plus",
+        "billing_cycle": "monthly",
+        "usd_base_price": 4.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 4.99, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": 7500, "currency": "KRW", "vat_included": true },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "gemini-ai-pro-monthly",
+        "plan_name": "Google AI Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 19.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 19.99, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": 29000, "currency": "KRW", "vat_included": true },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "gemini-ai-pro-annual",
+        "plan_name": "Google AI Pro",
+        "billing_cycle": "annual",
+        "usd_base_price": 199.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 199.99, "currency": "USD", "vat_included": false },
             "ios": { "amount": null, "currency": "USD", "vat_included": null },
             "android": { "amount": null, "currency": "USD", "vat_included": null }
           },
@@ -221,24 +569,82 @@
             "android": { "amount": null, "currency": "JPY", "vat_included": null }
           }
         }
+      },
+      {
+        "plan_id": "gemini-ai-ultra-5x-monthly",
+        "plan_name": "Google AI Ultra 5x",
+        "billing_cycle": "monthly",
+        "usd_base_price": 99.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 99.99, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": 119000, "currency": "KRW", "vat_included": true },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "gemini-ai-ultra-20x-monthly",
+        "plan_name": "Google AI Ultra 20x",
+        "billing_cycle": "monthly",
+        "usd_base_price": 199.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 199.99, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": 300000, "currency": "KRW", "vat_included": true },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
       }
     ],
     "free_limits": {
-      "summary_en": null,
-      "summary_ko": null,
+      "summary_en": "15GB Google account storage and basic Gemini Helium chat.",
+      "summary_ko": "Google 계정 15GB 저장공간, Gemini Helium 기본 대화.",
       "hard_cap_notes": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "paid_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hidden_limit_notes": null,
-      "verification_status": "pending"
+      "summary_en": "AI Plus (2x Free limits, 400GB storage), AI Pro (4x non-AI plan limits, Gemini 4 Neon, 5TB storage), AI Ultra (5x/20x AI Pro limits, 20TB/30TB storage, $40/$100 monthly Google Cloud credits).",
+      "summary_ko": "AI Plus(무료 대비 2배 한도, 400GB 스토리지), AI Pro(비AI 플랜 대비 4배 한도, Gemini 4 Neon, 5TB 스토리지), AI Ultra(AI Pro 대비 5배/20배 한도, 20TB/30TB 스토리지, 월 $40/$100 Google Cloud 크레딧 포함).",
+      "hidden_limit_notes": "Google AI Ultra 20x는 월 결제 전용이며, Google AI Pro 연간($199.99/년, 월간 대비 연 $39.89 절감)의 한국 공식 원화가는 미확인입니다.",
+      "verification_status": "verified"
     },
     "api_breakeven_note": {
-      "summary_en": null,
-      "summary_ko": null,
-      "verification_status": "pending"
+      "summary_en": "For users who already need large Google One cloud storage (5TB-30TB) and Workspace integration, storage value alone significantly lowers the effective break-even point of AI Pro (₩29,000/mo).",
+      "summary_ko": "Google One 대용량 클라우드(5TB~30TB)와 Workspace 연동을 함께 쓰는 사용자라면 스토리지 비용만으로도 AI Pro(₩29,000/월) 손익분기점이 매우 낮아짐.",
+      "verification_status": "verified"
     },
     "context_window": {
       "free_tokens": null,
@@ -248,19 +654,19 @@
       "verification_status": "pending"
     },
     "privacy_opt_out": {
-      "training_opt_out_available": null,
+      "training_opt_out_available": true,
       "default_opt_in": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Gemini Apps Activity can be turned off; Google Workspace business plans exclude data from training by default.",
+      "notes_ko": "Gemini 앱 활동 기록 끄기 가능; Google Workspace 기업 플랜은 데이터 학습 제외 기본 보장.",
+      "verification_status": "verified"
     },
     "localization": {
       "korean_ui": null,
-      "korean_quality_note": null,
+      "korean_quality_note": "한국어 공식 원화 정가(부가세 포함) 결제, Google Workspace(Docs·Sheets·Gmail) 네이티브 연동, 한국 통신사(SKT T우주) 결합 옵션 존재.",
       "hwp_support": null,
       "korean_corporate_card_support": null,
       "korean_tax_invoice_available": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "cancel_refund_difficulty": {
       "rating": null,
@@ -270,14 +676,14 @@
     },
     "monetization_type": "traffic_only",
     "last_verified": "2026-12-20",
-    "verification_status": "pending",
-    "source_url": "https://gemini.google/subscriptions/",
+    "verification_status": "verified",
+    "source_url": "https://one.google.com/about/google-ai-plans/",
     "affiliate_url": null,
     "change_log": [
       {
         "date": "2026-12-20",
-        "summary_en": "Initial skeleton entry created (pending verification).",
-        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+        "summary_en": "Initial verification of Free, Google AI Plus, Google AI Pro (monthly/annual), Google AI Ultra 5x, and Google AI Ultra 20x pricing and KR official web KRW prices (VAT incl.). Secondary official sources: https://one.google.com/intl/ko_kr/about/google-ai-plans/, https://gemini.google/kr/subscriptions/?hl=ko",
+        "summary_ko": "Free, Google AI Plus, Google AI Pro(월간/연간), Google AI Ultra 5x, Google AI Ultra 20x 요금 및 한국 공식 웹 원화가(부가세 포함) 초기 검증 완료. 보조 공식 출처: https://one.google.com/intl/ko_kr/about/google-ai-plans/, https://gemini.google/kr/subscriptions/?hl=ko"
       }
     ]
   },
@@ -288,14 +694,130 @@
     "category": "ai_search",
     "plans": [
       {
-        "plan_id": "perplexity-plan-pending",
-        "plan_name": "Pending Verification",
+        "plan_id": "perplexity-free-monthly",
+        "plan_name": "Free",
         "billing_cycle": "monthly",
-        "usd_base_price": null,
-        "usd_vat_included": null,
+        "usd_base_price": 0,
+        "usd_vat_included": false,
         "official_local_prices": {
           "US": {
-            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "web": { "amount": 0, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "perplexity-pro-monthly",
+        "plan_name": "Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 20,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 20, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "perplexity-pro-annual",
+        "plan_name": "Pro",
+        "billing_cycle": "annual",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "perplexity-max-monthly",
+        "plan_name": "Max",
+        "billing_cycle": "monthly",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "perplexity-max-annual",
+        "plan_name": "Max",
+        "billing_cycle": "annual",
+        "usd_base_price": 2000,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 2000, "currency": "USD", "vat_included": false },
             "ios": { "amount": null, "currency": "USD", "vat_included": null },
             "android": { "amount": null, "currency": "USD", "vat_included": null }
           },
@@ -318,21 +840,21 @@
       }
     ],
     "free_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hard_cap_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Virtually unlimited cited basic search, Pro Search 3/day, Research 1/month, no model selection, limited file uploads.",
+      "summary_ko": "출처 포함 기본 검색 사실상 무제한, Pro Search 하루 3회, Research 월 1회, 모델 선택 불가, 제한적 파일 업로드.",
+      "hard_cap_notes": "Pro Search 하루 3회, Research 월 1회, 모델 선택 불가.",
+      "verification_status": "verified"
     },
     "paid_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hidden_limit_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Pro (weekly Pro Search and monthly Research caps — exact figures undisclosed, latest multi-model selection, file/app generation, weekly Computer usage, bonus credit promotions), Max (top models and highest limits, 10,000 monthly Computer credits, Comet browser Max Assistant).",
+      "summary_ko": "Pro(Pro Search 주간 한도·Research 월간 한도 적용 — 절대 수치 비공개, 최신 멀티모델 선택, 파일·앱 생성, 주간 Computer 사용량, 보너스 크레딧 프로모션), Max(최상위 모델·최고 한도, 월 10,000 Computer 크레딧, Comet 브라우저 Max Assistant).",
+      "hidden_limit_notes": "Pro Search 주간 한도와 Research 월간 한도의 절대 수치는 비공개입니다. API는 모든 구독과 별도 선불 과금(무료 크레딧 없음)으로 운영됩니다.",
+      "verification_status": "verified"
     },
     "api_breakeven_note": {
-      "summary_en": null,
-      "summary_ko": null,
-      "verification_status": "pending"
+      "summary_en": "Perplexity API is billed separately via prepaid usage (e.g., Search API $5 per 1,000 requests, no free credits). For heavy Research, Comet, and Computer workloads, Pro Annual ($200/yr) or Max (10,000 credits/mo included vs $1/100 extra credits) is better value.",
+      "summary_ko": "Perplexity API는 모든 구독과 별도 선불 과금(예: Search API 1,000요청당 $5, 무료 크레딧 없음). 리서치·Comet·Computer 작업량이 많은 경우 Pro 연간($200/년) 또는 Max(추가 크레딧 $1/100크레딧 대비 월 10,000크레딧 포함)가 유리.",
+      "verification_status": "verified"
     },
     "context_window": {
       "free_tokens": null,
@@ -342,19 +864,19 @@
       "verification_status": "pending"
     },
     "privacy_opt_out": {
-      "training_opt_out_available": null,
+      "training_opt_out_available": true,
       "default_opt_in": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Personal settings include a toggle to exclude data from AI retention/training; Enterprise Pro ($40/seat/mo, annual $400) and Enterprise Max ($325/seat/mo) exclude data from training by default and support SSO.",
+      "notes_ko": "개인 설정에서 AI 데이터 보존/학습 제외 토글 지원; Enterprise Pro($40/좌석/월, 연 $400) 및 Enterprise Max($325/좌석/월)는 기본 학습 제외·SSO 지원.",
+      "verification_status": "verified"
     },
     "localization": {
       "korean_ui": null,
-      "korean_quality_note": null,
+      "korean_quality_note": "한국어 웹 검색·출처 인용 우수, 공식 웹은 USD 결제, SKT 에이닷(A.) 등 국내 통신사 제휴 채널 이력 있음.",
       "hwp_support": null,
       "korean_corporate_card_support": null,
       "korean_tax_invoice_available": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "cancel_refund_difficulty": {
       "rating": null,
@@ -364,14 +886,14 @@
     },
     "monetization_type": "traffic_only",
     "last_verified": "2026-12-20",
-    "verification_status": "pending",
-    "source_url": "https://www.perplexity.ai/",
+    "verification_status": "verified",
+    "source_url": "https://www.perplexity.ai/hub/pricing",
     "affiliate_url": null,
     "change_log": [
       {
         "date": "2026-12-20",
-        "summary_en": "Initial skeleton entry created (pending verification).",
-        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+        "summary_en": "Initial verification of Free, Pro (monthly/annual), and Max (monthly/annual) pricing and limits. Secondary official source: https://www.perplexity.ai/pro. KR/EU/JP app store fixed local prices remain null (unverified).",
+        "summary_ko": "Free, Pro(월간/연간), Max(월간/연간) 요금 및 한도 초기 검증 완료. 보조 공식 출처: https://www.perplexity.ai/pro. KR/EU/JP 앱스토어 고정 현지가는 미확인(null)."
       }
     ]
   },
@@ -382,14 +904,246 @@
     "category": "general_assistant",
     "plans": [
       {
-        "plan_id": "grok-plan-pending",
-        "plan_name": "Pending Verification",
+        "plan_id": "grok-free-monthly",
+        "plan_name": "Free",
         "billing_cycle": "monthly",
-        "usd_base_price": null,
-        "usd_vat_included": null,
+        "usd_base_price": 0,
+        "usd_vat_included": false,
         "official_local_prices": {
           "US": {
-            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "web": { "amount": 0, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-plus-monthly",
+        "plan_name": "Plus",
+        "billing_cycle": "monthly",
+        "usd_base_price": 8,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 8, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-plus-annual",
+        "plan_name": "Plus",
+        "billing_cycle": "annual",
+        "usd_base_price": 80,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 80, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-premium-monthly",
+        "plan_name": "Premium",
+        "billing_cycle": "monthly",
+        "usd_base_price": 30,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 30, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-premium-annual",
+        "plan_name": "Premium",
+        "billing_cycle": "annual",
+        "usd_base_price": 300,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 300, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-super-monthly",
+        "plan_name": "Super",
+        "billing_cycle": "monthly",
+        "usd_base_price": 100,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 100, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-super-annual",
+        "plan_name": "Super",
+        "billing_cycle": "annual",
+        "usd_base_price": 1000,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 1000, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-ultra-monthly",
+        "plan_name": "Ultra",
+        "billing_cycle": "monthly",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 200, "currency": "USD", "vat_included": false },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      },
+      {
+        "plan_id": "grok-ultra-annual",
+        "plan_name": "Ultra",
+        "billing_cycle": "annual",
+        "usd_base_price": 2000,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": 2000, "currency": "USD", "vat_included": false },
             "ios": { "amount": null, "currency": "USD", "vat_included": null },
             "android": { "amount": null, "currency": "USD", "vat_included": null }
           },
@@ -412,21 +1166,21 @@
       }
     ],
     "free_limits": {
-      "summary_en": null,
-      "summary_ko": null,
+      "summary_en": "Limited Grok usage.",
+      "summary_ko": "제한적 Grok 사용량 제공.",
       "hard_cap_notes": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "paid_limits": {
-      "summary_en": null,
-      "summary_ko": null,
-      "hidden_limit_notes": null,
-      "verification_status": "pending"
+      "summary_en": "Plus (base weekly AI pool, X verification badge & creator tools), Premium (4x Plus usage, legacy X Premium+ ad removal & X Pro benefits, Grok Bot & video generation), Super (15x Plus, priority peak-hour access), Ultra (50x Plus, earliest priority access to new models).",
+      "summary_ko": "Plus(기본 주간 AI 풀, X 인증 배지·크리에이터 도구), Premium(Plus 대비 4배 사용량, 기존 X Premium+ 광고 제거·X Pro 혜택 포함, Grok Bot·영상 생성), Super(Plus 대비 15배, 피크 시간 우선 접속), Ultra(Plus 대비 50배, 신규 모델 최우선 접근).",
+      "hidden_limit_notes": "X 구독 통합 요금제 체계이며 주간 AI 풀 한도가 티어 배수로 적용됩니다. 공식 연간 표기: Plus $7/월($80/년), Premium $25/월($300/년), Super $84/월($1,000/년), Ultra $167/월($2,000/년).",
+      "verification_status": "verified"
     },
     "api_breakeven_note": {
-      "summary_en": null,
-      "summary_ko": null,
-      "verification_status": "pending"
+      "summary_en": "For integrated real-time X (Twitter) monitoring, X Pro, and Grok usage, Premium Annual ($300/yr) offers better value; if you only need standalone API automation, compare with xAI model API pay-as-you-go pricing.",
+      "summary_ko": "X(트위터) 실시간 데이터 모니터링·X Pro·Grok 통합 사용 시 Premium 연간($300/년)이 유리; 순수 API 자동화만 필요하다면 xAI 모델 API 종량제와 비교 필요.",
+      "verification_status": "verified"
     },
     "context_window": {
       "free_tokens": null,
@@ -436,19 +1190,19 @@
       "verification_status": "pending"
     },
     "privacy_opt_out": {
-      "training_opt_out_available": null,
+      "training_opt_out_available": true,
       "default_opt_in": null,
-      "notes_en": null,
-      "notes_ko": null,
-      "verification_status": "pending"
+      "notes_en": "Supports opting out of Grok training data sharing in account settings.",
+      "notes_ko": "계정 설정에서 Grok 학습 데이터 공유 Opt-out 지원.",
+      "verification_status": "verified"
     },
     "localization": {
       "korean_ui": null,
-      "korean_quality_note": null,
+      "korean_quality_note": "실시간 X(트위터) 속보·한국어 트렌드 파악 강점, 공식 웹은 미국 USD 정가(세금 별도) 기준.",
       "hwp_support": null,
       "korean_corporate_card_support": null,
       "korean_tax_invoice_available": null,
-      "verification_status": "pending"
+      "verification_status": "verified"
     },
     "cancel_refund_difficulty": {
       "rating": null,
@@ -458,14 +1212,14 @@
     },
     "monetization_type": "traffic_only",
     "last_verified": "2026-12-20",
-    "verification_status": "pending",
-    "source_url": "https://x.ai/grok",
+    "verification_status": "verified",
+    "source_url": "https://grok.com/pricing",
     "affiliate_url": null,
     "change_log": [
       {
         "date": "2026-12-20",
-        "summary_en": "Initial skeleton entry created (pending verification).",
-        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+        "summary_en": "Initial verification of Free, Plus, Premium, Super, and Ultra (monthly/annual) pricing under the unified X subscription tier system. Secondary official docs: https://docs.grok.com/x-subscription/pricing. KR/EU/JP app store fixed local prices remain null (unverified).",
+        "summary_ko": "X 구독 통합 요금제 체계의 Free, Plus, Premium, Super, Ultra(월간/연간) 요금 및 한도 초기 검증 완료. 보조 공식 문서: https://docs.grok.com/x-subscription/pricing. KR/EU/JP 앱스토어 고정 현지가는 미확인(null)."
       }
     ]
   }

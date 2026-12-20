@@ -157,7 +157,7 @@ describe('compareHelpers', () => {
     expect(() => assertValidIsoDate(iso, 'today')).not.toThrow();
   });
 
-  it('orders core 5 tools canonically and groups pending skeleton plans safely', () => {
+  it('orders core 5 tools canonically and groups verified plans cleanly', () => {
     const { tools } = loadAllData();
     const ordered = orderCoreTools(tools);
     expect(ordered.slice(0, 5).map((tool) => tool.slug)).toEqual([
@@ -168,41 +168,121 @@ describe('compareHelpers', () => {
       'grok',
     ]);
 
-    const tiers = groupToolPlanTiers(ordered[0]);
-    expect(tiers).toHaveLength(1);
-    expect(tiers[0].isPendingPlaceholder).toBe(true);
-    expect(resolvePlanIdForCycle(tiers[0], 'annual')).toBe(tiers[0].fallbackPlanId);
+    const chatgptTiers = groupToolPlanTiers(ordered[0]);
+    expect(chatgptTiers.map((tier) => tier.label)).toEqual([
+      'Free',
+      'Go',
+      'Plus',
+      'Pro 100',
+      'Pro 200',
+      'Pro 500',
+    ]);
+    expect(chatgptTiers.every((tier) => !tier.isPendingPlaceholder)).toBe(true);
+
+    const claudeTiers = groupToolPlanTiers(ordered[1]);
+    const claudeProTier = claudeTiers.find((tier) => tier.label === 'Pro');
+    expect(claudeProTier).toBeDefined();
+    expect(resolvePlanIdForCycle(claudeProTier!, 'monthly')).toBe('claude-pro-monthly');
+    expect(resolvePlanIdForCycle(claudeProTier!, 'annual')).toBe('claude-pro-annual');
   });
 
-  it('handles real pending/null SSOT data without throwing or emitting NaN', () => {
+  it('evaluates real verified SSOT data accurately and excludes pending telecom discounts', () => {
     const { tools, discounts, fx } = loadAllData();
     const ordered = orderCoreTools(tools);
+    const chatgpt = ordered[0];
+    const gemini = ordered[2];
 
-    for (const tool of ordered) {
-      const [tier] = groupToolPlanTiers(tool);
-      const { calculation, activeEligibleDiscounts, pendingEligibleCount } =
-        evaluateCalculatorSelection({
-          tool,
-          tier,
-          country: 'KR',
-          billingCycle: 'monthly',
-          platform: 'ios',
-          eligibility: 'student',
-          discounts,
-          fx,
-          referenceDate: '2026-12-20',
-        });
+    const chatgptPlus = groupToolPlanTiers(chatgpt).find((tier) => tier.label === 'Plus');
+    expect(chatgptPlus).toBeDefined();
+    const chatgptEval = evaluateCalculatorSelection({
+      tool: chatgpt,
+      tier: chatgptPlus!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'ios',
+      eligibility: 'none',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(chatgptEval.calculation.priceSource).toBe('official_local');
+    expect(chatgptEval.calculation.effectiveMonthly).toBe(29000);
+    expect(chatgptEval.calculation.vatIncludedInSource).toBe(true);
+    expect(chatgptEval.calculation.vatAmount).toBe(0);
+    expect(chatgptEval.calculation.webVsAppStoreGap).not.toBeNull();
+    expect(Number.isNaN(chatgptEval.calculation.totalAnnualDiscountAmount)).toBe(false);
 
-      expect(calculation.priceSource).toBe('unavailable');
-      expect(calculation.effectiveMonthly).toBeNull();
-      expect(calculation.annualTotal).toBeNull();
-      expect(calculation.annualSavings).toBeNull();
-      expect(calculation.webVsAppStoreGap).toBeNull();
-      expect(calculation.appStoreGaps).toEqual({ ios: null, android: null });
-      expect(Number.isNaN(calculation.totalAnnualDiscountAmount)).toBe(false);
-      expect(activeEligibleDiscounts).toEqual([]);
-      expect(pendingEligibleCount).toBe(0);
-    }
+    const geminiPro = groupToolPlanTiers(gemini).find((tier) => tier.label === 'Google AI Pro');
+    expect(geminiPro).toBeDefined();
+    const geminiEval = evaluateCalculatorSelection({
+      tool: gemini,
+      tier: geminiPro!,
+      country: 'KR',
+      billingCycle: 'monthly',
+      platform: 'web',
+      eligibility: 'telecom_kr',
+      discounts,
+      fx,
+      referenceDate: '2026-12-20',
+    });
+    expect(geminiEval.calculation.priceSource).toBe('official_local');
+    expect(geminiEval.calculation.effectiveMonthly).toBe(29000);
+    expect(geminiEval.calculation.appliedDiscounts).toEqual([]);
+    expect(geminiEval.pendingEligibleCount).toBe(1);
+    expect(Number.isNaN(geminiEval.calculation.totalAnnualDiscountAmount)).toBe(false);
+  });
+
+  it('handles pending/null skeleton fixtures safely without throwing or emitting NaN', () => {
+    const pendingFx: FxData = {
+      base_currency: 'USD',
+      updated_at: '2026-12-20',
+      verification_status: 'pending',
+      rates: { KRW: null, EUR: null, JPY: null },
+      default_vat_rates: { US: null, KR: null, EU: null, JP: null },
+    };
+    const pendingTool: Tool = {
+      ...makeVerifiedToolFixture(),
+      verification_status: 'pending',
+      plans: [
+        {
+          plan_id: 'pending-plan',
+          plan_name: 'Pending Verification',
+          billing_cycle: 'monthly',
+          usd_base_price: null,
+          usd_vat_included: null,
+          official_local_prices: {
+            US: { web: { amount: null, currency: 'USD', vat_included: null } },
+            KR: { web: { amount: null, currency: 'KRW', vat_included: null } },
+          },
+        },
+      ],
+    };
+    const [tier] = groupToolPlanTiers(pendingTool);
+    expect(tier.isPendingPlaceholder).toBe(true);
+    expect(resolvePlanIdForCycle(tier, 'annual')).toBe(tier.fallbackPlanId);
+
+    const { calculation, activeEligibleDiscounts, pendingEligibleCount } =
+      evaluateCalculatorSelection({
+        tool: pendingTool,
+        tier,
+        country: 'KR',
+        billingCycle: 'monthly',
+        platform: 'ios',
+        eligibility: 'student',
+        discounts: [],
+        fx: pendingFx,
+        referenceDate: '2026-12-20',
+      });
+
+    expect(calculation.priceSource).toBe('unavailable');
+    expect(calculation.effectiveMonthly).toBeNull();
+    expect(calculation.annualTotal).toBeNull();
+    expect(calculation.annualSavings).toBeNull();
+    expect(calculation.webVsAppStoreGap).toBeNull();
+    expect(calculation.appStoreGaps).toEqual({ ios: null, android: null });
+    expect(Number.isNaN(calculation.totalAnnualDiscountAmount)).toBe(false);
+    expect(activeEligibleDiscounts).toEqual([]);
+    expect(pendingEligibleCount).toBe(0);
   });
 
   it('groups monthly and annual sibling plans and switches plan_id by cycle', () => {

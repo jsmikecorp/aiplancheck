@@ -608,6 +608,7 @@ export function calculatePrice(input: CalculatePriceInput): PriceCalculationResu
     region: country,
     toolSlug: tool.slug,
     eligibility: normalizedEligibility,
+    verifiedOnly: true,
   });
 
   const primaryEval = evaluatePlanForPlatform(
