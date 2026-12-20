@@ -1,74 +1,120 @@
 ---
 title: "How to Check Hidden AI Usage Limits & Web vs App Store Fees"
-description: "A structured verification checklist for inspecting rolling message caps, context window restrictions, VAT handling, and web vs. mobile app store billing differences without relying on unverified estimates."
+description: "A first-party price check (2026-12-21) comparing official web prices with Apple App Store prices for ChatGPT, Claude, and Google Gemini in the US and Korea, plus a checklist for rolling usage limits, VAT handling, and receipts."
 locale: "en"
 translationKey: "hidden-ai-usage-limits-web-vs-app-store"
 publishedAt: "2026-12-20"
-updatedAt: "2026-12-20"
-lastVerified: "2026-12-20"
+updatedAt: "2026-12-21"
+lastVerified: "2026-12-21"
 category: "pricing_billing"
-isDraft: true
+isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
-  - "Check official web checkout, Apple App Store, and Google Play checkout screens separately before subscribing."
-  - "Record VAT or state-tax line items and billing currency verbatim so taxes are never double-counted."
-  - "Separate documented rolling message/token caps from unverified community claims, marking unknown limits as Pending."
-screenshotSlots:
-  - id: "web-vs-mobile-checkout"
-    label: "Evidence Slot 01 — Web vs. Mobile App Store Checkout"
-    caption: "[TBD: Insert real billing screenshot & verified figures] Side-by-side capture of web direct checkout vs. iOS App Store / Google Play subscription confirmation screens showing currency and tax line items."
-    alt: "Placeholder for verified web vs mobile app store checkout screenshots"
-    src: null
-    capturedAt: null
-    platformNote: "Capture Web, iOS, and Android separately on the same billing date"
-  - id: "usage-limit-and-receipt"
-    label: "Evidence Slot 02 — Usage Limit Banner & Final Receipt"
-    caption: "[TBD: Insert real billing screenshot & verified figures] Capture of an official rolling-window limit notice or plan quota screen alongside the final billed receipt."
-    alt: "Placeholder for verified AI usage limit notice and billing receipt screenshot"
-    src: null
-    capturedAt: null
-    platformNote: "Redact personal email, payment card digits, and invoice numbers before publishing"
+  - "On 2026-12-21, US App Store prices for Claude Max ($124.99 vs $100 web) and Claude Ultra ($249.99 vs $200 web) were about 25% higher than the official web price; Claude Pro Annual was $214.99 vs $200."
+  - "US App Store prices for Claude Pro monthly and Google AI Plus, Pro, and Ultra 20x matched the web price, so the gap depends on the plan and platform."
+  - "Keep web, iOS, and Android prices separate, record whether VAT is included, and check rolling 5-hour and weekly limits in official help pages before paying annually."
+screenshotSlots: []
 ---
 
 ## Why Headline Monthly Prices Differ from Actual Charges
 
-Subscription marketing pages usually highlight a single base USD price. Your actual billed total can differ depending on billing platform (direct web checkout vs. mobile app stores), regional VAT or sales-tax rules, card foreign-transaction fees, and billing cycle selection.
+Subscription marketing pages usually highlight a single base USD price. Your actual billed total can differ depending on the billing platform (direct web checkout vs. mobile app stores), regional VAT or sales-tax rules, card foreign-transaction fees, and billing cycle.
 
-This template guide documents the exact verification workflow we use before entering any number into our comparison database. No unverified prices or usage limits are included here.
+This guide replaces the earlier checklist template with figures checked directly on official pricing pages and official App Store listings on **2026-12-21**. Where a figure could not be checked directly (for example, Google Play prices that were not displayed), it is left out rather than estimated.
 
 ## Checklist 1: Web Direct Checkout vs. App Store & Play Store Fees
 
-Mobile app stores apply platform fee structures and local currency rounding that may cause iOS or Android subscription prices to differ from web checkout totals.
+Mobile app stores apply their own price tiers and local currency rounding, so the iOS or Android price of the same plan may differ from the web checkout price.
 
-1. Open the vendor's official web pricing page and proceed up to (without completing) the final checkout summary to confirm currency and tax treatment.
-2. Check the subscription tier screen inside both the Apple App Store (iOS) and Google Play Store (Android) for the same region.
-3. Verify whether the displayed amount already includes local VAT or excludes applicable taxes at checkout.
-4. Keep each platform's price separate—never overwrite a web direct price with a mobile store listing.
+1. Open the vendor's official web pricing page and check the listed price, currency, and tax note.
+2. Open the app's official App Store listing for the same country and read the **In-App Purchases** section, which lists each subscription and its price.
+3. Check the Google Play listing separately. Do not assume it matches iOS.
+4. Record each platform's price separately. Never overwrite a web price with an app store price.
 
-> **[TBD: Insert real billing screenshot & verified figures]**
-> Record verified web, iOS, and Android checkout totals, exact billing currencies, VAT-included flags, and capture dates here after direct first-party inspection.
+### Verified Comparison: US Web vs. US App Store (checked 2026-12-21)
+
+| Plan | US web price | US App Store (iOS) price | Difference |
+| --- | --- | --- | --- |
+| Claude Pro (monthly) | $20 | $20.00 | Same |
+| Claude Pro (annual) | $200 billed up front | $214.99 | +$14.99 (about +7.5%) |
+| Claude Max (monthly) | $100 | $124.99 | +$24.99 (about +25%) |
+| Claude Ultra (monthly) | $200 | $249.99 | +$49.99 (about +25%) |
+| Google AI Plus (monthly) | $4.99 | $4.99 | Same |
+| Google AI Pro (monthly) | $19.99 | $19.99 | Same |
+| Google AI Ultra 20x (monthly) | $199.99 | $199.99 | Same |
+
+Sources: [Claude pricing](https://claude.com/pricing), [Claude on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684), [Google AI plans (US)](https://one.google.com/about/google-ai-plans/), [Google Gemini on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729).
+
+Claude's pricing page states that prices shown do not include applicable tax, so any sales tax is added at checkout. The App Store listing does not state tax treatment.
+
+### Verified Comparison: Korea App Store Prices (checked 2026-12-21)
+
+| Plan | Korea App Store (iOS) price | Korea web price |
+| --- | --- | --- |
+| ChatGPT Go (monthly) | ₩13,000 | Not recorded |
+| ChatGPT Plus (monthly) | ₩29,000 | Not recorded |
+| ChatGPT Pro 100 (monthly) | ₩159,000 | Not recorded |
+| ChatGPT Pro 200 (monthly) | ₩299,000 | Not recorded |
+| ChatGPT Pro 500 (monthly) | ₩790,000 | Not recorded |
+| Claude Pro (monthly) | ₩33,000 | Not recorded |
+| Claude Pro (annual) | ₩349,000 | Not recorded |
+| Claude Max (monthly) | ₩199,000 | Not recorded |
+| Claude Ultra (monthly) | ₩449,000 | Not recorded |
+| Google AI Plus (monthly) | ₩7,500 | ₩7,500 |
+| Google AI Pro (monthly) | ₩29,000 | ₩29,000 |
+| Google AI Ultra 20x (monthly) | ₩300,000 | ₩300,000 |
+
+Sources: [ChatGPT on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069), [Claude on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684), [Google Gemini on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729), [Google AI plans (Korea)](https://one.google.com/intl/ko_kr/about/google-ai-plans/).
+
+For Google AI plans in Korea, the App Store price matched the official Korean web price on the check date. Korean web prices for ChatGPT and Claude were not confirmed in this check, so no web-vs-app gap is stated for them. ChatGPT's US web prices on the same date were Go $8, Plus $20, and Pro from $100 per month ([ChatGPT pricing](https://chatgpt.com/pricing)); these are USD list prices and are not converted here.
+
+**Google Play (Android):** Subscription prices were not displayed on the Google Play listings checked on 2026-12-21, so Android prices are not included.
 
 ### What to Check on the Final Receipt
 
-- Confirm the merchant of record (vendor direct vs. Apple/Google billing).
-- Record whether the line item shows a pre-tax subtotal and separate tax amount.
+- Confirm the merchant of record (vendor direct vs. Apple/Google billing). This decides where you cancel and request refunds.
+- Record whether the line item shows a pre-tax subtotal and a separate tax amount.
 - Note any foreign-exchange conversion spread charged by the card issuer separately from the official invoice total.
+- If you subscribed in the app, check the price shown on the App Store confirmation sheet before confirming, because it can differ from the web price.
 
 ## Checklist 2: Spotting Rolling Windows & Hidden Usage Caps
 
-Headline plan descriptions rarely capture every operational limit encountered during daily work. Before committing to a paid tier or annual plan, check the following areas in official help documentation and the product interface:
+Headline plan descriptions rarely capture every operational limit encountered during daily work. Before committing to a paid tier or annual plan, check the official pricing and help pages:
 
-- **Rolling message windows:** Look for caps tied to fixed-hour or daily sliding windows rather than monthly quotas.
-- **Model fallback behavior:** Note whether reaching a cap blocks prompts outright or silently switches responses to a lighter model.
-- **Context & attachment limits:** Verify official token/file-size ceilings separately for free and paid tiers.
+- **Rolling message windows:** Look for caps tied to fixed-hour or weekly windows rather than monthly quotas.
+- **Model and speed choices:** Faster modes can consume the allowance faster.
+- **What happens at the limit:** Check whether you can wait for a reset, buy credits, or continue with a lighter option.
 - **Annual vs. monthly lock-in:** Check refund eligibility and cancellation timing before switching to annual billing.
 
-> **[TBD: Insert real billing screenshot & verified figures]**
-> Insert verified rolling-cap observations, official help-center links, and redacted quota screenshots once confirmed for each plan.
+### Official Limit Rules Checked on 2026-12-21
+
+| Service | What the official page says | Where to check your own usage |
+| --- | --- | --- |
+| Claude Pro / Max / Ultra | Pro offers more usage than Free, resetting every 5 hours and every week. Max offers 5x Pro usage every 5 hours and every week. Ultra has no 5-hour limit and 10x Pro usage every week. How fast you reach a limit depends on the model, chat length, and file size. | [Claude pricing](https://claude.com/pricing) |
+| Google Gemini app | Compute-based limits factor in prompt complexity, features used, and chat length. The limit refreshes every 5 hours until the weekly limit is reached, and can be extended by purchasing AI credits. Plus = 2x, Pro = 4x non-AI plan limits; Ultra 5x = 5x and Ultra 20x = 20x Pro limits. | [Google AI plans](https://one.google.com/about/google-ai-plans/) |
+| ChatGPT Pro (100 / 200 / 500) | All three tiers include a weekly allowance shared by ChatGPT and Codex, with no 5-hour limit. The percentage shown does not map to a fixed number of messages. Support cannot reset usage limits. | [About ChatGPT Pro tiers](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers) |
+
+ChatGPT Plus is marked "Limits apply" on the pricing page, and the page does not publish a fixed message count, so none is listed here.
 
 ## Checklist 3: VAT, Currency Conversion, and Terms Compliance
 
 When comparing regional prices side by side, always separate **official local prices** published by the vendor from **FX-converted estimates** calculated from exchange rates. Check our site-wide [Terms](/terms) and [Changelog](/changelog) pages for how verification updates are logged.
 
-- **VAT separation:** Always confirm `vat_included` status before applying any tax adjustment so VAT is never calculated twice.
+- **VAT separation:** Always confirm `vat_included` status before applying any tax adjustment so VAT is never calculated twice. On this site, Korean App Store prices are recorded as VAT-inclusive and US prices as tax-exclusive list prices.
+- **Same-currency comparison:** Compare web and App Store prices within the same country and currency, as in the tables above. Do not mix a USD web price with a KRW app price.
 - **No VPN regional bypass:** Regional pricing comparisons exist solely for transparency. Using a VPN or mismatched billing address to purchase subscriptions from another country may violate provider Terms of Service and risk account suspension.
+
+## Sources Checked on 2026-12-21
+
+- [ChatGPT pricing](https://chatgpt.com/pricing)
+- [About ChatGPT Pro tiers (OpenAI Help)](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers)
+- [Claude pricing](https://claude.com/pricing)
+- [Google AI plans (US)](https://one.google.com/about/google-ai-plans/)
+- [Google AI plans (Korea)](https://one.google.com/intl/ko_kr/about/google-ai-plans/)
+- [ChatGPT on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069)
+- [Claude on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)
+- [Claude on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684)
+- [Google Gemini on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729)
+- [Google Gemini on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729)
+
+Prices and limits can change at any time. Always confirm the final amount on the checkout or App Store confirmation screen before subscribing.

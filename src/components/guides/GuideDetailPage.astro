@@ -46,21 +46,11 @@ const articleSchema = buildArticleSchema({
   publisherName: common.site.name,
 });
 
-const defaultPlaceholderSlot: GuideScreenshotSlot = {
-  id: 'default-billing-evidence',
-  label: t.detail.evidenceHeading,
-  caption: t.detail.tbdPlaceholderTitle,
-  alt: t.detail.tbdPlaceholderTitle,
-  src: null,
-  capturedAt: null,
-};
-
-const slotsToRender: readonly GuideScreenshotSlot[] =
-  entry.data.screenshotSlots.length > 0
-    ? entry.data.screenshotSlots
-    : entry.data.hasOriginalScreenshots
-      ? []
-      : [defaultPlaceholderSlot];
+// Render screenshot evidence only when the guide declares slots.
+// Guides without slots get no default [TBD] placeholder.
+const slotsToRender: readonly GuideScreenshotSlot[] = entry.data.screenshotSlots;
+const showScreenshotBadge =
+  entry.data.hasOriginalScreenshots || entry.data.screenshotSlots.length > 0;
 ---
 
 <JsonLd schema={[breadcrumbSchema, articleSchema]} />
@@ -92,18 +82,20 @@ const slotsToRender: readonly GuideScreenshotSlot[] =
         <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
           {t.categories[entry.data.category]}
         </span>
-        <span
-          class:list={[
-            'rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset',
-            entry.data.hasOriginalScreenshots
-              ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-              : 'bg-amber-50 text-amber-800 ring-amber-200',
-          ]}
-        >
-          {entry.data.hasOriginalScreenshots
-            ? t.badges.screenshotsVerified
-            : t.badges.screenshotsPending}
-        </span>
+        {showScreenshotBadge && (
+          <span
+            class:list={[
+              'rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset',
+              entry.data.hasOriginalScreenshots
+                ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                : 'bg-amber-50 text-amber-800 ring-amber-200',
+            ]}
+          >
+            {entry.data.hasOriginalScreenshots
+              ? t.badges.screenshotsVerified
+              : t.badges.screenshotsPending}
+          </span>
+        )}
       </div>
 
       <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
