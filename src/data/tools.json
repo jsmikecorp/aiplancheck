@@ -1,0 +1,472 @@
+[
+  {
+    "id": "chatgpt",
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "chatgpt-plan-pending",
+        "plan_name": "Pending Verification",
+        "billing_cycle": "monthly",
+        "usd_base_price": null,
+        "usd_vat_included": null,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hard_cap_notes": null,
+      "verification_status": "pending"
+    },
+    "paid_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hidden_limit_notes": null,
+      "verification_status": "pending"
+    },
+    "api_breakeven_note": {
+      "summary_en": null,
+      "summary_ko": null,
+      "verification_status": "pending"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": null,
+      "hwp_support": null,
+      "korean_corporate_card_support": null,
+      "korean_tax_invoice_available": null,
+      "verification_status": "pending"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "pending",
+    "source_url": "https://openai.com/chatgpt/pricing/",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial skeleton entry created (pending verification).",
+        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+      }
+    ]
+  },
+  {
+    "id": "claude",
+    "slug": "claude",
+    "name": "Claude",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "claude-plan-pending",
+        "plan_name": "Pending Verification",
+        "billing_cycle": "monthly",
+        "usd_base_price": null,
+        "usd_vat_included": null,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hard_cap_notes": null,
+      "verification_status": "pending"
+    },
+    "paid_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hidden_limit_notes": null,
+      "verification_status": "pending"
+    },
+    "api_breakeven_note": {
+      "summary_en": null,
+      "summary_ko": null,
+      "verification_status": "pending"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": null,
+      "hwp_support": null,
+      "korean_corporate_card_support": null,
+      "korean_tax_invoice_available": null,
+      "verification_status": "pending"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "pending",
+    "source_url": "https://www.anthropic.com/pricing",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial skeleton entry created (pending verification).",
+        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "slug": "gemini",
+    "name": "Gemini",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "gemini-plan-pending",
+        "plan_name": "Pending Verification",
+        "billing_cycle": "monthly",
+        "usd_base_price": null,
+        "usd_vat_included": null,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hard_cap_notes": null,
+      "verification_status": "pending"
+    },
+    "paid_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hidden_limit_notes": null,
+      "verification_status": "pending"
+    },
+    "api_breakeven_note": {
+      "summary_en": null,
+      "summary_ko": null,
+      "verification_status": "pending"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": null,
+      "hwp_support": null,
+      "korean_corporate_card_support": null,
+      "korean_tax_invoice_available": null,
+      "verification_status": "pending"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "pending",
+    "source_url": "https://gemini.google/subscriptions/",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial skeleton entry created (pending verification).",
+        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+      }
+    ]
+  },
+  {
+    "id": "perplexity",
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "category": "ai_search",
+    "plans": [
+      {
+        "plan_id": "perplexity-plan-pending",
+        "plan_name": "Pending Verification",
+        "billing_cycle": "monthly",
+        "usd_base_price": null,
+        "usd_vat_included": null,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hard_cap_notes": null,
+      "verification_status": "pending"
+    },
+    "paid_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hidden_limit_notes": null,
+      "verification_status": "pending"
+    },
+    "api_breakeven_note": {
+      "summary_en": null,
+      "summary_ko": null,
+      "verification_status": "pending"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": null,
+      "hwp_support": null,
+      "korean_corporate_card_support": null,
+      "korean_tax_invoice_available": null,
+      "verification_status": "pending"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "pending",
+    "source_url": "https://www.perplexity.ai/",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial skeleton entry created (pending verification).",
+        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+      }
+    ]
+  },
+  {
+    "id": "grok",
+    "slug": "grok",
+    "name": "Grok",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "grok-plan-pending",
+        "plan_name": "Pending Verification",
+        "billing_cycle": "monthly",
+        "usd_base_price": null,
+        "usd_vat_included": null,
+        "official_local_prices": {
+          "US": {
+            "web": { "amount": null, "currency": "USD", "vat_included": null },
+            "ios": { "amount": null, "currency": "USD", "vat_included": null },
+            "android": { "amount": null, "currency": "USD", "vat_included": null }
+          },
+          "KR": {
+            "web": { "amount": null, "currency": "KRW", "vat_included": null },
+            "ios": { "amount": null, "currency": "KRW", "vat_included": null },
+            "android": { "amount": null, "currency": "KRW", "vat_included": null }
+          },
+          "EU": {
+            "web": { "amount": null, "currency": "EUR", "vat_included": null },
+            "ios": { "amount": null, "currency": "EUR", "vat_included": null },
+            "android": { "amount": null, "currency": "EUR", "vat_included": null }
+          },
+          "JP": {
+            "web": { "amount": null, "currency": "JPY", "vat_included": null },
+            "ios": { "amount": null, "currency": "JPY", "vat_included": null },
+            "android": { "amount": null, "currency": "JPY", "vat_included": null }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hard_cap_notes": null,
+      "verification_status": "pending"
+    },
+    "paid_limits": {
+      "summary_en": null,
+      "summary_ko": null,
+      "hidden_limit_notes": null,
+      "verification_status": "pending"
+    },
+    "api_breakeven_note": {
+      "summary_en": null,
+      "summary_ko": null,
+      "verification_status": "pending"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": null,
+      "hwp_support": null,
+      "korean_corporate_card_support": null,
+      "korean_tax_invoice_available": null,
+      "verification_status": "pending"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "pending",
+    "source_url": "https://x.ai/grok",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial skeleton entry created (pending verification).",
+        "summary_ko": "초기 스켈레톤 항목 생성 (검증 대기)."
+      }
+    ]
+  }
+]

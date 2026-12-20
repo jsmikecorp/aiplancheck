@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  locale: 'en' | 'ko';
+  enPath: string;
+  koPath: string;
+}
+
+const { title, description, locale, enPath, koPath } = Astro.props;
+const siteBase = Astro.site ?? new URL('https://example.com');
+const enUrl = new URL(enPath, siteBase).href;
+const koUrl = new URL(koPath, siteBase).href;
+const xDefaultUrl = enUrl;
+const canonicalUrl = locale === 'en' ? enUrl : koUrl;
+const cmpSlotComment =
+  '<!-- [CMP SLOT] Insert Google Certified CMP (Funding Choices) script here for EU/EEA/UK visitors before any AdSense script; place verified ads.txt at public/ads.txt -->';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ko" href={koUrl} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    <Fragment set:html={cmpSlotComment} />
+  </head>
+  <body class="bg-white text-slate-900 antialiased">
+    <header class="border-b border-slate-200 px-6 py-4">
+      <nav aria-label="Language switcher" class="mx-auto flex max-w-3xl items-center justify-end gap-4 text-sm">
+        <a
+          href={enPath}
+          hreflang="en"
+          aria-current={locale === 'en' ? 'page' : undefined}
+          class={locale === 'en' ? 'font-semibold underline' : 'text-slate-600 hover:underline'}
+        >
+          English
+        </a>
+        <a
+          href={koPath}
+          hreflang="ko"
+          aria-current={locale === 'ko' ? 'page' : undefined}
+          class={locale === 'ko' ? 'font-semibold underline' : 'text-slate-600 hover:underline'}
+        >
+          한국어
+        </a>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-3xl px-6 py-10">
+      <slot />
+    </main>
+  </body>
+</html>

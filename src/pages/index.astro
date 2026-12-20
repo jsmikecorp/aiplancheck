@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadAllData } from '../lib/data';
+
+const { tools } = loadAllData();
+---
+
+<BaseLayout
+  title="AI Pricing Compare"
+  description="Skeleton index verifying Astro SSG routing, i18n, and Zod SSOT data validation."
+  locale="en"
+  enPath="/"
+  koPath="/ko/"
+>
+  <h1 class="text-2xl font-bold tracking-tight">AI Pricing Compare</h1>
+  <ul class="mt-6 space-y-2">
+    {tools.map((tool) => (
+      <li class="flex items-center justify-between border-b border-slate-100 py-2">
+        <span class="font-medium">{tool.name}</span>
+        <span class="text-xs text-slate-500">{tool.verification_status}</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
