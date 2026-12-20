@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import GuideIndexPage from '../../../components/guides/GuideIndexPage.astro';
+import {
+  assertUniqueGuideKeys,
+  filterPublishedGuides,
+} from '../../../components/guides/guideHelpers';
+import { getGuidesTranslations } from '../../../i18n/guides';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const allGuides = await getCollection('guides');
+const publishedAll = filterPublishedGuides(allGuides);
+assertUniqueGuideKeys(publishedAll);
+const koGuides = filterPublishedGuides(publishedAll, 'ko');
+const t = getGuidesTranslations('ko');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale="ko"
+  enPath="/guides"
+  koPath="/ko/guides"
+>
+  <GuideIndexPage locale="ko" guides={koGuides} />
+</BaseLayout>

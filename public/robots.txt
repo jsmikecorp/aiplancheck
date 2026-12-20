@@ -1,0 +1,6 @@
+# Allow all search engine crawlers
+# Replace https://example.com with your production domain (SITE_URL) before deployment.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml

@@ -1,0 +1,384 @@
+---
+import { getLocalizedPath, type Locale } from '../../i18n/common';
+import { getChangelogTranslations } from '../../i18n/changelog';
+import { loadAllData } from '../../lib/data';
+import JsonLd from '../seo/JsonLd.astro';
+import { buildBreadcrumbListSchema } from '../seo/jsonLdHelpers';
+import {
+  buildUnifiedChangelogTimeline,
+  summarizeVerificationSnapshot,
+  type ChangelogEventKind,
+} from './changelogHelpers';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getChangelogTranslations(locale);
+const { tools, discounts, fx } = loadAllData();
+const timeline = buildUnifiedChangelogTimeline(tools, discounts, locale);
+const snapshot = summarizeVerificationSnapshot(tools, discounts);
+
+const homeHref = getLocalizedPath('/', locale);
+const changelogHref = getLocalizedPath('/changelog', locale);
+const compareHref = getLocalizedPath('/compare', locale);
+const siteBase = Astro.site ?? new URL('https://example.com');
+
+const breadcrumbSchema = buildBreadcrumbListSchema(
+  [
+    { name: t.breadcrumb.home, path: homeHref },
+    { name: t.breadcrumb.changelog, path: changelogHref },
+  ],
+  siteBase,
+);
+
+const eventKindBadgeClasses: Record<ChangelogEventKind, string> = {
+  tool_change: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  tool_verification: 'bg-slate-100 text-slate-700 ring-slate-200',
+  discount_verification: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+};
+---
+
+<JsonLd schema={breadcrumbSchema} />
+
+<div class="space-y-10 sm:space-y-12">
+  <div class="space-y-5">
+    <nav aria-label={t.breadcrumb.ariaLabel} class="text-xs font-medium text-slate-500">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a href={homeHref} class="hover:text-indigo-700 hover:underline">
+            {t.breadcrumb.home}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li aria-current="page" class="font-semibold text-slate-900">
+          {t.breadcrumb.changelog}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10 sm:py-10">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.hero.eyebrow}
+      </p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        {t.hero.heading}
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        {t.hero.subheading}
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5 text-xs">
+        <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-700">
+          {t.hero.latestCheckLabel}:{' '}
+          {snapshot.latestDate ? (
+            <time datetime={snapshot.latestDate} class="font-semibold text-slate-900 tabular-nums">
+              {snapshot.latestDate}
+            </time>
+          ) : (
+            <span class="font-semibold text-slate-500">{t.hero.noEntriesYetLabel}</span>
+          )}
+        </span>
+        <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-700">
+          {t.hero.fxUpdatedLabel}:{' '}
+          <time datetime={fx.updated_at} class="font-semibold text-slate-900 tabular-nums">
+            {fx.updated_at}
+          </time>
+        </span>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+          <dt class="text-[11px] font-medium text-slate-500">{t.stats.toolsTracked}</dt>
+          <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{snapshot.totalTools}</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+          <dt class="text-[11px] font-medium text-slate-500">{t.stats.toolChanges}</dt>
+          <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{snapshot.totalToolChanges}</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+          <dt class="text-[11px] font-medium text-slate-500">{t.stats.discountsTracked}</dt>
+          <dd class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{snapshot.totalDiscounts}</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+          <dt class="text-[11px] font-medium text-slate-500">{t.stats.pendingReview}</dt>
+          <dd class="mt-1 text-2xl font-bold text-amber-700 tabular-nums">{snapshot.pendingTools}</dd>
+        </div>
+      </dl>
+    </header>
+  </div>
+
+  <!-- Tool Verification Snapshot -->
+  {tools.length > 0 && (
+    <section aria-labelledby="changelog-snapshot-heading" class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="changelog-snapshot-heading" class="text-xl font-bold tracking-tight text-slate-900">
+          {t.snapshot.heading}
+        </h2>
+        <p class="text-sm text-slate-600">{t.snapshot.subheading}</p>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {tools.map((tool) => (
+          <a
+            href={getLocalizedPath(`/tools/${tool.slug}`, locale)}
+            class="flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/30"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-slate-900">{tool.name}</span>
+              <span
+                class:list={[
+                  'rounded-md px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                  tool.verification_status === 'verified'
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    : 'bg-amber-50 text-amber-800 ring-amber-200',
+                ]}
+              >
+                {tool.verification_status === 'verified' ? t.badges.verified : t.badges.pending}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span class="tabular-nums">
+                {t.snapshot.lastVerifiedPrefix}: {tool.last_verified}
+              </span>
+              <span class="font-semibold text-indigo-700">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Unified Reverse-Chronological Timeline -->
+  <section aria-labelledby="changelog-timeline-heading" class="space-y-5">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="space-y-1">
+        <h2 id="changelog-timeline-heading" class="text-2xl font-bold tracking-tight text-slate-900">
+          {t.timeline.heading}
+        </h2>
+        <p
+          id="changelog-result-count"
+          data-template={locale === 'ko' ? '전체 {total}건 중 {shown}건 표시' : 'Showing {shown} of {total} events'}
+          data-total={String(timeline.length)}
+          class="text-xs font-medium text-slate-500"
+        >
+          {t.timeline.resultCountLabel(timeline.length, timeline.length)}
+        </p>
+      </div>
+
+      {timeline.length > 0 && (
+        <div
+          role="group"
+          aria-label={t.filters.ariaLabel}
+          class="flex flex-wrap items-center gap-1.5"
+        >
+          <button
+            type="button"
+            data-changelog-filter="all"
+            aria-pressed="true"
+            class="changelog-filter-btn rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+          >
+            {t.filters.all}
+          </button>
+          <button
+            type="button"
+            data-changelog-filter="tool_change"
+            aria-pressed="false"
+            class="changelog-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            {t.filters.tool_change}
+          </button>
+          <button
+            type="button"
+            data-changelog-filter="tool_verification"
+            aria-pressed="false"
+            class="changelog-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            {t.filters.tool_verification}
+          </button>
+          <button
+            type="button"
+            data-changelog-filter="discount_verification"
+            aria-pressed="false"
+            class="changelog-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            {t.filters.discount_verification}
+          </button>
+        </div>
+      )}
+    </div>
+
+    {timeline.length === 0 ? (
+      <div
+        data-changelog-empty="all"
+        class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"
+      >
+        <h3 class="text-lg font-bold text-slate-900">{t.timeline.emptyAllTitle}</h3>
+        <p class="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-600">
+          {t.timeline.emptyAllDescription}
+        </p>
+        <a
+          href={compareHref}
+          class="mt-5 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+        >
+          {t.timeline.goToCompareCta} →
+        </a>
+      </div>
+    ) : (
+      <>
+        <ol
+          id="changelog-timeline-list"
+          class="relative space-y-4 border-l-2 border-slate-200 pl-6"
+        >
+          {timeline.map((item) => (
+            <li
+              data-changelog-item
+              data-event-kind={item.kind}
+              class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+            >
+              <span
+                class="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-white bg-indigo-600 ring-2 ring-indigo-100"
+                aria-hidden="true"
+              />
+
+              <div class="flex flex-wrap items-center gap-2">
+                <time
+                  datetime={item.date}
+                  class="rounded-md bg-slate-900 px-2.5 py-0.5 text-xs font-semibold text-white tabular-nums"
+                >
+                  {item.date}
+                </time>
+                <span
+                  class:list={[
+                    'rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                    eventKindBadgeClasses[item.kind],
+                  ]}
+                >
+                  {t.badges.eventKinds[item.kind]}
+                </span>
+                <span
+                  class:list={[
+                    'rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset',
+                    item.verificationStatus === 'verified'
+                      ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                      : 'bg-amber-50 text-amber-800 ring-amber-200',
+                  ]}
+                >
+                  {item.verificationStatus === 'verified' ? t.badges.verified : t.badges.pending}
+                </span>
+              </div>
+
+              <h3 class="mt-3 text-base font-bold text-slate-900">{item.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-3 text-xs font-semibold">
+                <a href={item.toolPath} class="text-indigo-700 hover:underline">
+                  {t.timeline.viewToolLink} ({item.toolName}) →
+                </a>
+                {item.secondaryPath && (
+                  <a href={item.secondaryPath} class="text-slate-700 hover:text-indigo-700 hover:underline">
+                    {t.timeline.viewDiscountsLink} →
+                  </a>
+                )}
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-500 hover:text-slate-800 hover:underline"
+                >
+                  {t.timeline.officialSourceLink} ↗
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div
+          id="changelog-filter-empty"
+          class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center"
+        >
+          <h3 class="text-base font-bold text-slate-900">{t.timeline.emptyFilterTitle}</h3>
+          <p class="mx-auto mt-1.5 max-w-lg text-sm text-slate-600">
+            {t.timeline.emptyFilterDescription}
+          </p>
+          {snapshot.totalDiscounts === 0 && (
+            <p class="mt-1 text-xs text-slate-500">{t.timeline.emptyDiscountsHint}</p>
+          )}
+          <button
+            type="button"
+            id="changelog-reset-filter"
+            class="mt-4 inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+          >
+            {t.timeline.resetFilterCta}
+          </button>
+        </div>
+      </>
+    )}
+  </section>
+</div>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-changelog-filter]');
+  const items = document.querySelectorAll<HTMLLIElement>('[data-changelog-item]');
+  const countEl = document.getElementById('changelog-result-count');
+  const listEl = document.getElementById('changelog-timeline-list');
+  const emptyEl = document.getElementById('changelog-filter-empty');
+  const resetBtn = document.getElementById('changelog-reset-filter');
+
+  if (filterButtons.length > 0 && items.length > 0) {
+    const activeClasses = ['bg-indigo-600', 'text-white'];
+    const inactiveClasses = ['border', 'border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-100'];
+
+    const applyFilter = (kind: string): void => {
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const matches = kind === 'all' || item.dataset.eventKind === kind;
+        item.classList.toggle('hidden', !matches);
+        if (matches) {
+          visibleCount += 1;
+        }
+      });
+
+      filterButtons.forEach((btn) => {
+        const isSelected = btn.dataset.changelogFilter === kind;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        if (isSelected) {
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+
+      if (countEl instanceof HTMLElement) {
+        const total = countEl.dataset.total ?? String(items.length);
+        const template = countEl.dataset.template ?? 'Showing {shown} of {total} events';
+        countEl.textContent = template
+          .replace('{shown}', String(visibleCount))
+          .replace('{total}', total);
+      }
+
+      if (listEl instanceof HTMLElement) {
+        listEl.classList.toggle('hidden', visibleCount === 0);
+      }
+      if (emptyEl instanceof HTMLElement) {
+        emptyEl.classList.toggle('hidden', visibleCount !== 0);
+      }
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.changelogFilter ?? 'all');
+      });
+    });
+
+    if (resetBtn instanceof HTMLButtonElement) {
+      resetBtn.addEventListener('click', () => {
+        applyFilter('all');
+      });
+    }
+  }
+</script>

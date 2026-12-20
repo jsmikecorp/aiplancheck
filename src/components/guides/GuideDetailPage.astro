@@ -1,0 +1,355 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { getCommonTranslations, getLocalizedPath, type Locale } from '../../i18n/common';
+import { getGuidesTranslations } from '../../i18n/guides';
+import JsonLd from '../seo/JsonLd.astro';
+import { buildArticleSchema, buildBreadcrumbListSchema } from '../seo/jsonLdHelpers';
+import GuideScreenshotFigure from './GuideScreenshotFigure.astro';
+import { buildGuideToc, type GuideScreenshotSlot } from './guideHelpers';
+
+export interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'guides'>;
+  canonicalPath: string;
+  hasPairedTranslation?: boolean;
+}
+
+const { locale, entry, canonicalPath, hasPairedTranslation = true } = Astro.props;
+const t = getGuidesTranslations(locale);
+const common = getCommonTranslations(locale);
+const { Content, headings } = await render(entry);
+const tocItems = buildGuideToc(headings);
+
+const homeHref = getLocalizedPath('/', locale);
+const guidesHref = getLocalizedPath('/guides', locale);
+const compareHref = getLocalizedPath('/compare', locale);
+const siteBase = Astro.site ?? new URL('https://example.com');
+const canonicalUrl = new URL(canonicalPath, siteBase).href;
+
+const breadcrumbSchema = buildBreadcrumbListSchema(
+  [
+    { name: t.breadcrumb.home, path: homeHref },
+    { name: t.breadcrumb.guides, path: guidesHref },
+    { name: entry.data.title, path: canonicalPath },
+  ],
+  siteBase,
+);
+
+const articleSchema = buildArticleSchema({
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: canonicalUrl,
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.updatedAt,
+  inLanguage: locale,
+  authorName: common.site.name,
+  publisherName: common.site.name,
+});
+
+const defaultPlaceholderSlot: GuideScreenshotSlot = {
+  id: 'default-billing-evidence',
+  label: t.detail.evidenceHeading,
+  caption: t.detail.tbdPlaceholderTitle,
+  alt: t.detail.tbdPlaceholderTitle,
+  src: null,
+  capturedAt: null,
+};
+
+const slotsToRender: readonly GuideScreenshotSlot[] =
+  entry.data.screenshotSlots.length > 0
+    ? entry.data.screenshotSlots
+    : entry.data.hasOriginalScreenshots
+      ? []
+      : [defaultPlaceholderSlot];
+---
+
+<JsonLd schema={[breadcrumbSchema, articleSchema]} />
+
+<article class="space-y-10 sm:space-y-12">
+  <div class="space-y-5">
+    <nav aria-label={t.breadcrumb.ariaLabel} class="text-xs font-medium text-slate-500">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a href={homeHref} class="hover:text-indigo-700 hover:underline">
+            {t.breadcrumb.home}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li>
+          <a href={guidesHref} class="hover:text-indigo-700 hover:underline">
+            {t.breadcrumb.guides}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li aria-current="page" class="font-semibold text-slate-900">
+          {entry.data.title}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10 sm:py-10">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+          {t.categories[entry.data.category]}
+        </span>
+        <span
+          class:list={[
+            'rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset',
+            entry.data.hasOriginalScreenshots
+              ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+              : 'bg-amber-50 text-amber-800 ring-amber-200',
+          ]}
+        >
+          {entry.data.hasOriginalScreenshots
+            ? t.badges.screenshotsVerified
+            : t.badges.screenshotsPending}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        {entry.data.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        {entry.data.description}
+      </p>
+
+      <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-5 text-xs text-slate-600">
+        <div class="flex items-center gap-1.5">
+          <dt class="font-medium text-slate-500">{t.badges.publishedLabel}:</dt>
+          <dd class="font-semibold text-slate-900 tabular-nums">
+            <time datetime={entry.data.publishedAt}>{entry.data.publishedAt}</time>
+          </dd>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <dt class="font-medium text-slate-500">{t.badges.updatedLabel}:</dt>
+          <dd class="font-semibold text-slate-900 tabular-nums">
+            <time datetime={entry.data.updatedAt}>{entry.data.updatedAt}</time>
+          </dd>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <dt class="font-medium text-slate-500">{t.badges.lastVerifiedLabel}:</dt>
+          <dd class="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-900 tabular-nums">
+            <time datetime={entry.data.lastVerified}>{entry.data.lastVerified}</time>
+          </dd>
+        </div>
+      </dl>
+
+      {!hasPairedTranslation && (
+        <p class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600">
+          {t.detail.unpairedTranslationNote}
+        </p>
+      )}
+    </header>
+  </div>
+
+  <!-- Summary & Table of Contents -->
+  <div class="grid gap-5 lg:grid-cols-3">
+    {entry.data.summaryPoints.length > 0 && (
+      <section
+        aria-labelledby="guide-summary-heading"
+        class:list={[
+          'rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-6',
+          tocItems.length > 0 ? 'lg:col-span-2' : 'lg:col-span-3',
+        ]}
+      >
+        <h2 id="guide-summary-heading" class="text-sm font-bold text-indigo-950">
+          {t.detail.summaryHeading}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+          {entry.data.summaryPoints.map((point) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" aria-hidden="true" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {tocItems.length > 0 && (
+      <nav
+        aria-label={t.detail.tocAriaLabel}
+        class:list={[
+          'rounded-2xl border border-slate-200 bg-white p-6 shadow-xs',
+          entry.data.summaryPoints.length > 0 ? 'lg:col-span-1' : 'lg:col-span-3',
+        ]}
+      >
+        <h2 class="text-sm font-bold text-slate-900">{t.detail.tocHeading}</h2>
+        <ol class="mt-3 space-y-1.5 text-sm">
+          {tocItems.map((heading) => (
+            <li class={heading.depth === 3 ? 'pl-4' : ''}>
+              <a
+                href={`#${heading.slug}`}
+                class="text-slate-600 transition-colors hover:text-indigo-700 hover:underline"
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+  </div>
+
+  <!-- Main Markdown Body -->
+  <div class="rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10 sm:py-10">
+    <div class="guide-prose max-w-none">
+      <Content />
+    </div>
+  </div>
+
+  <!-- Real-Billing Screenshot Caption Component Slots -->
+  {slotsToRender.length > 0 && (
+    <section aria-labelledby="guide-evidence-heading" class="space-y-5">
+      <div class="space-y-1.5">
+        <h2 id="guide-evidence-heading" class="text-2xl font-bold tracking-tight text-slate-900">
+          {t.detail.evidenceHeading}
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+          {t.detail.evidenceSubheading}
+        </p>
+      </div>
+
+      <div class="grid gap-5">
+        {slotsToRender.map((evidenceSlot) => (
+          <GuideScreenshotFigure
+            locale={locale}
+            evidenceSlot={evidenceSlot}
+            hasOriginalScreenshots={entry.data.hasOriginalScreenshots}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Bottom CTA connecting to /compare Effective Cost Calculator -->
+  <section
+    aria-labelledby="guide-compare-cta-heading"
+    class="rounded-3xl border border-indigo-200 bg-indigo-50/70 px-6 py-8 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-10"
+  >
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">
+        {t.detail.ctaEyebrow}
+      </p>
+      <h2 id="guide-compare-cta-heading" class="text-2xl font-bold tracking-tight text-slate-900">
+        {t.detail.ctaHeading}
+      </h2>
+      <p class="max-w-2xl text-sm leading-relaxed text-slate-600">
+        {t.detail.ctaDescription}
+      </p>
+    </div>
+
+    <div class="mt-5 flex shrink-0 flex-wrap items-center gap-3 sm:mt-0">
+      <a
+        href={compareHref}
+        class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-500"
+      >
+        {t.detail.ctaButton} →
+      </a>
+    </div>
+  </section>
+
+  <div>
+    <a
+      href={guidesHref}
+      class="inline-flex items-center text-sm font-semibold text-indigo-700 hover:underline"
+    >
+      ← {t.detail.backToGuidesCta}
+    </a>
+  </div>
+</article>
+
+<style>
+  .guide-prose :global(h2) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.45rem;
+  }
+
+  .guide-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .guide-prose :global(h3) {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  .guide-prose :global(p) {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #334155;
+  }
+
+  .guide-prose :global(ul),
+  .guide-prose :global(ol) {
+    margin-top: 0.75rem;
+    padding-left: 1.35rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #334155;
+  }
+
+  .guide-prose :global(ul) {
+    list-style-type: disc;
+  }
+
+  .guide-prose :global(ol) {
+    list-style-type: decimal;
+  }
+
+  .guide-prose :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  .guide-prose :global(blockquote) {
+    margin-top: 1.25rem;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0.5rem;
+    background-color: #fffbeb;
+    padding: 0.9rem 1.15rem;
+    color: #78350f;
+  }
+
+  .guide-prose :global(blockquote p) {
+    margin-top: 0;
+    font-size: 0.875rem;
+    color: #78350f;
+  }
+
+  .guide-prose :global(a) {
+    font-weight: 600;
+    color: #4338ca;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .guide-prose :global(a:hover) {
+    color: #312e81;
+  }
+
+  .guide-prose :global(code) {
+    border-radius: 0.375rem;
+    background-color: #f1f5f9;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.85em;
+    color: #0f172a;
+  }
+
+  .guide-prose :global(strong) {
+    font-weight: 700;
+    color: #0f172a;
+  }
+</style>

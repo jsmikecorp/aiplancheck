@@ -1,0 +1,17 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import { getLegalDictionary } from '../i18n/legal';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const page = getLegalDictionary('en').pages.about;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  locale="en"
+  enPath="/about"
+  koPath="/ko/about"
+>
+  <LegalPage locale="en" pageKey="about" path="/about" />
+</BaseLayout>

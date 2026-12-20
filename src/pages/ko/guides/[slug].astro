@@ -1,0 +1,51 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import GuideDetailPage from '../../../components/guides/GuideDetailPage.astro';
+import {
+  assertUniqueGuideKeys,
+  extractGuideSlug,
+  filterPublishedGuides,
+  resolveGuideAlternatePaths,
+  type GuideAlternatePaths,
+} from '../../../components/guides/guideHelpers';
+import { getGuidesTranslations } from '../../../i18n/guides';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides');
+  const allPublished = filterPublishedGuides(allGuides);
+  assertUniqueGuideKeys(allPublished);
+  const koGuides = allPublished.filter((entry) => entry.data.locale === 'ko');
+
+  return koGuides.map((entry) => ({
+    params: { slug: extractGuideSlug(entry.id, 'ko') },
+    props: {
+      entry,
+      alternates: resolveGuideAlternatePaths(entry, allPublished),
+    },
+  }));
+}
+
+export interface Props {
+  entry: CollectionEntry<'guides'>;
+  alternates: GuideAlternatePaths;
+}
+
+const { entry, alternates } = Astro.props;
+const t = getGuidesTranslations('ko');
+---
+
+<BaseLayout
+  title={t.meta.detailTitleTemplate(entry.data.title)}
+  description={entry.data.description}
+  locale="ko"
+  enPath={alternates.enPath}
+  koPath={alternates.koPath}
+>
+  <GuideDetailPage
+    locale="ko"
+    entry={entry}
+    canonicalPath={alternates.koPath}
+    hasPairedTranslation={alternates.hasPairedTranslation}
+  />
+</BaseLayout>

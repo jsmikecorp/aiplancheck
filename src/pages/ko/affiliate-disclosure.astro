@@ -1,0 +1,17 @@
+---
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { getLegalDictionary } from '../../i18n/legal';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const page = getLegalDictionary('ko').pages.affiliateDisclosure;
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  locale="ko"
+  enPath="/affiliate-disclosure"
+  koPath="/ko/affiliate-disclosure"
+>
+  <LegalPage locale="ko" pageKey="affiliateDisclosure" path="/ko/affiliate-disclosure" />
+</BaseLayout>

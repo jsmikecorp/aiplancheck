@@ -1,0 +1,17 @@
+---
+import ChangelogPage from '../components/changelog/ChangelogPage.astro';
+import { getChangelogTranslations } from '../i18n/changelog';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const t = getChangelogTranslations('en');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale="en"
+  enPath="/changelog"
+  koPath="/ko/changelog"
+>
+  <ChangelogPage locale="en" />
+</BaseLayout>
