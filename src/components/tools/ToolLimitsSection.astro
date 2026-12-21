@@ -20,6 +20,7 @@ const badgeClass = (status: 'verified' | 'pending') =>
   status === 'verified'
     ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
     : 'bg-amber-50 text-amber-800 ring-amber-200';
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <section id="tool-limits" class="space-y-6" aria-labelledby="tool-limits-heading">
@@ -55,12 +56,12 @@ const badgeClass = (status: 'verified' | 'pending') =>
         </span>
       </div>
       <p class="mt-3 text-sm leading-relaxed text-slate-700">
-        {freeSummary ?? t.limits.pendingText}
+        <NoTranslateText text={freeSummary ?? t.limits.pendingText} />
       </p>
       {tool.free_limits.hard_cap_notes && (
         <div class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
           <p class="font-semibold text-slate-700">{t.limits.freeHardCapLabel}</p>
-          <p class="mt-1 leading-relaxed">{tool.free_limits.hard_cap_notes}</p>
+          <p class="mt-1 leading-relaxed"><NoTranslateText text={tool.free_limits.hard_cap_notes} /></p>
         </div>
       )}
     </article>
@@ -81,12 +82,12 @@ const badgeClass = (status: 'verified' | 'pending') =>
         </span>
       </div>
       <p class="mt-3 text-sm leading-relaxed text-slate-700">
-        {paidSummary ?? t.limits.pendingText}
+        <NoTranslateText text={paidSummary ?? t.limits.pendingText} />
       </p>
       {tool.paid_limits.hidden_limit_notes && (
         <div class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
           <p class="font-semibold text-slate-700">{t.limits.paidHiddenNoteLabel}</p>
-          <p class="mt-1 leading-relaxed">{tool.paid_limits.hidden_limit_notes}</p>
+          <p class="mt-1 leading-relaxed"><NoTranslateText text={tool.paid_limits.hidden_limit_notes} /></p>
         </div>
       )}
     </article>
@@ -107,7 +108,7 @@ const badgeClass = (status: 'verified' | 'pending') =>
         </span>
       </div>
       <p class="mt-3 text-sm leading-relaxed text-slate-700">
-        {apiSummary ?? t.limits.pendingText}
+        <NoTranslateText text={apiSummary ?? t.limits.pendingText} />
       </p>
     </article>
   </div>

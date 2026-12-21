@@ -11,6 +11,7 @@ import type { BillingCycle, Platform } from '../../lib/calculator';
 import type { Discount } from '../../schemas/discount';
 import type { FxData, RegionCode } from '../../schemas/fx';
 import type { Tool } from '../../schemas/tool';
+import NoTranslateText from '../NoTranslateText.astro';
 import {
   evaluateCalculatorSelection,
   formatCurrencyAmount,
@@ -132,7 +133,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-slate-900',
                 ]}
               >
-                {tool.name}
+                <span translate="no" class="notranslate">{tool.name}</span>
               </button>
             );
           })}
@@ -269,7 +270,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
           id="calc-selected-summary"
           class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
         >
-          {`${defaultTool.name} · ${defaultCountry} · ${t.calculator.billingCycles[defaultCycle]} · ${t.calculator.platforms[defaultPlatform]}`}
+          <NoTranslateText text={`${defaultTool.name} · ${defaultCountry} · ${t.calculator.billingCycles[defaultCycle]} · ${t.calculator.platforms[defaultPlatform]}`} />
         </span>
       </div>
 
@@ -483,6 +484,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
 </section>
 
 <script>
+  import { setNoTranslateText } from '../../lib/notranslateDom';
   import { calculatePrice, type AppStoreGap, type BillingCycle, type Platform } from '../../lib/calculator';
   import { filterDiscounts, getDaysUntilExpiration, matchesDiscountPlan } from '../../lib/discounts';
   import type { Discount } from '../../schemas/discount';
@@ -732,7 +734,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
           ? (selectedCycle === 'monthly' ? '월간' : '연간')
           : (selectedCycle === 'monthly' ? 'Monthly' : 'Annual');
         const platLabel = selectedPlatform === 'web' ? 'Web' : selectedPlatform === 'ios' ? 'iOS' : 'Android';
-        summaryEl.textContent = `${tool.name} · ${selectedCountry} · ${cycleLabel} · ${platLabel}`;
+        setNoTranslateText(summaryEl, `${tool.name} · ${selectedCountry} · ${cycleLabel} · ${platLabel}`);
       }
 
       if (affiliateBanner) {

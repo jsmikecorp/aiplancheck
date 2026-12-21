@@ -35,38 +35,38 @@ screenshotSlots: []
 
 | 플랜 | 미국 웹 가격 | 미국 App Store(iOS) 가격 | 차이 |
 | --- | --- | --- | --- |
-| Claude Pro (월간) | $20 | $20.00 | 동일 |
-| Claude Pro (연간) | $200 (선결제) | $214.99 | +$14.99 (약 +7.5%) |
-| Claude Max (월간) | $100 | $124.99 | +$24.99 (약 +25%) |
-| Claude Ultra (월간) | $200 | $249.99 | +$49.99 (약 +25%) |
-| Google AI Plus (월간) | $4.99 | $4.99 | 동일 |
-| Google AI Pro (월간) | $19.99 | $19.99 | 동일 |
-| Google AI Ultra 20x (월간) | $199.99 | $199.99 | 동일 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (월간) | $20 | $20.00 | 동일 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (연간) | $200 (선결제) | $214.99 | +$14.99 (약 +7.5%) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Max</span> (월간) | $100 | $124.99 | +$24.99 (약 +25%) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Ultra</span> (월간) | $200 | $249.99 | +$49.99 (약 +25%) |
+| <span translate="no" class="notranslate">Google AI Plus</span> (월간) | $4.99 | $4.99 | 동일 |
+| <span translate="no" class="notranslate">Google AI Pro</span> (월간) | $19.99 | $19.99 | 동일 |
+| <span translate="no" class="notranslate">Google AI Ultra 20x</span> (월간) | $199.99 | $199.99 | 동일 |
 
-출처: [Claude 요금제](https://claude.com/pricing), [미국 App Store Claude](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684), [Google AI 요금제(미국)](https://one.google.com/about/google-ai-plans/), [미국 App Store Google Gemini](https://apps.apple.com/us/app/google-gemini/id6477489729).
+출처: [<span translate="no" class="notranslate">Claude</span> 요금제](https://claude.com/pricing), [미국 App Store <span translate="no" class="notranslate">Claude</span>](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684), [Google AI 요금제(미국)](https://one.google.com/about/google-ai-plans/), [미국 App Store Google <span translate="no" class="notranslate">Gemini</span>](https://apps.apple.com/us/app/google-gemini/id6477489729).
 
-Claude 요금제 페이지에는 표시 가격에 해당 세금이 포함되지 않았다고 안내되어 있어, 판매세는 결제 단계에서 추가됩니다. App Store 목록에는 세금 처리 방식이 표기되어 있지 않습니다.
+<span translate="no" class="notranslate">Claude</span> 요금제 페이지에는 표시 가격에 해당 세금이 포함되지 않았다고 안내되어 있어, 판매세는 결제 단계에서 추가됩니다. App Store 목록에는 세금 처리 방식이 표기되어 있지 않습니다.
 
 ### 검증 비교표: 한국 App Store 가격 (2026-12-21 확인)
 
 | 플랜 | 한국 App Store(iOS) 가격 | 한국 웹 가격 |
 | --- | --- | --- |
-| ChatGPT Go (월간) | ₩13,000 | 미기록 |
-| ChatGPT Plus (월간) | ₩29,000 | 미기록 |
-| ChatGPT Pro 100 (월간) | ₩159,000 | 미기록 |
-| ChatGPT Pro 200 (월간) | ₩299,000 | 미기록 |
-| ChatGPT Pro 500 (월간) | ₩790,000 | 미기록 |
-| Claude Pro (월간) | ₩33,000 | 미기록 |
-| Claude Pro (연간) | ₩349,000 | 미기록 |
-| Claude Max (월간) | ₩199,000 | 미기록 |
-| Claude Ultra (월간) | ₩449,000 | 미기록 |
-| Google AI Plus (월간) | ₩7,500 | ₩7,500 |
-| Google AI Pro (월간) | ₩29,000 | ₩29,000 |
-| Google AI Ultra 20x (월간) | ₩300,000 | ₩300,000 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Go</span> (월간) | ₩13,000 | 미기록 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Plus</span> (월간) | ₩29,000 | 미기록 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 100 (월간) | ₩159,000 | 미기록 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 200 (월간) | ₩299,000 | 미기록 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 500 (월간) | ₩790,000 | 미기록 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (월간) | ₩33,000 | 미기록 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (연간) | ₩349,000 | 미기록 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Max</span> (월간) | ₩199,000 | 미기록 |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Ultra</span> (월간) | ₩449,000 | 미기록 |
+| <span translate="no" class="notranslate">Google AI Plus</span> (월간) | ₩7,500 | ₩7,500 |
+| <span translate="no" class="notranslate">Google AI Pro</span> (월간) | ₩29,000 | ₩29,000 |
+| <span translate="no" class="notranslate">Google AI Ultra 20x</span> (월간) | ₩300,000 | ₩300,000 |
 
-출처: [한국 App Store ChatGPT](https://apps.apple.com/kr/app/chatgpt/id6448311069), [한국 App Store Claude](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684), [한국 App Store Google Gemini](https://apps.apple.com/kr/app/google-gemini/id6477489729), [Google AI 요금제(한국)](https://one.google.com/intl/ko_kr/about/google-ai-plans/).
+출처: [한국 App Store <span translate="no" class="notranslate">ChatGPT</span>](https://apps.apple.com/kr/app/chatgpt/id6448311069), [한국 App Store <span translate="no" class="notranslate">Claude</span>](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684), [한국 App Store Google <span translate="no" class="notranslate">Gemini</span>](https://apps.apple.com/kr/app/google-gemini/id6477489729), [Google AI 요금제(한국)](https://one.google.com/intl/ko_kr/about/google-ai-plans/).
 
-한국 Google AI 요금제는 확인일에 App Store 가격과 공식 한국 웹 가격이 같았습니다. ChatGPT·Claude의 한국 웹 가격은 이번 점검에서 확정하지 못했으므로 웹 대비 차이를 적지 않았습니다. 같은 날 ChatGPT 미국 웹 가격은 Go $8, Plus $20, Pro 월 $100부터였으며([ChatGPT 요금제](https://chatgpt.com/pricing)), USD 표시 가격 그대로 두고 환율 환산은 하지 않았습니다.
+한국 Google AI 요금제는 확인일에 App Store 가격과 공식 한국 웹 가격이 같았습니다. <span translate="no" class="notranslate">ChatGPT</span>·<span translate="no" class="notranslate">Claude</span>의 한국 웹 가격은 이번 점검에서 확정하지 못했으므로 웹 대비 차이를 적지 않았습니다. 같은 날 <span translate="no" class="notranslate">ChatGPT</span> 미국 웹 가격은 <span translate="no" class="notranslate">Go</span> $8, <span translate="no" class="notranslate">Plus</span> $20, <span translate="no" class="notranslate">Pro</span> 월 $100부터였으며([<span translate="no" class="notranslate">ChatGPT</span> 요금제](https://chatgpt.com/pricing)), USD 표시 가격 그대로 두고 환율 환산은 하지 않았습니다.
 
 **Google Play(Android):** 2026-12-21에 확인한 Google Play 목록에는 구독 가격이 표시되지 않아 Android 가격은 포함하지 않았습니다.
 
@@ -90,11 +90,11 @@ Claude 요금제 페이지에는 표시 가격에 해당 세금이 포함되지 
 
 | 서비스 | 공식 페이지 안내 내용 | 내 사용량 확인 위치 |
 | --- | --- | --- |
-| Claude Pro / Max / Ultra | Pro는 무료보다 많은 사용량을 5시간마다·매주 기준으로 제공합니다. Max는 5시간마다·매주 기준 Pro의 5배, Ultra는 5시간 한도가 없고 매주 기준 Pro의 10배를 제공합니다. 한도 도달 속도는 모델, 대화 길이, 파일 크기에 따라 달라집니다. | [Claude 요금제](https://claude.com/pricing) |
-| Google Gemini 앱 | 컴퓨팅 기반 한도로 프롬프트 복잡도, 사용 기능, 대화 길이를 반영합니다. 주간 한도에 도달하기 전까지 5시간마다 새로 채워지며, AI 크레딧 구매로 한도를 늘릴 수 있습니다. Plus는 AI 이외 요금제 대비 2배, Pro는 4배, Ultra 5x·20x는 Pro 대비 각각 5배·20배입니다. | [Google AI 요금제](https://one.google.com/intl/ko_kr/about/google-ai-plans/) |
-| ChatGPT Pro (100 / 200 / 500) | 세 등급 모두 ChatGPT와 Codex가 함께 쓰는 주간 기본 제공량을 포함하며 5시간 단위 한도는 없습니다. 표시 백분율은 정해진 메시지 수에 대응하지 않습니다. 지원팀은 사용량 한도를 초기화할 수 없습니다. | [ChatGPT Pro 등급 안내](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> / <span translate="no" class="notranslate">Max</span> / <span translate="no" class="notranslate">Ultra</span> | <span translate="no" class="notranslate">Pro</span>는 무료보다 많은 사용량을 5시간마다·매주 기준으로 제공합니다. <span translate="no" class="notranslate">Max</span>는 5시간마다·매주 기준 <span translate="no" class="notranslate">Pro</span>의 5배, <span translate="no" class="notranslate">Ultra</span>는 5시간 한도가 없고 매주 기준 <span translate="no" class="notranslate">Pro</span>의 10배를 제공합니다. 한도 도달 속도는 모델, 대화 길이, 파일 크기에 따라 달라집니다. | [<span translate="no" class="notranslate">Claude</span> 요금제](https://claude.com/pricing) |
+| Google <span translate="no" class="notranslate">Gemini</span> 앱 | 컴퓨팅 기반 한도로 프롬프트 복잡도, 사용 기능, 대화 길이를 반영합니다. 주간 한도에 도달하기 전까지 5시간마다 새로 채워지며, AI 크레딧 구매로 한도를 늘릴 수 있습니다. <span translate="no" class="notranslate">Plus</span>는 AI 이외 요금제 대비 2배, <span translate="no" class="notranslate">Pro</span>는 4배, <span translate="no" class="notranslate">Ultra</span> 5x·20x는 <span translate="no" class="notranslate">Pro</span> 대비 각각 5배·20배입니다. | [Google AI 요금제](https://one.google.com/intl/ko_kr/about/google-ai-plans/) |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> (100 / 200 / 500) | 세 등급 모두 <span translate="no" class="notranslate">ChatGPT</span>와 Codex가 함께 쓰는 주간 기본 제공량을 포함하며 5시간 단위 한도는 없습니다. 표시 백분율은 정해진 메시지 수에 대응하지 않습니다. 지원팀은 사용량 한도를 초기화할 수 없습니다. | [<span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 등급 안내](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers) |
 
-ChatGPT Plus는 요금제 페이지에 "Limits apply"로만 표기되고 고정 메시지 수가 공개되어 있지 않아 수치를 적지 않았습니다.
+<span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Plus</span>는 요금제 페이지에 "Limits apply"로만 표기되고 고정 메시지 수가 공개되어 있지 않아 수치를 적지 않았습니다.
 
 ## 체크리스트 3: 부가세, 환율 계산 분리 및 약관 준수
 
@@ -106,15 +106,15 @@ ChatGPT Plus는 요금제 페이지에 "Limits apply"로만 표기되고 고정 
 
 ## 2026-12-21 확인한 출처
 
-- [ChatGPT 요금제](https://chatgpt.com/pricing)
-- [ChatGPT Pro 등급 안내 (OpenAI 도움말)](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers)
-- [Claude 요금제](https://claude.com/pricing)
+- [<span translate="no" class="notranslate">ChatGPT</span> 요금제](https://chatgpt.com/pricing)
+- [<span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 등급 안내 (<span translate="no" class="notranslate">OpenAI</span> 도움말)](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers)
+- [<span translate="no" class="notranslate">Claude</span> 요금제](https://claude.com/pricing)
 - [Google AI 요금제 (미국)](https://one.google.com/about/google-ai-plans/)
 - [Google AI 요금제 (한국)](https://one.google.com/intl/ko_kr/about/google-ai-plans/)
-- [한국 App Store ChatGPT](https://apps.apple.com/kr/app/chatgpt/id6448311069)
-- [미국 App Store Claude](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)
-- [한국 App Store Claude](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684)
-- [미국 App Store Google Gemini](https://apps.apple.com/us/app/google-gemini/id6477489729)
-- [한국 App Store Google Gemini](https://apps.apple.com/kr/app/google-gemini/id6477489729)
+- [한국 App Store <span translate="no" class="notranslate">ChatGPT</span>](https://apps.apple.com/kr/app/chatgpt/id6448311069)
+- [미국 App Store <span translate="no" class="notranslate">Claude</span>](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)
+- [한국 App Store <span translate="no" class="notranslate">Claude</span>](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684)
+- [미국 App Store Google <span translate="no" class="notranslate">Gemini</span>](https://apps.apple.com/us/app/google-gemini/id6477489729)
+- [한국 App Store Google <span translate="no" class="notranslate">Gemini</span>](https://apps.apple.com/kr/app/google-gemini/id6477489729)
 
 가격과 한도는 언제든 바뀔 수 있습니다. 구독 전 결제 화면 또는 App Store 확인 창의 최종 금액을 반드시 확인하세요.

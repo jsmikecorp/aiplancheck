@@ -146,6 +146,7 @@ const clientPayload = {
 };
 
 const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <section id="comparison-matrix" class="scroll-mt-24 space-y-5" aria-labelledby="matrix-heading">
@@ -357,7 +358,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                       href={detailUrl}
                       class="text-sm font-bold text-slate-900 hover:text-indigo-700 hover:underline"
                     >
-                      {tool.name}
+                      <span translate="no" class="notranslate">{tool.name}</span>
                     </a>
                     <span
                       class:list={[
@@ -423,7 +424,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                 <div class="space-y-2">
                   <div>
                     <span class="block text-[11px] text-slate-500">
-                      {`${t.matrix.pricing.webPriceLabel} · ${repPlan.plan_name}`}
+                      <NoTranslateText text={`${t.matrix.pricing.webPriceLabel} · ${repPlan.plan_name}`} />
                     </span>
                     {priceCalc.priceSource === 'unavailable' || priceCalc.effectiveMonthly === null ? (
                       <span class="mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
@@ -491,9 +492,9 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
               >
                 {freeSummary || tool.free_limits.hard_cap_notes ? (
                   <div class="space-y-1.5">
-                    {freeSummary && <p class="text-slate-800">{freeSummary}</p>}
+                    {freeSummary && <p class="text-slate-800"><NoTranslateText text={freeSummary} /></p>}
                     {tool.free_limits.hard_cap_notes && (
-                      <p class="text-[11px] text-slate-500">{tool.free_limits.hard_cap_notes}</p>
+                      <p class="text-[11px] text-slate-500"><NoTranslateText text={tool.free_limits.hard_cap_notes} /></p>
                     )}
                   </div>
                 ) : (
@@ -515,7 +516,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         <span class="font-semibold text-slate-800">
                           {t.matrix.hiddenLimits.paidLimitsLabel}:{' '}
                         </span>
-                        {paidSummary}
+                        <NoTranslateText text={paidSummary} />
                       </p>
                     )}
                     {tool.paid_limits.hidden_limit_notes && (
@@ -523,7 +524,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         <span class="font-semibold text-slate-700">
                           {t.matrix.hiddenLimits.hiddenNotesLabel}:{' '}
                         </span>
-                        {tool.paid_limits.hidden_limit_notes}
+                        <NoTranslateText text={tool.paid_limits.hidden_limit_notes} />
                       </p>
                     )}
                     {apiNote && (
@@ -531,7 +532,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         <span class="font-semibold text-slate-700">
                           {t.matrix.hiddenLimits.apiBreakevenLabel}:{' '}
                         </span>
-                        {apiNote}
+                        <NoTranslateText text={apiNote} />
                       </p>
                     )}
                   </div>
@@ -554,7 +555,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                     </span>
                     <div class="flex flex-wrap gap-1">
                       {verifiedPlans.map((planName) => (
-                        <span class="inline-flex rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800">
+                        <span translate="no" class="notranslate inline-flex rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800">
                           {planName}
                         </span>
                       ))}
@@ -586,7 +587,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                     </div>
                   )}
                   {strengthNote ? (
-                    <p class="text-[11px] text-slate-600">{strengthNote}</p>
+                    <p class="text-[11px] text-slate-600"><NoTranslateText text={strengthNote} /></p>
                   ) : (
                     <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
                       {t.matrix.status.pending}
@@ -618,7 +619,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         {contextPaid} {t.matrix.context.tokensSuffix}
                       </p>
                     )}
-                    {contextNotes && <p class="text-[11px] text-slate-500">{contextNotes}</p>}
+                    {contextNotes && <p class="text-[11px] text-slate-500"><NoTranslateText text={contextNotes} /></p>}
                   </div>
                 ) : (
                   <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
@@ -656,7 +657,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         {getBoolLabel(tool.privacy_opt_out.default_opt_in).text}
                       </span>
                     </div>
-                    {privacyNotes && <p class="text-[11px] text-slate-500">{privacyNotes}</p>}
+                    {privacyNotes && <p class="text-[11px] text-slate-500"><NoTranslateText text={privacyNotes} /></p>}
                   </div>
                 ) : (
                   <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
@@ -679,7 +680,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                   >
                     {cancelBadge.text}
                   </span>
-                  {cancelNotes && <p class="text-[11px] text-slate-600">{cancelNotes}</p>}
+                  {cancelNotes && <p class="text-[11px] text-slate-600"><NoTranslateText text={cancelNotes} /></p>}
                 </div>
               </td>
 
@@ -726,7 +727,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
                         <span class="font-semibold text-slate-700">
                           {t.matrix.localization.qualityNote}:{' '}
                         </span>
-                        {tool.localization.korean_quality_note}
+                        <NoTranslateText text={tool.localization.korean_quality_note} />
                       </p>
                     )}
                 </dl>
@@ -808,6 +809,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
 </section>
 
 <script>
+  import { setNoTranslateText } from '../../lib/notranslateDom';
   import { calculatePrice } from '../../lib/calculator';
   import { filterDiscounts, getDaysUntilExpiration } from '../../lib/discounts';
   import type { Discount } from '../../schemas/discount';
@@ -979,7 +981,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
           const priceBlock = document.createElement('div');
           const priceLabel = document.createElement('span');
           priceLabel.className = 'block text-[11px] text-slate-500';
-          priceLabel.textContent = `${labels.pricing.webPriceLabel} · ${repPlan.plan_name}`;
+          setNoTranslateText(priceLabel, `${labels.pricing.webPriceLabel} · ${repPlan.plan_name}`);
           priceBlock.appendChild(priceLabel);
 
           if (calc.priceSource === 'unavailable' || calc.effectiveMonthly === null) {

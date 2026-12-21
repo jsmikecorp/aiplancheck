@@ -140,7 +140,7 @@ function renderEntryMeta(entry: OfficialLocalPriceEntry | null, region: RegionCo
                 return (
                   <tr class="align-top transition-colors hover:bg-slate-50/70">
                     <td class="px-4 py-4 font-bold text-slate-900 sm:px-5">
-                      {row.planName}
+                      <span translate="no" class="notranslate">{row.planName}</span>
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap text-xs font-medium text-slate-700">
                       {t.pricing.cycles[row.billingCycle]}
