@@ -1,32 +1,48 @@
 tool_slug,plan_id,plan_name,billing_cycle,usd_base_price,usd_vat_included,us_web_amount,us_web_vat_included,us_ios_amount,us_ios_vat_included,us_android_amount,us_android_vat_included,kr_web_amount,kr_web_vat_included,kr_ios_amount,kr_ios_vat_included,kr_android_amount,kr_android_vat_included,eu_web_amount,eu_web_vat_included,eu_ios_amount,eu_ios_vat_included,eu_android_amount,eu_android_vat_included,jp_web_amount,jp_web_vat_included,jp_ios_amount,jp_ios_vat_included,jp_android_amount,jp_android_vat_included
-chatgpt,chatgpt-free-monthly,Free,monthly,0,false,0,false,,,,,,,,,,,,,,,,,,,,,,
-chatgpt,chatgpt-go-monthly,Go,monthly,8,false,8,false,,,,,,,13000,true,,,,,,,,,,,,,,
-chatgpt,chatgpt-plus-monthly,Plus,monthly,20,false,20,false,,,,,,,29000,true,,,,,,,,,,,,,,
-chatgpt,chatgpt-pro-100-monthly,Pro 100,monthly,100,false,100,false,,,,,,,159000,true,,,,,,,,,,,,,,
-chatgpt,chatgpt-pro-200-monthly,Pro 200,monthly,200,false,200,false,,,,,,,299000,true,,,,,,,,,,,,,,
-chatgpt,chatgpt-pro-500-monthly,Pro 500,monthly,500,false,500,false,,,,,,,,,,,,,,,,,,,,,,
-claude,claude-free-monthly,Free,monthly,0,false,0,false,,,,,,,,,,,,,,,,,,,,,,
-claude,claude-pro-monthly,Pro,monthly,20,false,20,false,20,false,,,,,,,,,18,false,,,,,,,,,,
-claude,claude-pro-annual,Pro,annual,200,false,200,false,,,,,,,,,,,,,,,,,,,,,,
-claude,claude-max-monthly,Max,monthly,100,false,100,false,,,,,,,,,,,,,,,,,,,,,,
-claude,claude-ultra-monthly,Ultra,monthly,200,false,200,false,,,,,,,,,,,,,,,,,,,,,,
-gemini,gemini-free-monthly,Free,monthly,0,false,0,false,,,,,0,true,,,,,,,,,,,,,,,,
-gemini,gemini-ai-plus-monthly,Google AI Plus,monthly,4.99,false,4.99,false,,,,,7500,true,,,,,,,,,,,,,,,,
-gemini,gemini-ai-pro-monthly,Google AI Pro,monthly,19.99,false,19.99,false,,,,,29000,true,,,,,,,,,,,,,,,,
-gemini,gemini-ai-pro-annual,Google AI Pro,annual,199.99,false,199.99,false,,,,,,,,,,,,,,,,,,,,,,
-gemini,gemini-ai-ultra-5x-monthly,Google AI Ultra 5x,monthly,99.99,false,99.99,false,,,,,119000,true,,,,,,,,,,,,,,,,
-gemini,gemini-ai-ultra-20x-monthly,Google AI Ultra 20x,monthly,199.99,false,199.99,false,,,,,300000,true,,,,,,,,,,,,,,,,
-perplexity,perplexity-free-monthly,Free,monthly,0,false,0,false,,,,,,,,,,,,,,,,,,,,,,
-perplexity,perplexity-pro-monthly,Pro,monthly,20,false,20,false,,,,,,,,,,,,,,,,,,,,,,
-perplexity,perplexity-pro-annual,Pro,annual,200,false,200,false,,,,,,,,,,,,,,,,,,,,,,
-perplexity,perplexity-max-monthly,Max,monthly,200,false,200,false,,,,,,,,,,,,,,,,,,,,,,
-perplexity,perplexity-max-annual,Max,annual,2000,false,2000,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-free-monthly,Free,monthly,0,false,0,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-plus-monthly,Plus,monthly,8,false,8,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-plus-annual,Plus,annual,80,false,80,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-premium-monthly,Premium,monthly,30,false,30,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-premium-annual,Premium,annual,300,false,300,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-super-monthly,Super,monthly,100,false,100,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-super-annual,Super,annual,1000,false,1000,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-ultra-monthly,Ultra,monthly,200,false,200,false,,,,,,,,,,,,,,,,,,,,,,
-grok,grok-ultra-annual,Ultra,annual,2000,false,2000,false,,,,,,,,,,,,,,,,,,,,,,
+chatgpt,chatgpt-free-monthly,Free,monthly,0,FALSE,0,FALSE
+chatgpt,chatgpt-go-monthly,Go,monthly,8,FALSE,8,FALSE,,,,,,,13000,TRUE
+chatgpt,chatgpt-plus-monthly,Plus,monthly,20,FALSE,20,FALSE,,,,,,,29000,TRUE
+chatgpt,chatgpt-pro-100-monthly,Pro 100,monthly,100,FALSE,100,FALSE,,,,,,,159000,TRUE
+chatgpt,chatgpt-pro-200-monthly,Pro 200,monthly,200,FALSE,200,FALSE,,,,,,,299000,TRUE
+chatgpt,chatgpt-pro-500-monthly,Pro 500,monthly,500,FALSE,500,FALSE,,,,,,,790000,TRUE
+gemini,gemini-free-monthly,Free,monthly,0,FALSE,0,FALSE,,,,,0,TRUE
+gemini,gemini-ai-plus-monthly,Google AI Plus,monthly,4.99,FALSE,4.99,FALSE,4.99,FALSE,,,7500,TRUE,7500,TRUE
+gemini,gemini-ai-pro-monthly,Google AI Pro,monthly,19.99,FALSE,19.99,FALSE,19.99,FALSE,,,29000,TRUE,29000,TRUE
+gemini,gemini-ai-pro-annual,Google AI Pro,annual,199.99,FALSE,199.99,FALSE
+gemini,gemini-ai-ultra-5x-monthly,Google AI Ultra 5x,monthly,99.99,FALSE,99.99,FALSE,,,,,119000,TRUE
+gemini,gemini-ai-ultra-20x-monthly,Google AI Ultra 20x,monthly,199.99,FALSE,199.99,FALSE,199.99,FALSE,,,300000,TRUE,300000,TRUE
+claude,claude-free-monthly,Free,monthly,0,FALSE,0,FALSE
+claude,claude-pro-monthly,Pro,monthly,20,FALSE,20,FALSE,20,FALSE,,,,,33000,TRUE,,,18,FALSE
+claude,claude-pro-annual,Pro,annual,200,FALSE,200,FALSE,214.99,FALSE,,,,,349000,TRUE
+claude,claude-max-monthly,Max,monthly,100,FALSE,100,FALSE,124.99,FALSE,,,,,199000,TRUE
+claude,claude-ultra-monthly,Ultra,monthly,200,FALSE,200,FALSE,249.99,FALSE,,,,,449000,TRUE
+perplexity,perplexity-free-monthly,Free,monthly,0,FALSE,0,FALSE
+perplexity,perplexity-pro-monthly,Pro,monthly,20,FALSE,20,FALSE
+perplexity,perplexity-pro-annual,Pro,annual,200,FALSE,200,FALSE
+perplexity,perplexity-max-monthly,Max,monthly,200,FALSE,200,FALSE
+perplexity,perplexity-max-annual,Max,annual,2000,FALSE,2000,FALSE
+microsoft-copilot,microsoft-copilot-free-monthly,Free,monthly,0,false,0,false,,,,,0,true
+microsoft-copilot,microsoft-copilot-m365-personal-monthly,Microsoft 365 Personal,monthly,9.99,false,9.99,false,,,,,12500,true
+microsoft-copilot,microsoft-copilot-m365-personal-annual,Microsoft 365 Personal,annual,99.99,false,99.99,false,,,,,125000,true
+microsoft-copilot,microsoft-copilot-m365-family-monthly,Microsoft 365 Family,monthly,12.99,false,12.99,false,,,,,15500,true
+microsoft-copilot,microsoft-copilot-m365-family-annual,Microsoft 365 Family,annual,129.99,false,129.99,false,,,,,155000,true
+microsoft-copilot,microsoft-copilot-m365-premium-monthly,Microsoft 365 Premium,monthly,19.99,false,19.99,false,,,,,29000,true
+microsoft-copilot,microsoft-copilot-m365-premium-annual,Microsoft 365 Premium,annual,199.99,false,199.99,false,,,,,290000,true
+microsoft-copilot,microsoft-copilot-m365-pro-monthly,Microsoft 365 Pro,monthly,99.99,false,99.99,false
+grok,grok-free-monthly,Free,monthly,0,FALSE,0,FALSE
+grok,grok-plus-monthly,Plus,monthly,8,FALSE,8,FALSE
+grok,grok-plus-annual,Plus,annual,80,FALSE,80,FALSE
+grok,grok-premium-monthly,Premium,monthly,30,FALSE,30,FALSE
+grok,grok-premium-annual,Premium,annual,300,FALSE,300,FALSE
+grok,grok-super-monthly,Super,monthly,100,FALSE,100,FALSE
+grok,grok-super-annual,Super,annual,1000,FALSE,1000,FALSE
+grok,grok-ultra-monthly,Ultra,monthly,200,FALSE,200,FALSE
+grok,grok-ultra-annual,Ultra,annual,2000,FALSE,2000,FALSE
+midjourney,midjourney-basic-monthly,Basic,monthly,10,false,10,false
+midjourney,midjourney-basic-annual,Basic,annual,96,false,96,false
+midjourney,midjourney-standard-monthly,Standard,monthly,30,false,30,false
+midjourney,midjourney-standard-annual,Standard,annual,288,false,288,false
+midjourney,midjourney-pro-monthly,Pro,monthly,60,false,60,false
+midjourney,midjourney-pro-annual,Pro,annual,576,false,576,false
+midjourney,midjourney-mega-monthly,Mega,monthly,120,false,120,false
+midjourney,midjourney-mega-annual,Mega,annual,1152,false,1152,false

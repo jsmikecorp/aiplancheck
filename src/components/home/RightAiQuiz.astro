@@ -41,17 +41,17 @@ const toolMeta: Record<
     verificationStatus: toolBySlug.get('chatgpt')?.verification_status ?? 'pending',
     detailUrl: getLocalizedPath('/tools/chatgpt', locale),
   },
-  claude: {
-    slug: 'claude',
-    name: toolBySlug.get('claude')?.name ?? 'Claude',
-    verificationStatus: toolBySlug.get('claude')?.verification_status ?? 'pending',
-    detailUrl: getLocalizedPath('/tools/claude', locale),
-  },
   gemini: {
     slug: 'gemini',
     name: toolBySlug.get('gemini')?.name ?? 'Gemini',
     verificationStatus: toolBySlug.get('gemini')?.verification_status ?? 'pending',
     detailUrl: getLocalizedPath('/tools/gemini', locale),
+  },
+  claude: {
+    slug: 'claude',
+    name: toolBySlug.get('claude')?.name ?? 'Claude',
+    verificationStatus: toolBySlug.get('claude')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/claude', locale),
   },
   perplexity: {
     slug: 'perplexity',
@@ -59,11 +59,23 @@ const toolMeta: Record<
     verificationStatus: toolBySlug.get('perplexity')?.verification_status ?? 'pending',
     detailUrl: getLocalizedPath('/tools/perplexity', locale),
   },
+  'microsoft-copilot': {
+    slug: 'microsoft-copilot',
+    name: toolBySlug.get('microsoft-copilot')?.name ?? 'Microsoft Copilot',
+    verificationStatus: toolBySlug.get('microsoft-copilot')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/microsoft-copilot', locale),
+  },
   grok: {
     slug: 'grok',
     name: toolBySlug.get('grok')?.name ?? 'Grok',
     verificationStatus: toolBySlug.get('grok')?.verification_status ?? 'pending',
     detailUrl: getLocalizedPath('/tools/grok', locale),
+  },
+  midjourney: {
+    slug: 'midjourney',
+    name: toolBySlug.get('midjourney')?.name ?? 'Midjourney',
+    verificationStatus: toolBySlug.get('midjourney')?.verification_status ?? 'pending',
+    detailUrl: getLocalizedPath('/tools/midjourney', locale),
   },
 };
 
@@ -254,7 +266,7 @@ const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
   type UseCase = 'writing' | 'coding' | 'research' | 'multimodal';
   type Budget = 'free' | 'under_20' | 'unlimited';
   type KoreanImportance = 'high' | 'medium' | 'low';
-  type CoreSlug = 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+  type CoreSlug = 'chatgpt' | 'gemini' | 'claude' | 'perplexity' | 'microsoft-copilot' | 'grok' | 'midjourney';
 
   interface ToolMeta {
     slug: CoreSlug;
@@ -322,9 +334,12 @@ const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
       return ['gemini', 'chatgpt'];
     }
     if (budget === 'unlimited' && korean === 'low') {
-      return ['chatgpt', 'grok'];
+      return ['midjourney', 'chatgpt'];
     }
-    return ['gemini', 'chatgpt'];
+    if (budget === 'under_20' && korean === 'medium') {
+      return ['gemini', 'microsoft-copilot'];
+    }
+    return ['gemini', 'midjourney'];
   };
 
   const payloadEl = document.getElementById('home-quiz-payload');

@@ -527,456 +527,6 @@
     ]
   },
   {
-    "id": "claude",
-    "slug": "claude",
-    "name": "Claude",
-    "category": "general_assistant",
-    "plans": [
-      {
-        "plan_id": "claude-free-monthly",
-        "plan_name": "Free",
-        "billing_cycle": "monthly",
-        "usd_base_price": 0,
-        "usd_vat_included": false,
-        "official_local_prices": {
-          "US": {
-            "web": {
-              "amount": 0,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            }
-          },
-          "KR": {
-            "web": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            }
-          },
-          "EU": {
-            "web": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            }
-          },
-          "JP": {
-            "web": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            }
-          }
-        }
-      },
-      {
-        "plan_id": "claude-pro-monthly",
-        "plan_name": "Pro",
-        "billing_cycle": "monthly",
-        "usd_base_price": 20,
-        "usd_vat_included": false,
-        "official_local_prices": {
-          "US": {
-            "web": {
-              "amount": 20,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": 20,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "android": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            }
-          },
-          "KR": {
-            "web": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": 33000,
-              "currency": "KRW",
-              "vat_included": true
-            },
-            "android": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            }
-          },
-          "EU": {
-            "web": {
-              "amount": 18,
-              "currency": "EUR",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            }
-          },
-          "JP": {
-            "web": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            }
-          }
-        }
-      },
-      {
-        "plan_id": "claude-pro-annual",
-        "plan_name": "Pro",
-        "billing_cycle": "annual",
-        "usd_base_price": 200,
-        "usd_vat_included": false,
-        "official_local_prices": {
-          "US": {
-            "web": {
-              "amount": 200,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": 214.99,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "android": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            }
-          },
-          "KR": {
-            "web": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": 349000,
-              "currency": "KRW",
-              "vat_included": true
-            },
-            "android": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            }
-          },
-          "EU": {
-            "web": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            }
-          },
-          "JP": {
-            "web": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            }
-          }
-        }
-      },
-      {
-        "plan_id": "claude-max-monthly",
-        "plan_name": "Max",
-        "billing_cycle": "monthly",
-        "usd_base_price": 100,
-        "usd_vat_included": false,
-        "official_local_prices": {
-          "US": {
-            "web": {
-              "amount": 100,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": 124.99,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "android": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            }
-          },
-          "KR": {
-            "web": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": 199000,
-              "currency": "KRW",
-              "vat_included": true
-            },
-            "android": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            }
-          },
-          "EU": {
-            "web": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            }
-          },
-          "JP": {
-            "web": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            }
-          }
-        }
-      },
-      {
-        "plan_id": "claude-ultra-monthly",
-        "plan_name": "Ultra",
-        "billing_cycle": "monthly",
-        "usd_base_price": 200,
-        "usd_vat_included": false,
-        "official_local_prices": {
-          "US": {
-            "web": {
-              "amount": 200,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "ios": {
-              "amount": 249.99,
-              "currency": "USD",
-              "vat_included": false
-            },
-            "android": {
-              "amount": null,
-              "currency": "USD",
-              "vat_included": null
-            }
-          },
-          "KR": {
-            "web": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": 449000,
-              "currency": "KRW",
-              "vat_included": true
-            },
-            "android": {
-              "amount": null,
-              "currency": "KRW",
-              "vat_included": null
-            }
-          },
-          "EU": {
-            "web": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "EUR",
-              "vat_included": null
-            }
-          },
-          "JP": {
-            "web": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "ios": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            },
-            "android": {
-              "amount": null,
-              "currency": "JPY",
-              "vat_included": null
-            }
-          }
-        }
-      }
-    ],
-    "free_limits": {
-      "summary_en": "Sonnet and Haiku included by default (Opus and Claude Code excluded), limited 5-hour and weekly usage caps, up to 5 projects.",
-      "summary_ko": "Sonnet·Haiku 기본 제공(Opus·Claude Code 미포함), 5시간 및 주간 제한적 한도, 프로젝트 최대 5개.",
-      "hard_cap_notes": "5시간 및 주간 제한적 한도 적용, 프로젝트 최대 5개, Opus·Claude Code 미포함.",
-      "verification_status": "verified"
-    },
-    "paid_limits": {
-      "summary_en": "Pro (1x 5-hour/weekly limits, Opus, Claude Code, Research), Max (5x 5-hour/weekly, 50% of Fable weekly limit, $100/mo Claude Platform API credit, priority access), Ultra (no 5-hour cap for verified accounts, 10x weekly, 50% of Fable weekly limit, $200/mo API credit, priority access).",
-      "summary_ko": "Pro(5시간·주간 한도 1x, Opus·Claude Code·Research 포함), Max(5시간·주간 5x, Fable 주간 한도의 50%, 월 $100 Claude Platform API 크레딧 포함, 우선 접속), Ultra(인증 계정 5시간 한도 없음, 주간 10x, Fable 주간 한도의 50%, 월 $200 API 크레딧 포함, 우선 접속).",
-      "hidden_limit_notes": "5시간 롤링 및 주간 한도가 적용됩니다. Max와 Ultra는 월 결제 전용(연간 플랜 없음)입니다. Pro 연간($200/년)은 공식 월 환산 표기 $17/월(정확 환산 $16.67/월)로 월간 대비 연 $40 절감됩니다. US iOS Pro 연간은 $214.99(2026-12-21 App Store 확인)입니다.",
-      "verification_status": "verified"
-    },
-    "api_breakeven_note": {
-      "summary_en": "Heavy Claude Code usage on pay-as-you-go API can spike to tens of dollars per active day ($150-$250+/mo), making Pro Annual ($200/yr) or Max ($100/mo, includes $100 API credit) very favorable for coding workflows.",
-      "summary_ko": "Claude Code 집중 사용 시 API 종량제는 활성 일당 수십 달러(월 $150~$250+)까지 급증할 수 있어 Pro 연간($200/년) 또는 Max($100/월, $100 API 크레딧 포함)가 코딩 실무에서 손익분기점이 매우 유리함.",
-      "verification_status": "verified"
-    },
-    "context_window": {
-      "free_tokens": null,
-      "paid_tokens": 1000000,
-      "notes_en": "Supports up to 1M tokens depending on the model.",
-      "notes_ko": "모델별 최대 1M 토큰 지원.",
-      "verification_status": "verified"
-    },
-    "privacy_opt_out": {
-      "training_opt_out_available": true,
-      "default_opt_in": null,
-      "notes_en": "Training opt-out is supported across Free, Pro, Max, and Ultra. Separate Team (Standard $20/mo annual or $25 monthly; Premium $100/mo annual or $125 monthly) and Enterprise ($20/seat annual + metered API, min 20 seats) plans are available.",
-      "notes_ko": "Free·Pro·Max·Ultra 모두 모델 학습 제외(Opt-out) 지원. Team(표준 연 $20/월 $25, 프리미엄 연 $100/월 $125)·Enterprise(연 $20/좌석 + API 종량제, 최소 20좌석) 별도 제공.",
-      "verification_status": "verified"
-    },
-    "localization": {
-      "korean_ui": null,
-      "korean_quality_note": "한국어 문체·코드 품질 최상급, 공식 웹 원화 결제 미지원(USD 청구), HWP 직접 지원 없음, 해외 결제 가능 법인카드 사용 가능.",
-      "hwp_support": false,
-      "korean_corporate_card_support": true,
-      "korean_tax_invoice_available": null,
-      "verification_status": "verified"
-    },
-    "cancel_refund_difficulty": {
-      "rating": null,
-      "notes_en": "Web subscriptions can be canceled anytime (recommended at least 24 hours before the next billing date); generally non-refundable (take care with annual prepayments). App store subscriptions must be canceled directly via Apple/Google.",
-      "notes_ko": "웹 언제든 해지 가능(다음 결제 24시간 전까지 권장), 원칙적 환불 불가(연간 선납 주의). 앱스토어 구독은 Apple/Google에서 직접 해지.",
-      "verification_status": "verified"
-    },
-    "monetization_type": "traffic_only",
-    "last_verified": "2026-12-20",
-    "verification_status": "verified",
-    "source_url": "https://claude.com/pricing",
-    "affiliate_url": null,
-    "change_log": [
-      {
-        "date": "2026-12-20",
-        "summary_en": "Initial verification of Free, Pro (monthly/annual), Max, and Ultra pricing, limits, 1M max context window, privacy, and cancellation policies. EU web €18/mo (excl. VAT) referenced from French official page (2026-10). KR fixed prices remain null (USD billed on web).",
-        "summary_ko": "Free, Pro(월간/연간), Max, Ultra 요금·한도, 최대 1M 컨텍스트, 개인정보 및 해지 정책 초기 검증 완료. EU 웹 월 €18(세금 별도)는 2026-10 프랑스 공식 페이지 참고, KR 고정 원화가는 미확인(웹 USD 청구)."
-      }
-    ]
-  },
-  {
     "id": "gemini",
     "slug": "gemini",
     "name": "Gemini",
@@ -1504,6 +1054,456 @@
     ]
   },
   {
+    "id": "claude",
+    "slug": "claude",
+    "name": "Claude",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "claude-free-monthly",
+        "plan_name": "Free",
+        "billing_cycle": "monthly",
+        "usd_base_price": 0,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 0,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-pro-monthly",
+        "plan_name": "Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 20,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 20,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": 20,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": 33000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": 18,
+              "currency": "EUR",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-pro-annual",
+        "plan_name": "Pro",
+        "billing_cycle": "annual",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 200,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": 214.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": 349000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-max-monthly",
+        "plan_name": "Max",
+        "billing_cycle": "monthly",
+        "usd_base_price": 100,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 100,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": 124.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": 199000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "claude-ultra-monthly",
+        "plan_name": "Ultra",
+        "billing_cycle": "monthly",
+        "usd_base_price": 200,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 200,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": 249.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": 449000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": "Sonnet and Haiku included by default (Opus and Claude Code excluded), limited 5-hour and weekly usage caps, up to 5 projects.",
+      "summary_ko": "Sonnet·Haiku 기본 제공(Opus·Claude Code 미포함), 5시간 및 주간 제한적 한도, 프로젝트 최대 5개.",
+      "hard_cap_notes": "5시간 및 주간 제한적 한도 적용, 프로젝트 최대 5개, Opus·Claude Code 미포함.",
+      "verification_status": "verified"
+    },
+    "paid_limits": {
+      "summary_en": "Pro (1x 5-hour/weekly limits, Opus, Claude Code, Research), Max (5x 5-hour/weekly, 50% of Fable weekly limit, $100/mo Claude Platform API credit, priority access), Ultra (no 5-hour cap for verified accounts, 10x weekly, 50% of Fable weekly limit, $200/mo API credit, priority access).",
+      "summary_ko": "Pro(5시간·주간 한도 1x, Opus·Claude Code·Research 포함), Max(5시간·주간 5x, Fable 주간 한도의 50%, 월 $100 Claude Platform API 크레딧 포함, 우선 접속), Ultra(인증 계정 5시간 한도 없음, 주간 10x, Fable 주간 한도의 50%, 월 $200 API 크레딧 포함, 우선 접속).",
+      "hidden_limit_notes": "5시간 롤링 및 주간 한도가 적용됩니다. Max와 Ultra는 월 결제 전용(연간 플랜 없음)입니다. Pro 연간($200/년)은 공식 월 환산 표기 $17/월(정확 환산 $16.67/월)로 월간 대비 연 $40 절감됩니다. US iOS Pro 연간은 $214.99(2026-12-21 App Store 확인)입니다.",
+      "verification_status": "verified"
+    },
+    "api_breakeven_note": {
+      "summary_en": "Heavy Claude Code usage on pay-as-you-go API can spike to tens of dollars per active day ($150-$250+/mo), making Pro Annual ($200/yr) or Max ($100/mo, includes $100 API credit) very favorable for coding workflows.",
+      "summary_ko": "Claude Code 집중 사용 시 API 종량제는 활성 일당 수십 달러(월 $150~$250+)까지 급증할 수 있어 Pro 연간($200/년) 또는 Max($100/월, $100 API 크레딧 포함)가 코딩 실무에서 손익분기점이 매우 유리함.",
+      "verification_status": "verified"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": 1000000,
+      "notes_en": "Supports up to 1M tokens depending on the model.",
+      "notes_ko": "모델별 최대 1M 토큰 지원.",
+      "verification_status": "verified"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": true,
+      "default_opt_in": null,
+      "notes_en": "Training opt-out is supported across Free, Pro, Max, and Ultra. Separate Team (Standard $20/mo annual or $25 monthly; Premium $100/mo annual or $125 monthly) and Enterprise ($20/seat annual + metered API, min 20 seats) plans are available.",
+      "notes_ko": "Free·Pro·Max·Ultra 모두 모델 학습 제외(Opt-out) 지원. Team(표준 연 $20/월 $25, 프리미엄 연 $100/월 $125)·Enterprise(연 $20/좌석 + API 종량제, 최소 20좌석) 별도 제공.",
+      "verification_status": "verified"
+    },
+    "localization": {
+      "korean_ui": null,
+      "korean_quality_note": "한국어 문체·코드 품질 최상급, 공식 웹 원화 결제 미지원(USD 청구), HWP 직접 지원 없음, 해외 결제 가능 법인카드 사용 가능.",
+      "hwp_support": false,
+      "korean_corporate_card_support": true,
+      "korean_tax_invoice_available": null,
+      "verification_status": "verified"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": "Web subscriptions can be canceled anytime (recommended at least 24 hours before the next billing date); generally non-refundable (take care with annual prepayments). App store subscriptions must be canceled directly via Apple/Google.",
+      "notes_ko": "웹 언제든 해지 가능(다음 결제 24시간 전까지 권장), 원칙적 환불 불가(연간 선납 주의). 앱스토어 구독은 Apple/Google에서 직접 해지.",
+      "verification_status": "verified"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-20",
+    "verification_status": "verified",
+    "source_url": "https://claude.com/pricing",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-20",
+        "summary_en": "Initial verification of Free, Pro (monthly/annual), Max, and Ultra pricing, limits, 1M max context window, privacy, and cancellation policies. EU web €18/mo (excl. VAT) referenced from French official page (2026-10). KR fixed prices remain null (USD billed on web).",
+        "summary_ko": "Free, Pro(월간/연간), Max, Ultra 요금·한도, 최대 1M 컨텍스트, 개인정보 및 해지 정책 초기 검증 완료. EU 웹 월 €18(세금 별도)는 2026-10 프랑스 공식 페이지 참고, KR 고정 원화가는 미확인(웹 USD 청구)."
+      }
+    ]
+  },
+  {
     "id": "perplexity",
     "slug": "perplexity",
     "name": "Perplexity",
@@ -1950,6 +1950,687 @@
         "date": "2026-12-20",
         "summary_en": "Initial verification of Free, Pro (monthly/annual), and Max (monthly/annual) pricing and limits. Secondary official source: https://www.perplexity.ai/pro. KR/EU/JP app store fixed local prices remain null (unverified).",
         "summary_ko": "Free, Pro(월간/연간), Max(월간/연간) 요금 및 한도 초기 검증 완료. 보조 공식 출처: https://www.perplexity.ai/pro. KR/EU/JP 앱스토어 고정 현지가는 미확인(null)."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-copilot",
+    "slug": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "category": "general_assistant",
+    "plans": [
+      {
+        "plan_id": "microsoft-copilot-free-monthly",
+        "plan_name": "Free",
+        "billing_cycle": "monthly",
+        "usd_base_price": 0,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 0,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 0,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-personal-monthly",
+        "plan_name": "Microsoft 365 Personal",
+        "billing_cycle": "monthly",
+        "usd_base_price": 9.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 9.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 12500,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-personal-annual",
+        "plan_name": "Microsoft 365 Personal",
+        "billing_cycle": "annual",
+        "usd_base_price": 99.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 99.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 125000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-family-monthly",
+        "plan_name": "Microsoft 365 Family",
+        "billing_cycle": "monthly",
+        "usd_base_price": 12.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 12.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 15500,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-family-annual",
+        "plan_name": "Microsoft 365 Family",
+        "billing_cycle": "annual",
+        "usd_base_price": 129.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 129.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 155000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-premium-monthly",
+        "plan_name": "Microsoft 365 Premium",
+        "billing_cycle": "monthly",
+        "usd_base_price": 19.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 19.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 29000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-premium-annual",
+        "plan_name": "Microsoft 365 Premium",
+        "billing_cycle": "annual",
+        "usd_base_price": 199.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 199.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": 290000,
+              "currency": "KRW",
+              "vat_included": true
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "microsoft-copilot-m365-pro-monthly",
+        "plan_name": "Microsoft 365 Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 99.99,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 99.99,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": "Free Microsoft Copilot chat on web, Windows, and mobile with standard usage limits; Office desktop app Copilot integration requires a paid Microsoft 365 subscription.",
+      "summary_ko": "웹·Windows·모바일에서 Microsoft Copilot 기본 무료 대화 제공(표준 한도 적용); Word·Excel·PowerPoint 등 Microsoft 365 데스크톱 앱 내 Copilot 연동은 유료 구독 필요.",
+      "hard_cap_notes": "Copilot Pro 단독 구독은 신규 판매가 종료되어(2026-08-01 지원 종료), 개인용 유료 Copilot은 Microsoft 365 Personal/Family/Premium/Pro에 통합 제공됩니다.",
+      "verification_status": "verified"
+    },
+    "paid_limits": {
+      "summary_en": "Microsoft 365 Personal ($9.99/mo) and Family ($12.99/mo) include higher Copilot usage in Word, Excel, PowerPoint, Outlook, and OneNote; Microsoft 365 Premium ($19.99/mo) adds extensive AI usage and exclusive Copilot features; Microsoft 365 Pro ($99.99/mo, US) offers top-tier limits.",
+      "summary_ko": "Microsoft 365 Personal($9.99/월·₩12,500/월) 및 Family($12.99/월·₩15,500/월)는 Word·Excel·PowerPoint·Outlook·OneNote 내 Copilot 확대 사용량 제공; Microsoft 365 Premium($19.99/월·₩29,000/월)은 광범위한 AI 사용량과 전용 Copilot 기능 포함; 미국 Microsoft 365 Pro($99.99/월)는 최상위 한도 제공.",
+      "hidden_limit_notes": "Microsoft 365 Family·Premium·Pro에 포함된 Copilot AI 기능은 구독 소유자(계정 1명) 전용이며 가족 구성원과 공유되지 않습니다. 미국 공식 페이지의 첫 달/첫해 할인가($6.99/$13.99)는 신규 프로모션가이며 정가는 Personal $9.99, Premium $19.99입니다.",
+      "verification_status": "verified"
+    },
+    "api_breakeven_note": {
+      "summary_en": "Best value if you already use Microsoft 365 desktop apps and OneDrive (1 TB+); standalone chat-only users may compare against pay-as-you-go APIs or other $20 assistants.",
+      "summary_ko": "Word·Excel·PowerPoint 데스크톱 앱과 OneDrive(1TB 이상)를 함께 쓰는 사용자에게 유리하며, 순수 AI 채팅·자동화만 쓴다면 다른 $20 구독이나 API 종량제와 비교하는 편이 좋습니다.",
+      "verification_status": "verified"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": true,
+      "default_opt_in": null,
+      "notes_en": "Personal Microsoft account users can manage Copilot model-training privacy controls in account settings; commercial Microsoft 365 Copilot excludes tenant data from foundation model training.",
+      "notes_ko": "개인 Microsoft 계정은 설정의 Copilot 개인정보 제어에서 모델 학습 사용 여부를 관리할 수 있으며, 기업용 Microsoft 365 Copilot은 테넌트 데이터를 기본 학습에 사용하지 않습니다.",
+      "verification_status": "verified"
+    },
+    "localization": {
+      "korean_ui": true,
+      "korean_quality_note": "한국어 UI 및 Microsoft Store KR 공식 원화 결제 지원; HWP 직접 편집은 미지원(DOCX 변환 필요).",
+      "hwp_support": false,
+      "korean_corporate_card_support": true,
+      "korean_tax_invoice_available": null,
+      "verification_status": "verified"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-21",
+    "verification_status": "verified",
+    "source_url": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-21",
+        "summary_en": "Initial verification of Microsoft Copilot consumer plans via Microsoft 365 Personal, Family, Premium, and Pro (US/KR official web pricing; standalone Copilot Pro discontinued). Secondary official source: https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products",
+        "summary_ko": "Microsoft Copilot 개인용 요금제(Microsoft 365 Personal·Family·Premium·Pro) US/KR 공식 웹 정가 초기 검증 완료(Copilot Pro 단독 판매 종료 반영). 보조 공식 출처: https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products"
       }
     ]
   },
@@ -2708,6 +3389,687 @@
         "date": "2026-12-20",
         "summary_en": "Initial verification of Free, Plus, Premium, Super, and Ultra (monthly/annual) pricing under the unified X subscription tier system. Secondary official docs: https://docs.grok.com/x-subscription/pricing. KR/EU/JP app store fixed local prices remain null (unverified).",
         "summary_ko": "X 구독 통합 요금제 체계의 Free, Plus, Premium, Super, Ultra(월간/연간) 요금 및 한도 초기 검증 완료. 보조 공식 문서: https://docs.grok.com/x-subscription/pricing. KR/EU/JP 앱스토어 고정 현지가는 미확인(null)."
+      }
+    ]
+  },
+  {
+    "id": "midjourney",
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "category": "multimodal",
+    "plans": [
+      {
+        "plan_id": "midjourney-basic-monthly",
+        "plan_name": "Basic",
+        "billing_cycle": "monthly",
+        "usd_base_price": 10,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 10,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-basic-annual",
+        "plan_name": "Basic",
+        "billing_cycle": "annual",
+        "usd_base_price": 96,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 96,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-standard-monthly",
+        "plan_name": "Standard",
+        "billing_cycle": "monthly",
+        "usd_base_price": 30,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 30,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-standard-annual",
+        "plan_name": "Standard",
+        "billing_cycle": "annual",
+        "usd_base_price": 288,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 288,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-pro-monthly",
+        "plan_name": "Pro",
+        "billing_cycle": "monthly",
+        "usd_base_price": 60,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 60,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-pro-annual",
+        "plan_name": "Pro",
+        "billing_cycle": "annual",
+        "usd_base_price": 576,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 576,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-mega-monthly",
+        "plan_name": "Mega",
+        "billing_cycle": "monthly",
+        "usd_base_price": 120,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 120,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      },
+      {
+        "plan_id": "midjourney-mega-annual",
+        "plan_name": "Mega",
+        "billing_cycle": "annual",
+        "usd_base_price": 1152,
+        "usd_vat_included": false,
+        "official_local_prices": {
+          "US": {
+            "web": {
+              "amount": 1152,
+              "currency": "USD",
+              "vat_included": false
+            },
+            "ios": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "USD",
+              "vat_included": null
+            }
+          },
+          "KR": {
+            "web": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "KRW",
+              "vat_included": null
+            }
+          },
+          "EU": {
+            "web": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "EUR",
+              "vat_included": null
+            }
+          },
+          "JP": {
+            "web": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "ios": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            },
+            "android": {
+              "amount": null,
+              "currency": "JPY",
+              "vat_included": null
+            }
+          }
+        }
+      }
+    ],
+    "free_limits": {
+      "summary_en": "No ongoing free web/Discord tier; paid subscription (Basic $10/mo+) is required for regular image and video generation.",
+      "summary_ko": "웹·Discord 상시 무료 플랜 없음; 정기적인 이미지·영상 생성을 위해서는 유료 구독(Basic $10/월~)이 필요합니다.",
+      "hard_cap_notes": "웹/Discord 무료 체험은 상시 제공되지 않으며, 모든 유료 플랜은 월간 또는 연간(20% 할인, 일시불) 자동 갱신 구독입니다.",
+      "verification_status": "verified"
+    },
+    "paid_limits": {
+      "summary_en": "Basic ($10/mo, 3.3 hr Fast GPU), Standard ($30/mo, 15 hr Fast GPU + unlimited Relax images), Pro ($60/mo, 30 hr Fast GPU + unlimited Relax images/SD video + Stealth Mode), Mega ($120/mo, 60 hr Fast GPU + Stealth Mode). Annual billing saves 20%.",
+      "summary_ko": "Basic($10/월, Fast GPU 3.3시간), Standard($30/월, Fast GPU 15시간 + Relax 이미지 무제한), Pro($60/월, Fast GPU 30시간 + Relax 이미지·SD 영상 무제한 + Stealth Mode), Mega($120/월, Fast GPU 60시간 + Stealth Mode). 연간 결제 시 20% 할인.",
+      "hidden_limit_notes": "연 매출 100만 달러 이상 기업은 약관상 Pro 또는 Mega 플랜이 필수입니다. Basic/Standard에서는 생성물이 공개되며, 비공개 생성(Stealth Mode)은 Pro 이상에서만 제공됩니다. 추가 Fast GPU 시간은 $4/시간입니다.",
+      "verification_status": "verified"
+    },
+    "api_breakeven_note": {
+      "summary_en": "Midjourney does not offer a public pay-as-you-go REST API; Standard ($30/mo) with unlimited Relax images is typically the sweet spot for regular visual creators.",
+      "summary_ko": "Midjourney는 공식 종량제 공개 API를 제공하지 않으며, 이미지 생성량이 많은 사용자는 Relax 무제한이 포함된 Standard($30/월) 이상이 효율적입니다.",
+      "verification_status": "verified"
+    },
+    "context_window": {
+      "free_tokens": null,
+      "paid_tokens": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "privacy_opt_out": {
+      "training_opt_out_available": null,
+      "default_opt_in": null,
+      "notes_en": "Images generated on Basic and Standard plans are public by default on midjourney.com; Stealth Mode (private generations) requires Pro ($60/mo) or Mega ($120/mo).",
+      "notes_ko": "Basic·Standard 플랜의 생성 이미지는 midjourney.com에 기본 공개되며, 비공개 생성(Stealth Mode)은 Pro($60/월) 또는 Mega($120/월) 플랜에서만 지원됩니다.",
+      "verification_status": "verified"
+    },
+    "localization": {
+      "korean_ui": false,
+      "korean_quality_note": "웹 인터페이스·공식 문서는 영어 중심이며 달러(USD) 해외 결제 기준입니다. 한국어 프롬프트도 동작하나 영어 프롬프트가 일반적입니다.",
+      "hwp_support": false,
+      "korean_corporate_card_support": true,
+      "korean_tax_invoice_available": false,
+      "verification_status": "verified"
+    },
+    "cancel_refund_difficulty": {
+      "rating": null,
+      "notes_en": null,
+      "notes_ko": null,
+      "verification_status": "pending"
+    },
+    "monetization_type": "traffic_only",
+    "last_verified": "2026-12-21",
+    "verification_status": "verified",
+    "source_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+    "affiliate_url": null,
+    "change_log": [
+      {
+        "date": "2026-12-21",
+        "summary_en": "Initial verification of Midjourney Basic, Standard, Pro, and Mega monthly/annual pricing, Fast GPU hour quotas, Relax Mode, and Stealth Mode rules via official Midjourney docs.",
+        "summary_ko": "Midjourney Basic·Standard·Pro·Mega 월간/연간 정가, Fast GPU 시간 한도, Relax Mode 및 Stealth Mode 조건 초기 검증 완료."
       }
     ]
   }

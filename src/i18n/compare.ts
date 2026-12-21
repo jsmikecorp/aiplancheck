@@ -253,7 +253,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
     meta: {
       title: '10-Axis AI Plan Comparison & Effective Cost Calculator — aiplancheck',
       description:
-        'Compare ChatGPT, Claude, Gemini, Perplexity, and Grok across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.',
+        'Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.',
     },
     breadcrumb: {
       home: 'Home',
@@ -388,7 +388,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       tabs: {
         all: {
           label: 'All',
-          note: 'Showing all 5 core AI services across all 10 axes without extra emphasis.',
+          note: 'Showing all 7 core AI services across all 10 axes without extra emphasis.',
         },
         writing: {
           label: 'Writing & Planning',
@@ -465,17 +465,21 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       },
       toolStrengthTags: {
         chatgpt: ['General purpose', 'Writing', 'Coding', 'Multimodal'],
-        claude: ['Long-form writing', 'Coding', 'Editing'],
         gemini: ['Research', 'Multimodal', 'Workspace'],
+        claude: ['Long-form writing', 'Coding', 'Editing'],
         perplexity: ['AI search', 'Citations', 'Research'],
+        'microsoft-copilot': ['Microsoft 365', 'Office apps', 'Productivity'],
         grok: ['Real-time info', 'General chat'],
+        midjourney: ['Image generation', 'Visual creative', 'Fast GPU'],
       },
       toolStrengthNotes: {
         chatgpt: 'Broad multi-purpose assistant evaluated across writing, coding, and everyday tasks.',
-        claude: 'Frequently compared for nuanced writing, editing, and structured coding sessions.',
         gemini: 'Often evaluated alongside Google Workspace and multimodal document workflows.',
+        claude: 'Frequently compared for nuanced writing, editing, and structured coding sessions.',
         perplexity: 'Search-first assistant focused on source-cited web answers and quick synthesis.',
+        'microsoft-copilot': 'Bundled into Microsoft 365 Personal, Family, Premium, and Pro for Word, Excel, PowerPoint, and Outlook.',
         grok: 'General assistant considered for real-time discussion lookups and alternative framing.',
+        midjourney: 'Dedicated visual creation platform priced by Fast GPU hours, Relax Mode, and Stealth Mode tiers.',
       },
       pricing: {
         webPriceLabel: 'Web (Est./mo)',
@@ -552,7 +556,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
     meta: {
       title: '10축 AI 요금제 상세 비교 · 실부담 계산기 — aiplancheck',
       description:
-        'ChatGPT, Claude, Gemini, Perplexity, Grok을 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
+        'ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney를 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
     },
     breadcrumb: {
       home: '홈',
@@ -764,17 +768,21 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       },
       toolStrengthTags: {
         chatgpt: ['범용', '글쓰기·기획', '코딩·개발', '멀티모달'],
+        gemini: ['리서치·검색', '멀티모달', 'Workspace'],
         claude: ['글쓰기·기획', '코딩·개발', '장문 편집'],
-        gemini: ['리서치·검색', '멀티모달', '워크스페이스'],
         perplexity: ['AI 검색', '출처 요약', '리서치'],
+        'microsoft-copilot': ['Microsoft 365', '오피스 연동', '생산성'],
         grok: ['실시간 탐색', '범용 대화'],
+        midjourney: ['이미지 생성', '비주얼 특화', 'Fast GPU'],
       },
       toolStrengthNotes: {
         chatgpt: '글쓰기·코딩·멀티모달 등 폭넓은 용도에서 자주 비교되는 범용 어시스턴트입니다.',
+        gemini: '멀티모달 작업과 Google Workspace 연계 활용 시 함께 비교되는 서비스입니다.',
         claude: '장문 작성, 섬세한 편집, 구조화된 코딩 작업에서 자주 검토되는 서비스입니다.',
-        gemini: '멀티모달 작업과 Google 워크스페이스 연계 활용 시 함께 비교되는 서비스입니다.',
         perplexity: '출처 기반 웹 검색과 빠른 리서치 요약에 초점을 맞춘 AI 검색 서비스입니다.',
+        'microsoft-copilot': 'Microsoft 365 Personal·Family·Premium·Pro에 통합되어 Word·Excel·PowerPoint·Outlook과 함께 쓰기 좋습니다.',
         grok: '실시간 이슈 탐색과 대안적 답변 비교가 필요할 때 검토할 수 있는 서비스입니다.',
+        midjourney: 'Fast GPU 시간, Relax Mode, Stealth Mode 기준으로 나뉘는 이미지·영상 생성 특화 구독입니다.',
       },
       pricing: {
         webPriceLabel: '웹 (월 환산)',

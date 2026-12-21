@@ -7,10 +7,12 @@ export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'ko'] as const;
 
 export const CORE_TOOL_SLUGS = [
   'chatgpt',
-  'claude',
   'gemini',
+  'claude',
   'perplexity',
+  'microsoft-copilot',
   'grok',
+  'midjourney',
 ] as const;
 
 export type CoreToolSlug = (typeof CORE_TOOL_SLUGS)[number];
@@ -20,7 +22,7 @@ export const REGIONS: readonly RegionCode[] = ['US', 'KR', 'EU', 'JP'] as const;
 export type ToolCategory = Tool['category'];
 export type DiscountType = Discount['type'];
 
-export type NavKey = 'home' | 'compare' | 'discounts' | 'guides' | 'changelog';
+export type NavKey = 'home' | 'compare' | 'agents' | 'discounts' | 'guides' | 'changelog';
 export type FooterKey =
   | 'about'
   | 'privacy'
@@ -36,6 +38,7 @@ export interface RouteEntry<K extends string> {
 export const NAV_ROUTES: readonly RouteEntry<NavKey>[] = [
   { key: 'home', path: '/' },
   { key: 'compare', path: '/compare' },
+  { key: 'agents', path: '/agents' },
   { key: 'discounts', path: '/discounts' },
   { key: 'guides', path: '/guides' },
   { key: 'changelog', path: '/changelog' },
@@ -109,6 +112,7 @@ export interface CommonTranslations {
   nav: {
     home: string;
     compare: string;
+    agents: string;
     discounts: string;
     guides: string;
     changelog: string;
@@ -267,6 +271,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     nav: {
       home: 'Home',
       compare: 'Compare',
+      agents: 'AI Agents',
       discounts: 'Discounts',
       guides: 'Guides',
       changelog: 'Changelog',
@@ -335,7 +340,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       meta: {
         title: 'aiplancheck — Find the Best AI Plan & Lowest Net Cost',
         description:
-          'Compare ChatGPT, Claude, Gemini, Perplexity, and Grok by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.',
+          'Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.',
       },
       hero: {
         eyebrow: 'Global AI Subscription Guide',
@@ -456,10 +461,12 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
           },
           toolStrength: {
             chatgpt: 'Broad general-purpose assistant commonly used across writing, coding, and multimodal tasks.',
-            claude: 'Frequently chosen for long-form writing, nuanced editing, and structured coding workflows.',
             gemini: 'Often evaluated for multimodal workflows and integration with Google Workspace tools.',
+            claude: 'Frequently chosen for long-form writing, nuanced editing, and structured coding workflows.',
             perplexity: 'Purpose-built AI search experience emphasizing cited web answers and fast research.',
+            'microsoft-copilot': 'Productivity-focused assistant integrated directly with Word, Excel, PowerPoint, Outlook, and OneDrive.',
             grok: 'General assistant option worth reviewing for real-time discussion monitoring and alternative answers.',
+            midjourney: 'Dedicated image and visual generation subscription with Fast GPU hour quotas and Relax Mode.',
           },
         },
       },
@@ -496,6 +503,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     nav: {
       home: '홈',
       compare: '요금 비교',
+      agents: 'AI 에이전트',
       discounts: '할인 정보',
       guides: '가이드',
       changelog: '변경 이력',
@@ -565,7 +573,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       meta: {
         title: 'AI 요금제 비교 — 내 용도·국가·자격에 맞는 최적 AI와 최저 실부담 조합',
         description:
-          'ChatGPT, Claude, Gemini, Perplexity, Grok의 공식 현지 가격, 환율 계산 가격, 부가세, 숨은 한도, 검증된 할인 혜택을 한눈에 비교합니다.',
+          'ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney의 공식 현지 가격, 환율 계산 가격, 부가세, 숨은 한도, 검증된 할인 혜택을 한눈에 비교합니다.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',
@@ -686,10 +694,12 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
           },
           toolStrength: {
             chatgpt: '글쓰기·코딩·멀티모달 등 폭넓은 용도로 가장 많이 비교되는 범용 어시스턴트입니다.',
+            gemini: '멀티모달 작업과 Google Workspace 연계 활용 시 함께 검토되는 서비스입니다.',
             claude: '장문 작성, 섬세한 문체 편집, 구조화된 코딩 작업에서 자주 후보에 오르는 서비스입니다.',
-            gemini: '멀티모달 작업과 Google 워크스페이스 연계 활용 시 함께 검토되는 서비스입니다.',
             perplexity: '출처 기반 웹 검색과 빠른 리서치 요약에 특화된 AI 검색 서비스입니다.',
+            'microsoft-copilot': 'Word·Excel·PowerPoint·Outlook·OneDrive 등 Microsoft 365 업무 환경과 직접 연동되는 생산성 어시스턴트입니다.',
             grok: '실시간 이슈 탐색과 대안적 답변 비교가 필요할 때 검토할 수 있는 범용 어시스턴트입니다.',
+            midjourney: 'Fast GPU 시간 한도와 Relax Mode를 제공하는 이미지·비주얼 생성 특화 구독 서비스입니다.',
           },
         },
       },

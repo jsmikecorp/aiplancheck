@@ -1,0 +1,289 @@
+---
+import { getAgentsTranslations } from '../../i18n/agents';
+import { getLocalizedPath, type Locale } from '../../i18n/common';
+import { getAgents } from '../../lib/agents';
+import { getTools } from '../../lib/data';
+import type { KrAvailabilityStatus } from '../../schemas/agent';
+import JsonLd from '../seo/JsonLd.astro';
+import {
+  buildBreadcrumbListSchema,
+  type ArticleSchema,
+} from '../seo/jsonLdHelpers';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getAgentsTranslations(locale);
+const agents = getAgents();
+const toolNameBySlug = new Map(getTools().map((tool) => [tool.slug, tool.name]));
+const latestVerified = agents.reduce(
+  (max, a) => (a.last_verified > max ? a.last_verified : max),
+  agents[0]?.last_verified ?? '2026-12-21',
+);
+
+const siteBase = Astro.site ?? new URL('https://aiplancheck.net');
+const agentsUrl = new URL(getLocalizedPath('/agents', locale), siteBase).href;
+
+const breadcrumbJsonLd = buildBreadcrumbListSchema(
+  [
+    { name: t.breadcrumb.home, path: getLocalizedPath('/', locale) },
+    { name: t.breadcrumb.agents, path: getLocalizedPath('/agents', locale) },
+  ],
+  siteBase,
+);
+
+const articleJsonLd: ArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t.hero.heading,
+  description: t.meta.description,
+  url: agentsUrl,
+  datePublished: '2026-12-21',
+  dateModified: latestVerified,
+  inLanguage: locale,
+  author: { '@type': 'Organization', name: 'aiplancheck' },
+  publisher: { '@type': 'Organization', name: 'aiplancheck' },
+};
+
+function getKrBadgeClass(status: KrAvailabilityStatus): string {
+  if (status === 'available') {
+    return 'border-emerald-200 bg-emerald-50 text-emerald-800';
+  }
+  if (status === 'limited') {
+    return 'border-amber-200 bg-amber-50 text-amber-800';
+  }
+  return 'border-slate-200 bg-slate-100 text-slate-700';
+}
+
+function formatEntryPrice(price: number | null): string {
+  if (price === null) return 'Pending';
+  if (price === 0) return t.matrix.freeEntryBadge;
+  return `${t.matrix.paidEntryPrefix} $${price}/mo`;
+}
+---
+
+<JsonLd schema={[breadcrumbJsonLd, articleJsonLd]} />
+
+<div class="space-y-12">
+  <!-- Breadcrumb -->
+  <nav aria-label={t.breadcrumb.ariaLabel} class="flex items-center gap-2 text-sm text-slate-500">
+    <a href={getLocalizedPath('/', locale)} class="transition-colors hover:text-indigo-700">
+      {t.breadcrumb.home}
+    </a>
+    <span aria-hidden="true">/</span>
+    <span class="font-medium text-slate-900">{t.breadcrumb.agents}</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+    <div class="max-w-3xl space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          {t.hero.eyebrow}
+        </span>
+        <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+          {t.hero.lastVerifiedPrefix}: {latestVerified}
+        </span>
+      </div>
+
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        {t.hero.heading}
+      </h1>
+      <p class="text-base leading-relaxed text-slate-600">
+        {t.hero.subheading}
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href={getLocalizedPath('/compare', locale)}
+          class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700"
+        >
+          {t.hero.ctaCompare}
+        </a>
+        <a
+          href={getLocalizedPath('/discounts', locale)}
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+        >
+          {t.hero.ctaDiscounts}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary Matrix Table -->
+  <section class="space-y-4">
+    <div class="space-y-1.5">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        {t.matrix.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-slate-600">{t.matrix.subheading}</p>
+      <p class="text-xs font-medium text-indigo-700 md:hidden">{t.matrix.mobileScrollHint}</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <table class="min-w-[920px] w-full divide-y divide-slate-200 text-left text-sm">
+        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <tr>
+            <th scope="col" class="sticky left-0 z-10 bg-slate-50 px-4 py-3.5">{t.matrix.columns.agent}</th>
+            <th scope="col" class="px-4 py-3.5">{t.matrix.columns.includedPlan}</th>
+            <th scope="col" class="px-4 py-3.5">{t.matrix.columns.usageLimit}</th>
+            <th scope="col" class="px-4 py-3.5">{t.matrix.columns.executionEnv}</th>
+            <th scope="col" class="px-4 py-3.5">{t.matrix.columns.krAvailability}</th>
+            <th scope="col" class="px-4 py-3.5">{t.matrix.columns.bestFor}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white">
+          {agents.map((agent) => {
+            const includedPlan = locale === 'ko' ? agent.included_plan_ko : agent.included_plan_en;
+            const usageLimit = locale === 'ko' ? agent.usage_limit_ko : agent.usage_limit_en;
+            const executionEnv = locale === 'ko' ? agent.execution_env_ko : agent.execution_env_en;
+            const krAvail = locale === 'ko' ? agent.kr_availability_ko : agent.kr_availability_en;
+            const bestFor = locale === 'ko' ? agent.best_for_ko : agent.best_for_en;
+
+            return (
+              <tr class="hover:bg-slate-50/70">
+                <th scope="row" class="sticky left-0 z-10 bg-white px-4 py-4 align-top font-semibold text-slate-900">
+                  <div class="space-y-1">
+                    <div class="text-base font-bold text-slate-900">{agent.name}</div>
+                    {agent.former_name && (
+                      <div class="text-xs font-medium text-indigo-700">
+                        ({t.matrix.formerNamePrefix} {agent.former_name})
+                      </div>
+                    )}
+                    <div class="text-xs font-normal text-slate-500">{agent.vendor}</div>
+                    <div class="pt-1">
+                      <span class="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                        {formatEntryPrice(agent.entry_price_usd)}
+                      </span>
+                    </div>
+                  </div>
+                </th>
+                <td class="px-4 py-4 align-top text-slate-700 leading-relaxed">{includedPlan}</td>
+                <td class="px-4 py-4 align-top text-slate-700 leading-relaxed">{usageLimit}</td>
+                <td class="px-4 py-4 align-top text-slate-700 leading-relaxed">{executionEnv}</td>
+                <td class="px-4 py-4 align-top">
+                  <div class="space-y-1.5">
+                    <span
+                      class={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getKrBadgeClass(agent.kr_availability_status)}`}
+                    >
+                      {t.matrix.krStatusLabels[agent.kr_availability_status]}
+                    </span>
+                    <p class="text-xs leading-relaxed text-slate-600">{krAvail}</p>
+                  </div>
+                </td>
+                <td class="px-4 py-4 align-top text-slate-700 leading-relaxed">{bestFor}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Agent Caveats & Detail Cards -->
+  <section class="space-y-4">
+    <div class="space-y-1.5">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        {t.cards.heading}
+      </h2>
+      <p class="text-sm leading-relaxed text-slate-600">{t.cards.subheading}</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {agents.map((agent) => {
+        const includedPlan = locale === 'ko' ? agent.included_plan_ko : agent.included_plan_en;
+        const caveats = locale === 'ko' ? agent.caveats_ko : agent.caveats_en;
+        const krAvail = locale === 'ko' ? agent.kr_availability_ko : agent.kr_availability_en;
+
+        return (
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">
+                    {agent.name}
+                    {agent.former_name && (
+                      <span class="ml-1.5 text-xs font-medium text-indigo-700">
+                        ({t.matrix.formerNamePrefix} {agent.former_name})
+                      </span>
+                    )}
+                  </h3>
+                  <p class="text-xs font-medium text-slate-500">{agent.vendor}</p>
+                </div>
+                <span
+                  class={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getKrBadgeClass(agent.kr_availability_status)}`}
+                >
+                  {t.matrix.krStatusLabels[agent.kr_availability_status]}
+                </span>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                <span class="font-semibold text-slate-900">{t.cards.includedPlanLabel}: </span>
+                {includedPlan}
+              </div>
+
+              <div class="space-y-1.5 text-sm leading-relaxed text-slate-700">
+                <p class="text-xs font-semibold uppercase tracking-wide text-amber-800">
+                  {t.cards.caveatsLabel}
+                </p>
+                <p>{caveats}</p>
+              </div>
+
+              <p class="text-xs leading-relaxed text-slate-500">
+                <span class="font-semibold text-slate-700">{t.cards.krAvailabilityLabel}: </span>
+                {krAvail}
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 text-xs font-semibold">
+              <a
+                href={agent.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-indigo-700 transition-colors hover:underline"
+              >
+                {t.cards.officialSourceCta} ↗
+              </a>
+              {agent.related_tool_slug && (
+                <a
+                  href={getLocalizedPath(`/tools/${agent.related_tool_slug}`, locale)}
+                  class="text-slate-700 transition-colors hover:text-indigo-700 hover:underline"
+                >
+                  {t.cards.relatedToolCtaPrefix} {toolNameBySlug.get(agent.related_tool_slug) ?? agent.related_tool_slug} →
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Cross-links -->
+  <section class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-6 sm:p-8">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div class="max-w-2xl space-y-1.5">
+        <h2 class="text-lg font-bold text-slate-900">{t.crossLinks.heading}</h2>
+        <p class="text-sm leading-relaxed text-slate-600">{t.crossLinks.description}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={getLocalizedPath('/compare', locale)}
+          class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700"
+        >
+          {t.crossLinks.compareCta}
+        </a>
+        <a
+          href={getLocalizedPath('/discounts', locale)}
+          class="inline-flex items-center justify-center rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
+        >
+          {t.crossLinks.discountsCta}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p class="text-xs leading-relaxed text-slate-500">{t.methodologyNote}</p>
+</div>
