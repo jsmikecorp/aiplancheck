@@ -86,12 +86,6 @@ function resolveFreePlanStatus(tool: Tool): FreePlanStatus {
     return 'available';
   }
   if (
-    tool.free_limits.verification_status === 'verified' &&
-    (tool.free_limits.summary_en !== null || tool.free_limits.summary_ko !== null)
-  ) {
-    return 'available';
-  }
-  if (
     tool.verification_status === 'verified' &&
     tool.plans.every((plan) => plan.usd_base_price !== null && plan.usd_base_price > 0)
   ) {
@@ -265,6 +259,7 @@ function getVatLabel(vat: VatBadgeKey): string {
   if (vat === 'us_state_tax') return t.badges.usStateTaxExcluded;
   return t.badges.vatPending;
 }
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <section id="summary-comparison" class="space-y-6" aria-labelledby="comparison-heading">
@@ -434,7 +429,7 @@ function getVatLabel(vat: VatBadgeKey): string {
                     href={row.detailUrl}
                     class="font-semibold text-slate-900 hover:text-indigo-700 hover:underline"
                   >
-                    {row.name}
+                    <span translate="no" class="notranslate">{row.name}</span>
                   </a>
                   {row.isAffiliate && (
                     <span class="inline-flex w-fit items-center rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
@@ -458,7 +453,8 @@ function getVatLabel(vat: VatBadgeKey): string {
                 <div class="flex flex-col items-start gap-1">
                   <span
                     data-price-plan
-                    class="text-[11px] font-medium text-slate-500"
+                    translate="no"
+                    class="notranslate text-[11px] font-medium text-slate-500"
                   >
                     {initialPrice.planName}
                   </span>
@@ -515,7 +511,7 @@ function getVatLabel(vat: VatBadgeKey): string {
                         <span class="font-semibold text-slate-700">
                           {t.home.comparison.freeLimitsPrefix}{' '}
                         </span>
-                        {row.freeLimitsSummary}
+                        <NoTranslateText text={row.freeLimitsSummary} />
                       </p>
                     )}
                     {row.contextLabel && (
@@ -594,7 +590,7 @@ function getVatLabel(vat: VatBadgeKey): string {
                 href={row.detailUrl}
                 class="text-base font-bold text-slate-900 hover:text-indigo-700 hover:underline"
               >
-                {row.name}
+                <span translate="no" class="notranslate">{row.name}</span>
               </a>
               <p class="mt-0.5 text-xs text-slate-500">{row.categoryLabel}</p>
             </div>
@@ -627,7 +623,8 @@ function getVatLabel(vat: VatBadgeKey): string {
               <dd class="mt-1 flex flex-col items-start gap-1">
                 <span
                   data-price-plan
-                  class="text-[11px] font-medium text-slate-500"
+                  translate="no"
+                  class="notranslate text-[11px] font-medium text-slate-500"
                 >
                   {initialPrice.planName}
                 </span>
@@ -695,7 +692,7 @@ function getVatLabel(vat: VatBadgeKey): string {
               <dt class="font-medium text-slate-500">{t.home.comparison.columns.keyLimits}</dt>
               <dd class="mt-1 text-slate-700">
                 {row.freeLimitsSummary || row.contextLabel ? (
-                  <span>{[row.freeLimitsSummary, row.contextLabel].filter(Boolean).join(' · ')}</span>
+                  <span><NoTranslateText text={[row.freeLimitsSummary, row.contextLabel].filter(Boolean).join(' · ')} /></span>
                 ) : (
                   <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
                     {t.home.comparison.limitsPendingLabel}

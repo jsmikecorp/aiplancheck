@@ -1,0 +1,24 @@
+---
+/**
+ * Renders text while wrapping known proper nouns (site brand, AI service names,
+ * agent names, vendors, plan/tier names) in <span translate="no" class="notranslate">
+ * so browser auto-translation (Chrome/Google Translate) keeps them in English.
+ * Surrounding descriptive text stays translatable.
+ */
+import { splitNoTranslateSegments } from '../lib/notranslate';
+
+export interface Props {
+  text: string | null | undefined;
+}
+
+const { text } = Astro.props;
+const segments = splitNoTranslateSegments(text ?? '');
+---
+
+{segments.map((segment) =>
+  segment.protect ? (
+    <span translate="no" class="notranslate">{segment.text}</span>
+  ) : (
+    segment.text
+  ),
+)}

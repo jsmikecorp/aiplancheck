@@ -74,6 +74,7 @@ const runtimeLabels = {
     DISCOUNT_FILTER_TABS.map((tab) => [tab, t.directory.tabs[tab].hint]),
   ),
 };
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <section
@@ -215,7 +216,7 @@ const runtimeLabels = {
                   href={toolHref}
                   class="text-xs font-bold text-slate-900 hover:text-indigo-700 hover:underline"
                 >
-                  {toolName}
+                  <span translate="no" class="notranslate">{toolName}</span>
                 </a>
                 <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
                   {t.directory.discountTypes[discount.type]}
@@ -260,13 +261,13 @@ const runtimeLabels = {
               )}
             </div>
 
-            <h3 class="mt-3 text-base font-bold leading-snug text-slate-900">{title}</h3>
-            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">{description}</p>
+            <h3 class="mt-3 text-base font-bold leading-snug text-slate-900"><NoTranslateText text={title} /></h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600"><NoTranslateText text={description} /></p>
 
             <dl class="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-600">
               <div class="flex flex-wrap gap-x-1.5">
                 <dt class="font-semibold text-slate-700">{t.directory.card.eligibilityLabel}:</dt>
-                <dd>{discount.eligibility}</dd>
+                <dd><NoTranslateText text={discount.eligibility} /></dd>
               </div>
               <div class="flex flex-wrap gap-x-1.5">
                 <dt class="font-semibold text-slate-700">{t.directory.card.regionsLabel}:</dt>

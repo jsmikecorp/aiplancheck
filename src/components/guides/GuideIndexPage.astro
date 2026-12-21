@@ -24,6 +24,7 @@ const breadcrumbSchema = buildBreadcrumbListSchema(
   ],
   siteBase,
 );
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <JsonLd schema={breadcrumbSchema} />
@@ -111,12 +112,12 @@ const breadcrumbSchema = buildBreadcrumbListSchema(
 
               <h2 class="text-xl font-bold tracking-tight text-slate-900">
                 <a href={guideHref} class="transition-colors hover:text-indigo-700 hover:underline">
-                  {entry.data.title}
+                  <NoTranslateText text={entry.data.title} />
                 </a>
               </h2>
 
               <p class="text-sm leading-relaxed text-slate-600">
-                {entry.data.description}
+                <NoTranslateText text={entry.data.description} />
               </p>
             </div>
 

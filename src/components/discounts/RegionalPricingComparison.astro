@@ -102,7 +102,7 @@ function getVatBadge(
                       href={toolHref}
                       class="font-bold text-slate-900 hover:text-indigo-700 hover:underline"
                     >
-                      {row.toolName}
+                      <span translate="no" class="notranslate">{row.toolName}</span>
                     </a>
                     <a
                       href={toolHref}
@@ -113,7 +113,7 @@ function getVatBadge(
                   </div>
                 </td>
                 <td class="px-4 py-4 text-xs text-slate-700">
-                  <span class="font-medium">{row.planName}</span>
+                  <span translate="no" class="notranslate font-medium">{row.planName}</span>
                 </td>
                 {REGIONS.map((region) => {
                   const cell = row.cells[region];

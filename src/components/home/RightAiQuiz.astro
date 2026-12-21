@@ -263,6 +263,7 @@ const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
 </section>
 
 <script>
+  import { setNoTranslateText } from '../../lib/notranslateDom';
   type UseCase = 'writing' | 'coding' | 'research' | 'multimodal';
   type Budget = 'free' | 'under_20' | 'unlimited';
   type KoreanImportance = 'high' | 'medium' | 'low';
@@ -376,7 +377,8 @@ const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
       badge.textContent = isPrimary ? payload.badges.primary : payload.badges.secondary;
 
       const name = document.createElement('span');
-      name.className = 'text-sm font-bold text-slate-900';
+      name.className = 'notranslate text-sm font-bold text-slate-900';
+      name.setAttribute('translate', 'no');
       name.textContent = tool.name;
 
       titleGroup.appendChild(name);
@@ -395,7 +397,7 @@ const safeQuizPayload = JSON.stringify(quizPayload).replace(/</g, '\\u003c');
 
       const desc = document.createElement('p');
       desc.className = 'mt-2 text-xs leading-relaxed text-slate-600';
-      desc.textContent = payload.reasons.toolStrength[tool.slug];
+      setNoTranslateText(desc, payload.reasons.toolStrength[tool.slug] ?? '');
 
       const link = document.createElement('a');
       link.href = tool.detailUrl;

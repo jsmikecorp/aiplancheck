@@ -35,38 +35,38 @@ Mobile app stores apply their own price tiers and local currency rounding, so th
 
 | Plan | US web price | US App Store (iOS) price | Difference |
 | --- | --- | --- | --- |
-| Claude Pro (monthly) | $20 | $20.00 | Same |
-| Claude Pro (annual) | $200 billed up front | $214.99 | +$14.99 (about +7.5%) |
-| Claude Max (monthly) | $100 | $124.99 | +$24.99 (about +25%) |
-| Claude Ultra (monthly) | $200 | $249.99 | +$49.99 (about +25%) |
-| Google AI Plus (monthly) | $4.99 | $4.99 | Same |
-| Google AI Pro (monthly) | $19.99 | $19.99 | Same |
-| Google AI Ultra 20x (monthly) | $199.99 | $199.99 | Same |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (monthly) | $20 | $20.00 | Same |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (annual) | $200 billed up front | $214.99 | +$14.99 (about +7.5%) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Max</span> (monthly) | $100 | $124.99 | +$24.99 (about +25%) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Ultra</span> (monthly) | $200 | $249.99 | +$49.99 (about +25%) |
+| <span translate="no" class="notranslate">Google AI Plus</span> (monthly) | $4.99 | $4.99 | Same |
+| <span translate="no" class="notranslate">Google AI Pro</span> (monthly) | $19.99 | $19.99 | Same |
+| <span translate="no" class="notranslate">Google AI Ultra 20x</span> (monthly) | $199.99 | $199.99 | Same |
 
-Sources: [Claude pricing](https://claude.com/pricing), [Claude on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684), [Google AI plans (US)](https://one.google.com/about/google-ai-plans/), [Google Gemini on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729).
+Sources: [<span translate="no" class="notranslate">Claude</span> pricing](https://claude.com/pricing), [<span translate="no" class="notranslate">Claude</span> on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684), [Google AI plans (US)](https://one.google.com/about/google-ai-plans/), [Google <span translate="no" class="notranslate">Gemini</span> on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729).
 
-Claude's pricing page states that prices shown do not include applicable tax, so any sales tax is added at checkout. The App Store listing does not state tax treatment.
+<span translate="no" class="notranslate">Claude</span>'s pricing page states that prices shown do not include applicable tax, so any sales tax is added at checkout. The App Store listing does not state tax treatment.
 
 ### Verified Comparison: Korea App Store Prices (checked 2026-12-21)
 
 | Plan | Korea App Store (iOS) price | Korea web price |
 | --- | --- | --- |
-| ChatGPT Go (monthly) | ₩13,000 | Not recorded |
-| ChatGPT Plus (monthly) | ₩29,000 | Not recorded |
-| ChatGPT Pro 100 (monthly) | ₩159,000 | Not recorded |
-| ChatGPT Pro 200 (monthly) | ₩299,000 | Not recorded |
-| ChatGPT Pro 500 (monthly) | ₩790,000 | Not recorded |
-| Claude Pro (monthly) | ₩33,000 | Not recorded |
-| Claude Pro (annual) | ₩349,000 | Not recorded |
-| Claude Max (monthly) | ₩199,000 | Not recorded |
-| Claude Ultra (monthly) | ₩449,000 | Not recorded |
-| Google AI Plus (monthly) | ₩7,500 | ₩7,500 |
-| Google AI Pro (monthly) | ₩29,000 | ₩29,000 |
-| Google AI Ultra 20x (monthly) | ₩300,000 | ₩300,000 |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Go</span> (monthly) | ₩13,000 | Not recorded |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Plus</span> (monthly) | ₩29,000 | Not recorded |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 100 (monthly) | ₩159,000 | Not recorded |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 200 (monthly) | ₩299,000 | Not recorded |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> 500 (monthly) | ₩790,000 | Not recorded |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (monthly) | ₩33,000 | Not recorded |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> (annual) | ₩349,000 | Not recorded |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Max</span> (monthly) | ₩199,000 | Not recorded |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Ultra</span> (monthly) | ₩449,000 | Not recorded |
+| <span translate="no" class="notranslate">Google AI Plus</span> (monthly) | ₩7,500 | ₩7,500 |
+| <span translate="no" class="notranslate">Google AI Pro</span> (monthly) | ₩29,000 | ₩29,000 |
+| <span translate="no" class="notranslate">Google AI Ultra 20x</span> (monthly) | ₩300,000 | ₩300,000 |
 
-Sources: [ChatGPT on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069), [Claude on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684), [Google Gemini on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729), [Google AI plans (Korea)](https://one.google.com/intl/ko_kr/about/google-ai-plans/).
+Sources: [<span translate="no" class="notranslate">ChatGPT</span> on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069), [<span translate="no" class="notranslate">Claude</span> on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684), [Google <span translate="no" class="notranslate">Gemini</span> on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729), [Google AI plans (Korea)](https://one.google.com/intl/ko_kr/about/google-ai-plans/).
 
-For Google AI plans in Korea, the App Store price matched the official Korean web price on the check date. Korean web prices for ChatGPT and Claude were not confirmed in this check, so no web-vs-app gap is stated for them. ChatGPT's US web prices on the same date were Go $8, Plus $20, and Pro from $100 per month ([ChatGPT pricing](https://chatgpt.com/pricing)); these are USD list prices and are not converted here.
+For Google AI plans in Korea, the App Store price matched the official Korean web price on the check date. Korean web prices for <span translate="no" class="notranslate">ChatGPT</span> and <span translate="no" class="notranslate">Claude</span> were not confirmed in this check, so no web-vs-app gap is stated for them. <span translate="no" class="notranslate">ChatGPT</span>'s US web prices on the same date were <span translate="no" class="notranslate">Go</span> $8, <span translate="no" class="notranslate">Plus</span> $20, and <span translate="no" class="notranslate">Pro</span> from $100 per month ([<span translate="no" class="notranslate">ChatGPT</span> pricing](https://chatgpt.com/pricing)); these are USD list prices and are not converted here.
 
 **Google Play (Android):** Subscription prices were not displayed on the Google Play listings checked on 2026-12-21, so Android prices are not included.
 
@@ -90,11 +90,11 @@ Headline plan descriptions rarely capture every operational limit encountered du
 
 | Service | What the official page says | Where to check your own usage |
 | --- | --- | --- |
-| Claude Pro / Max / Ultra | Pro offers more usage than Free, resetting every 5 hours and every week. Max offers 5x Pro usage every 5 hours and every week. Ultra has no 5-hour limit and 10x Pro usage every week. How fast you reach a limit depends on the model, chat length, and file size. | [Claude pricing](https://claude.com/pricing) |
-| Google Gemini app | Compute-based limits factor in prompt complexity, features used, and chat length. The limit refreshes every 5 hours until the weekly limit is reached, and can be extended by purchasing AI credits. Plus = 2x, Pro = 4x non-AI plan limits; Ultra 5x = 5x and Ultra 20x = 20x Pro limits. | [Google AI plans](https://one.google.com/about/google-ai-plans/) |
-| ChatGPT Pro (100 / 200 / 500) | All three tiers include a weekly allowance shared by ChatGPT and Codex, with no 5-hour limit. The percentage shown does not map to a fixed number of messages. Support cannot reset usage limits. | [About ChatGPT Pro tiers](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers) |
+| <span translate="no" class="notranslate">Claude</span> <span translate="no" class="notranslate">Pro</span> / <span translate="no" class="notranslate">Max</span> / <span translate="no" class="notranslate">Ultra</span> | <span translate="no" class="notranslate">Pro</span> offers more usage than Free, resetting every 5 hours and every week. <span translate="no" class="notranslate">Max</span> offers 5x <span translate="no" class="notranslate">Pro</span> usage every 5 hours and every week. <span translate="no" class="notranslate">Ultra</span> has no 5-hour limit and 10x <span translate="no" class="notranslate">Pro</span> usage every week. How fast you reach a limit depends on the model, chat length, and file size. | [<span translate="no" class="notranslate">Claude</span> pricing](https://claude.com/pricing) |
+| Google <span translate="no" class="notranslate">Gemini</span> app | Compute-based limits factor in prompt complexity, features used, and chat length. The limit refreshes every 5 hours until the weekly limit is reached, and can be extended by purchasing AI credits. <span translate="no" class="notranslate">Plus</span> = 2x, <span translate="no" class="notranslate">Pro</span> = 4x non-AI plan limits; <span translate="no" class="notranslate">Ultra</span> 5x = 5x and <span translate="no" class="notranslate">Ultra</span> 20x = 20x <span translate="no" class="notranslate">Pro</span> limits. | [Google AI plans](https://one.google.com/about/google-ai-plans/) |
+| <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> (100 / 200 / 500) | All three tiers include a weekly allowance shared by <span translate="no" class="notranslate">ChatGPT</span> and Codex, with no 5-hour limit. The percentage shown does not map to a fixed number of messages. Support cannot reset usage limits. | [About <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> tiers](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers) |
 
-ChatGPT Plus is marked "Limits apply" on the pricing page, and the page does not publish a fixed message count, so none is listed here.
+<span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Plus</span> is marked "Limits apply" on the pricing page, and the page does not publish a fixed message count, so none is listed here.
 
 ## Checklist 3: VAT, Currency Conversion, and Terms Compliance
 
@@ -106,15 +106,15 @@ When comparing regional prices side by side, always separate **official local pr
 
 ## Sources Checked on 2026-12-21
 
-- [ChatGPT pricing](https://chatgpt.com/pricing)
-- [About ChatGPT Pro tiers (OpenAI Help)](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers)
-- [Claude pricing](https://claude.com/pricing)
+- [<span translate="no" class="notranslate">ChatGPT</span> pricing](https://chatgpt.com/pricing)
+- [About <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Pro</span> tiers (<span translate="no" class="notranslate">OpenAI</span> Help)](https://help.openai.com/ko-kr/articles/9793128-about-chatgpt-pro-tiers)
+- [<span translate="no" class="notranslate">Claude</span> pricing](https://claude.com/pricing)
 - [Google AI plans (US)](https://one.google.com/about/google-ai-plans/)
 - [Google AI plans (Korea)](https://one.google.com/intl/ko_kr/about/google-ai-plans/)
-- [ChatGPT on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069)
-- [Claude on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)
-- [Claude on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684)
-- [Google Gemini on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729)
-- [Google Gemini on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729)
+- [<span translate="no" class="notranslate">ChatGPT</span> on the Korea App Store](https://apps.apple.com/kr/app/chatgpt/id6448311069)
+- [<span translate="no" class="notranslate">Claude</span> on the US App Store](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)
+- [<span translate="no" class="notranslate">Claude</span> on the Korea App Store](https://apps.apple.com/kr/app/claude-by-anthropic/id6473753684)
+- [Google <span translate="no" class="notranslate">Gemini</span> on the US App Store](https://apps.apple.com/us/app/google-gemini/id6477489729)
+- [Google <span translate="no" class="notranslate">Gemini</span> on the Korea App Store](https://apps.apple.com/kr/app/google-gemini/id6477489729)
 
 Prices and limits can change at any time. Always confirm the final amount on the checkout or App Store confirmation screen before subscribing.

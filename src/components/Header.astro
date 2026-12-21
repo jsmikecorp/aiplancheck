@@ -40,7 +40,7 @@ const homeHref = getLocalizedPath('/', locale);
           <circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
         </svg>
       </span>
-      <span class="text-sm font-bold tracking-tight sm:text-base">{t.site.name}</span>
+      <span class="text-sm font-bold tracking-tight sm:text-base"><span translate="no" class="notranslate">{t.site.name}</span></span>
     </a>
 
     <div class="hidden items-center gap-6 md:flex">
@@ -59,7 +59,7 @@ const homeHref = getLocalizedPath('/', locale);
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
               ]}
             >
-              {t.nav[route.key]}
+              {route.key === 'agents' ? (<span translate="no" class="notranslate">AI Agents</span>) : t.nav[route.key]}
             </a>
           );
         })}
@@ -82,7 +82,7 @@ const homeHref = getLocalizedPath('/', locale);
               : 'text-slate-600 hover:text-slate-900',
           ]}
         >
-          {t.nav.enLabel}
+          <span translate="no" class="notranslate">{t.nav.enLabel}</span>
         </a>
         <a
           href={alternates.koPath}
@@ -95,7 +95,7 @@ const homeHref = getLocalizedPath('/', locale);
               : 'text-slate-600 hover:text-slate-900',
           ]}
         >
-          {t.nav.koLabel}
+          <span translate="no" class="notranslate">{t.nav.koLabel}</span>
         </a>
       </nav>
     </div>
@@ -116,7 +116,7 @@ const homeHref = getLocalizedPath('/', locale);
               : 'text-slate-600 hover:text-slate-900',
           ]}
         >
-          {t.nav.enLabel}
+          <span translate="no" class="notranslate">{t.nav.enLabel}</span>
         </a>
         <a
           href={alternates.koPath}
@@ -129,7 +129,7 @@ const homeHref = getLocalizedPath('/', locale);
               : 'text-slate-600 hover:text-slate-900',
           ]}
         >
-          {t.nav.koLabel}
+          <span translate="no" class="notranslate">{t.nav.koLabel}</span>
         </a>
       </nav>
 
@@ -191,7 +191,7 @@ const homeHref = getLocalizedPath('/', locale);
                 : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
             ]}
           >
-            {t.nav[route.key]}
+            {route.key === 'agents' ? (<span translate="no" class="notranslate">AI Agents</span>) : t.nav[route.key]}
           </a>
         );
       })}

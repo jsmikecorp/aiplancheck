@@ -503,7 +503,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     nav: {
       home: '홈',
       compare: '요금 비교',
-      agents: 'AI 에이전트',
+      agents: 'AI Agents',
       discounts: '할인 정보',
       guides: '가이드',
       changelog: '변경 이력',

@@ -38,6 +38,7 @@ const breadcrumbSchema = buildBreadcrumbListSchema(
 
 const tools = pageKey === 'affiliateDisclosure' ? getTools() : [];
 const otherLegalRoutes = FOOTER_ROUTES.filter((route) => route.key !== pageKey);
+import NoTranslateText from '../NoTranslateText.astro';
 ---
 
 <JsonLd schema={breadcrumbSchema} />
@@ -53,7 +54,7 @@ const otherLegalRoutes = FOOTER_ROUTES.filter((route) => route.key !== pageKey);
         </li>
         <li aria-hidden="true" class="text-slate-300">/</li>
         <li aria-current="page" class="font-semibold text-slate-900">
-          {content.heading}
+          <NoTranslateText text={content.heading} />
         </li>
       </ol>
     </nav>
@@ -63,10 +64,10 @@ const otherLegalRoutes = FOOTER_ROUTES.filter((route) => route.key !== pageKey);
         {content.eyebrow}
       </p>
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-        {content.heading}
+        <NoTranslateText text={content.heading} />
       </h1>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-        {content.lead}
+        <NoTranslateText text={content.lead} />
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600">
         <span class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium">
@@ -152,13 +153,13 @@ const otherLegalRoutes = FOOTER_ROUTES.filter((route) => route.key !== pageKey);
           <h2 class="text-xl font-bold tracking-tight text-slate-900">{section.heading}</h2>
           <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">
             {section.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
+              <p><NoTranslateText text={paragraph} /></p>
             ))}
           </div>
           {section.bullets && section.bullets.length > 0 && (
             <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
               {section.bullets.map((bullet) => (
-                <li>{bullet}</li>
+                <li><NoTranslateText text={bullet} /></li>
               ))}
             </ul>
           )}
@@ -192,7 +193,7 @@ const otherLegalRoutes = FOOTER_ROUTES.filter((route) => route.key !== pageKey);
                         href={getLocalizedPath(`/tools/${tool.slug}`, locale)}
                         class="hover:text-indigo-700 hover:underline"
                       >
-                        {tool.name}
+                        <span translate="no" class="notranslate">{tool.name}</span>
                       </a>
                     </td>
                     <td class="px-4 py-3">

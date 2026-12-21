@@ -13,6 +13,7 @@ export interface Props {
 const { locale } = Astro.props;
 const t = getCommonTranslations(locale);
 const homeHref = getLocalizedPath('/', locale);
+import NoTranslateText from './NoTranslateText.astro';
 ---
 
 <footer class="mt-16 border-t border-slate-200 bg-slate-50">
@@ -21,7 +22,7 @@ const homeHref = getLocalizedPath('/', locale);
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
         <div class="max-w-md space-y-2">
           <a href={homeHref} class="text-base font-bold tracking-tight text-slate-900">
-            {t.site.name}
+            <span translate="no" class="notranslate">{t.site.name}</span>
           </a>
           <p class="text-sm leading-relaxed text-slate-600">{t.site.tagline}</p>
         </div>
@@ -47,7 +48,7 @@ const homeHref = getLocalizedPath('/', locale);
       </div>
 
       <div class="flex flex-col justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
-        <p>{t.footer.copyright}</p>
+        <p><NoTranslateText text={t.footer.copyright} /></p>
       </div>
     </div>
   </div>
