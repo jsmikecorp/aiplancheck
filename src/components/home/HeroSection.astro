@@ -13,6 +13,7 @@ const { locale } = Astro.props;
 const t = getCommonTranslations(locale);
 const compareHref = getLocalizedPath('/compare', locale);
 const discountsHref = getLocalizedPath('/discounts', locale);
+const agentsHref = getLocalizedPath('/agents', locale);
 ---
 
 <section
@@ -52,6 +53,14 @@ const discountsHref = getLocalizedPath('/discounts', locale);
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
         </svg>
+      </a>
+
+      <a
+        href={agentsHref}
+        class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-400/40 bg-indigo-500/20 px-5 py-3 text-sm font-semibold text-indigo-100 transition-colors hover:bg-indigo-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+      >
+        <span translate="no" class="notranslate">AI Agents</span>
+        <span>{locale === 'ko' ? '5종 비교' : 'Compare 5'}</span>
       </a>
 
       <a

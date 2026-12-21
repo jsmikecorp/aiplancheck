@@ -1,9 +1,11 @@
 ---
 import type { Locale } from '../../i18n/common';
 import { loadAllData } from '../../lib/data';
+import AgentsHighlight from './AgentsHighlight.astro';
 import ComparisonSummaryTable from './ComparisonSummaryTable.astro';
 import DiscountHighlights from './DiscountHighlights.astro';
 import HeroSection from './HeroSection.astro';
+import HomeFaqSection from './HomeFaqSection.astro';
 import RightAiQuiz from './RightAiQuiz.astro';
 
 export interface Props {
@@ -24,6 +26,7 @@ const referenceDate = new Date().toISOString().slice(0, 10);
     fx={fx}
     referenceDate={referenceDate}
   />
+  <AgentsHighlight locale={locale} />
   <RightAiQuiz locale={locale} tools={tools} />
   <DiscountHighlights
     locale={locale}
@@ -31,4 +34,5 @@ const referenceDate = new Date().toISOString().slice(0, 10);
     tools={tools}
     referenceDate={referenceDate}
   />
+  <HomeFaqSection locale={locale} />
 </div>

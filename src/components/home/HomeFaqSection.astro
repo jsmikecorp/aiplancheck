@@ -1,0 +1,115 @@
+---
+import { getLocalizedPath, type Locale } from '../../i18n/common';
+import NoTranslateText from '../NoTranslateText.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isKo = locale === 'ko';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+const faqs: FaqItem[] = isKo
+  ? [
+      {
+        q: 'ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 중 어떤 요금제가 가장 저렴한가요?',
+        a: '미국 웹 정가 기준 진입 유료 플랜은 Google AI Plus($4.99/월), Grok Plus($8/월), Microsoft 365 Personal($9.99/월), Midjourney Basic($10/월), ChatGPT Plus·Claude Pro·Perplexity Pro($20/월) 순입니다. 한국 원화 결제(부가세 포함)와 연간 결제·학생·통신사 할인을 반영한 실결제 가격은 비교표와 할인 페이지에서 확인할 수 있습니다.',
+      },
+      {
+        q: '한국 결제 시 부가세(VAT)가 포함된 가격인가요?',
+        a: '국내 공식 원화(KRW) 요금제(예: Microsoft 365 Personal ₩12,500, Google AI Pro 등)는 부가세 10% 포함 기준으로 표기하며, 미국 달러(USD) 웹 결제 요금제는 결제 단계에서 지역 세금·부가세가 별도 부과될 수 있음을 각 항목에 명확히 구분해 표시합니다.',
+      },
+      {
+        q: 'Midjourney는 무료 체험이나 무료 등급이 있나요?',
+        a: '아니요. Midjourney는 현재 웹·Discord 무료 등급을 제공하지 않으며, 이미지·비디오 생성을 이용하려면 유료 플랜(Basic $10/월 이상, 세금 별도) 구독이 필요합니다.',
+      },
+      {
+        q: 'AI Agents(Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini, Claude Cowork)는 별도 구독이 필요한가요?',
+        a: 'Tasks in Gemini(구 Gemini Spark)는 만 18세 이상 개인 Google 계정에 무료로 제공되며, ChatGPT Dots는 Plus($20/월) 이상, Claude Cowork는 Pro($20/월) 이상, Grok Bot은 Premium($30/월) 이상(Plus $8 미포함)에 포함됩니다. Meta Muse는 무료 등급과 Power($20/월)·Maximum($100/월) 플랜으로 운영됩니다.',
+      },
+      {
+        q: '학생 할인이나 한국 통신사 제휴 혜택은 어디서 확인하나요?',
+        a: '할인 페이지(/ko/discounts/)에서 대학생 프로모션, 한국 통신사 제휴, 연간 결제 할인 등 1차 공식 출처로 검증된 혜택과 만료일을 한 번에 확인할 수 있습니다.',
+      },
+    ]
+  : [
+      {
+        q: 'Which paid plan has the lowest entry price among the 7 major AI services?',
+        a: 'Based on official US web pricing, entry paid tiers start with Google AI Plus ($4.99/mo), Grok Plus ($8/mo), Microsoft 365 Personal ($9.99/mo), Midjourney Basic ($10/mo), and ChatGPT Plus, Claude Pro, and Perplexity Pro ($20/mo). Use the Compare page to see local currency pricing, VAT status, and verified discounts.',
+      },
+      {
+        q: 'Are VAT and regional taxes included in the listed prices?',
+        a: 'Every plan explicitly labels whether the official price is VAT-inclusive (such as official KRW and EU local tiers) or tax-exclusive (most US USD web plans where state sales tax or VAT is added at checkout).',
+      },
+      {
+        q: 'Does Midjourney offer a free tier?',
+        a: 'No. Midjourney is paid-only with no general free web or Discord tier. Subscriptions start at the Basic plan ($10/mo billed monthly, or 20% off with annual billing, excluding tax).',
+      },
+      {
+        q: 'Do AI Agents require separate subscriptions?',
+        a: 'Tasks in Gemini (formerly Gemini Spark) is free for eligible personal Google accounts. ChatGPT Dots is bundled with ChatGPT Plus ($20/mo) and above, Claude Cowork is integrated into Claude Pro ($20/mo) and above, and Grok Bot requires Premium ($30/mo) or higher (not included in Plus $8). Meta Muse offers Free, Power ($20/mo), and Maximum ($100/mo) tiers.',
+      },
+      {
+        q: 'How often are AI prices and discounts verified on aiplancheck?',
+        a: 'Official pricing, usage limits, and active student or carrier promotions are verified against primary vendor documentation and updated regularly with explicit verification dates.',
+      },
+    ];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const guidesHref = getLocalizedPath('/guides', locale);
+const discountsHref = getLocalizedPath('/discounts', locale);
+---
+
+<section aria-labelledby="home-faq-heading" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="space-y-1.5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+        {isKo ? '자주 묻는 질문 (FAQ)' : 'Frequently Asked Questions'}
+      </p>
+      <h2 id="home-faq-heading" class="text-2xl font-bold tracking-tight text-slate-900">
+        {isKo ? 'AI 구독 요금제·할인 핵심 Q&A' : 'Key Questions on AI Plans, VAT & Agents'}
+      </h2>
+    </div>
+    <div class="flex flex-wrap gap-3 text-sm font-semibold">
+      <a href={guidesHref} class="text-indigo-600 hover:text-indigo-500 hover:underline">
+        {isKo ? '구독 가이드 보기 →' : 'Read Buying Guides →'}
+      </a>
+      <a href={discountsHref} class="text-indigo-600 hover:text-indigo-500 hover:underline">
+        {isKo ? '전체 할인 확인 →' : 'All Verified Discounts →'}
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-6 divide-y divide-slate-200">
+    {faqs.map((item) => (
+      <details class="group py-4 first:pt-0 last:pb-0">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 sm:text-base">
+          <span><NoTranslateText text={item.q} /></span>
+          <span class="shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+        </summary>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+          <NoTranslateText text={item.a} />
+        </p>
+      </details>
+    ))}
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</section>
