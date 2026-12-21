@@ -7,6 +7,9 @@ export const GET: APIRoute = ({ site }) => {
     '# Allow all search engine crawlers',
     'User-agent: *',
     'Allow: /',
+
+    'User-agent: Yeti',
+    'Allow: /',
     '',
     `Sitemap: ${sitemapUrl}`,
     '',

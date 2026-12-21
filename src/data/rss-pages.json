@@ -1,0 +1,242 @@
+[
+  {
+    "path": "/ko/",
+    "title": "AI 요금제 비교 — 내 용도·국가·자격에 맞는 최적 AI와 최저 실부담 조합",
+    "description": "ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney의 공식 현지 가격, 환율 계산 가격, 부가세, 숨은 한도, 검증된 할인 혜택을 한눈에 비교합니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/about/",
+    "title": "소개 및 검증 방법론 — aiplancheck",
+    "description": "aiplancheck의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/affiliate-disclosure/",
+    "title": "제휴 및 경제적 이해관계 고지 — aiplancheck",
+    "description": "미국 FTC 및 대한민국 공정거래위원회 기준 경제적 이해관계 고지, 빅3 무제휴 투명성 안내 및 편집 독립성 원칙입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/agents/",
+    "title": "AI 에이전트 요금·기능 비교: Meta Muse · ChatGPT Dots · Grok Bot · Tasks in Gemini · Claude Cowork — aiplancheck",
+    "description": "Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 주요 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다. (AI 에이전트 요금제·제미나이·클로드·그록 비교)",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/changelog/",
+    "title": "업데이트 로그 및 검증 이력 — aiplancheck",
+    "description": "AI 도구별 변경 이력(change_log), 최종 검증일(last_verified), 할인 데이터 검증 기록을 날짜 역순으로 통합 제공합니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/compare/",
+    "title": "10축 AI 요금제 상세 비교 · 실부담 계산기 — aiplancheck",
+    "description": "ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney를 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/contact/",
+    "title": "문의하기 및 오류·할인 제보 — aiplancheck",
+    "description": "요금·부가세·숨은 한도 오류 제보, 신규 공식 할인 제보 및 일반 문의를 위한 안내 페이지입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/discounts/",
+    "title": "검증된 AI 할인 허브 · 한국 통신사/카드 혜택 · 국가별 정가 비교 — aiplancheck",
+    "description": "학생(SheerID·대학·GitHub 학생팩), 교직원·연구자, 비영리, 스타트업 API 크레딧, SKT T우주·KT 콘텐츠페이·LG U+ 유독·AI 할인카드, 지역 특화 할인을 한곳에서 확인하세요. VPN 우회 결제를 유도하지 않습니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/guides/",
+    "title": "AI 요금제 검증 가이드 — aiplancheck",
+    "description": "추측성 수치 없이 AI 숨은 사용량 한도, 웹 vs 앱스토어 결제 수수료, 부가세 처리, 공식 할인 자격을 점검하는 실무 체크리스트입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/guides/check-hidden-ai-usage-limits-web-vs-app-store/",
+    "title": "AI 숨은 사용량 한도와 웹 vs 앱스토어 결제 수수료 확인 체크리스트 — aiplancheck",
+    "description": "2026-12-21 공식 웹 요금제 페이지와 Apple App Store 표기를 직접 확인해 ChatGPT·Claude·Google Gemini의 미국·한국 웹 가격과 iOS 인앱 가격을 비교하고, 롤링 사용량 한도·부가세·영수증 점검 방법을 정리한 실무 가이드입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/guides/google-ai-student-free-offer-deadline-2026/",
+    "title": "Google AI 학생 1년 무료 혜택, 2026년 12월 31일 마감 전 체크리스트 — aiplancheck",
+    "description": "Google의 대학생 대상 12개월 무료 혜택(미국 Google AI Pro, 한국·EU·일본 등 Google AI Plus)의 대상·조건, 2026년 12월 31일 마감 전 확인할 항목, 무료 기간 종료 후 자동 결제 금액과 해지 점검 방법을 공식 자료 기준으로 정리했습니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/privacy/",
+    "title": "개인정보 처리방침 — aiplancheck",
+    "description": "정적 사이트 환경에서의 개인정보 처리, 쿠키, Google AdSense 광고 쿠키 및 EU/EEA/UK 방문자용 Google 인증 CMP 동의 관리 안내입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/terms/",
+    "title": "이용약관 및 면책 조항 — aiplancheck",
+    "description": "정보 제공 목적 안내, 가격·한도 변동 면책 조항, 타 국가 VPN 우회 결제 비권장 및 이용약관 위반 리스크에 대한 중립 고지입니다.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/chatgpt/",
+    "title": "ChatGPT 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "ChatGPT의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/claude/",
+    "title": "Claude 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Claude의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/gemini/",
+    "title": "Gemini 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Gemini의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/grok/",
+    "title": "Grok 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Grok의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/microsoft-copilot/",
+    "title": "Microsoft Copilot 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Microsoft Copilot의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/midjourney/",
+    "title": "Midjourney 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Midjourney의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/ko/tools/perplexity/",
+    "title": "Perplexity 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 — aiplancheck",
+    "description": "Perplexity의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/",
+    "title": "aiplancheck — Find the Best AI Plan & Lowest Net Cost",
+    "description": "Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/about/",
+    "title": "About & Verification Methodology — aiplancheck",
+    "description": "Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for aiplancheck.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/affiliate-disclosure/",
+    "title": "Affiliate Disclosure — aiplancheck",
+    "description": "US FTC and South Korea KFTC economic-relationship disclosure, editorial independence policy, and current non-affiliate transparency status for listed AI tools.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/agents/",
+    "title": "AI Agent Subscription Comparison: Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini & Claude Cowork — aiplancheck",
+    "description": "Compare 5 major AI agents—Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini (formerly Gemini Spark), and Claude Cowork—by included plan, entry price, quota structure, execution environment, and Korea availability.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/changelog/",
+    "title": "Verification & Pricing Changelog — aiplancheck",
+    "description": "Reverse-chronological timeline of AI tool change logs, last-verified source checks, and discount verification updates.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/compare/",
+    "title": "10-Axis AI Plan Comparison & Effective Cost Calculator — aiplancheck",
+    "description": "Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/contact/",
+    "title": "Contact & Error Reports — aiplancheck",
+    "description": "Report pricing or hidden-limit inaccuracies, submit verified official AI discounts, or send general inquiries to aiplancheck.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/discounts/",
+    "title": "Verified AI Discounts, KR Perks & Regional Pricing — aiplancheck",
+    "description": "Browse active verified discounts for ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across student, educator, nonprofit, startup, Korean telecom/card, and regional tiers. No VPN bypasses promoted.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/guides/",
+    "title": "AI Pricing & Verification Guides — aiplancheck",
+    "description": "Practical verification checklists for checking hidden AI usage limits, web vs. mobile app store fees, VAT rules, and verified discounts without guessed numbers.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/guides/check-hidden-ai-usage-limits-web-vs-app-store/",
+    "title": "How to Check Hidden AI Usage Limits & Web vs App Store Fees — aiplancheck",
+    "description": "A first-party price check (2026-12-21) comparing official web prices with Apple App Store prices for ChatGPT, Claude, and Google Gemini in the US and Korea, plus a checklist for rolling usage limits, VAT handling, and receipts.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/guides/google-ai-student-free-offer-deadline-2026/",
+    "title": "Google AI Student Free Offer: Checklist Before the December 31, 2026 Deadline — aiplancheck",
+    "description": "What eligible college students get from Google's 12-month free Google AI offer (AI Pro in the US, AI Plus in Korea, the EU, Japan and other markets), what to check before redeeming by December 31, 2026, and what happens when the free year ends.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/privacy/",
+    "title": "Privacy Policy — aiplancheck",
+    "description": "How aiplancheck handles static-site data, cookies, Google AdSense advertising readiness, and EU/EEA/UK CMP consent management.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/terms/",
+    "title": "Terms of Service — aiplancheck",
+    "description": "Informational-only terms, pricing volatility disclaimer, and neutral notice regarding VPN regional billing risks and external Terms of Service.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/chatgpt/",
+    "title": "ChatGPT Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for ChatGPT.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/claude/",
+    "title": "Claude Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Claude.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/gemini/",
+    "title": "Gemini Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Gemini.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/grok/",
+    "title": "Grok Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Grok.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/microsoft-copilot/",
+    "title": "Microsoft Copilot Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Microsoft Copilot.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/midjourney/",
+    "title": "Midjourney Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Midjourney.",
+    "date": "2026-12-21"
+  },
+  {
+    "path": "/tools/perplexity/",
+    "title": "Perplexity Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Perplexity.",
+    "date": "2026-12-21"
+  }
+]
