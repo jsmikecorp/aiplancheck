@@ -142,7 +142,7 @@ describe('discountHelpers', () => {
     expect(byExp.map((d) => d.id)).toEqual(['cl-soon', 'c-soon', 'c-late', 'c-perm', 'g-perm']);
 
     const byTool = sortDiscountsByMode(items, 'by_tool');
-    expect(byTool.map((d) => d.id)).toEqual(['c-soon', 'c-late', 'c-perm', 'cl-soon', 'g-perm']);
+    expect(byTool.map((d) => d.id)).toEqual(['c-soon', 'c-late', 'c-perm', 'g-perm', 'cl-soon']);
   });
 
   it('evaluates runtime expiration strictly and inclusively on expiry day', () => {

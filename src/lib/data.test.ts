@@ -16,7 +16,7 @@ describe('SSOT Zod schema validation and fail-fast loader', () => {
   it('loads and validates the SSOT JSON files structurally (resilient to daily FX/sheet sync)', () => {
     const data = loadAllData();
     const toolSlugs = data.tools.map((tool) => tool.slug);
-    for (const coreSlug of ['chatgpt', 'claude', 'gemini', 'perplexity', 'grok']) {
+    for (const coreSlug of ['chatgpt', 'gemini', 'claude', 'perplexity', 'microsoft-copilot', 'grok', 'midjourney']) {
       expect(toolSlugs).toContain(coreSlug);
     }
     expect(data.tools.every((tool) => tool.plans.length >= 1)).toBe(true);

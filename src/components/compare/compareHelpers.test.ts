@@ -158,15 +158,17 @@ describe('compareHelpers', () => {
     expect(() => assertValidIsoDate(iso, 'today')).not.toThrow();
   });
 
-  it('orders core 5 tools canonically and groups verified plans cleanly', () => {
+  it('orders core 7 tools canonically and groups verified plans cleanly', () => {
     const { tools } = loadAllData();
     const ordered = orderCoreTools(tools);
-    expect(ordered.slice(0, 5).map((tool) => tool.slug)).toEqual([
+    expect(ordered.slice(0, 7).map((tool) => tool.slug)).toEqual([
       'chatgpt',
-      'claude',
       'gemini',
+      'claude',
       'perplexity',
+      'microsoft-copilot',
       'grok',
+      'midjourney',
     ]);
 
     const chatgptTiers = groupToolPlanTiers(ordered[0]);
@@ -180,7 +182,7 @@ describe('compareHelpers', () => {
     ]);
     expect(chatgptTiers.every((tier) => !tier.isPendingPlaceholder)).toBe(true);
 
-    const claudeTiers = groupToolPlanTiers(ordered[1]);
+    const claudeTiers = groupToolPlanTiers(ordered[2]);
     const claudeProTier = claudeTiers.find((tier) => tier.label === 'Pro');
     expect(claudeProTier).toBeDefined();
     expect(resolvePlanIdForCycle(claudeProTier!, 'monthly')).toBe('claude-pro-monthly');
@@ -191,7 +193,7 @@ describe('compareHelpers', () => {
     const { tools, discounts, fx } = loadAllData();
     const ordered = orderCoreTools(tools);
     const chatgpt = ordered[0];
-    const gemini = ordered[2];
+    const gemini = ordered[1];
 
     const chatgptPlus = groupToolPlanTiers(chatgpt).find((tier) => tier.label === 'Plus');
     expect(chatgptPlus).toBeDefined();

@@ -1,0 +1,17 @@
+---
+import AgentsPage from '../../components/agents/AgentsPage.astro';
+import { getAgentsTranslations } from '../../i18n/agents';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const t = getAgentsTranslations('ko');
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale="ko"
+  enPath="/agents"
+  koPath="/ko/agents"
+>
+  <AgentsPage locale="ko" />
+</BaseLayout>
