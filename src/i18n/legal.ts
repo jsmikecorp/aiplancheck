@@ -492,7 +492,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'big-three',
             heading: '2. 빅3 등 주요 서비스 무제휴 투명성 안내',
             paragraphs: [
-              '현재 데이터베이스에 등록된 주요 범용 AI(빅3 포함 핵심 5종)는 모두 제휴 링크가 없는 무제휴(traffic_only, affiliate_url: null) 상태로 운영됩니다.',
+              '현재 데이터베이스에 등록된 주요 범용 AI(빅3 포함 주요 7종)는 모두 제휴 링크가 없는 무제휴(traffic_only, affiliate_url: null) 상태로 운영됩니다.',
               '해당 서비스의 이동 버튼은 중립적인 정보 제공을 위해 각 사업자의 공식 가격·서비스 페이지로 직접 연결됩니다.',
             ],
           },

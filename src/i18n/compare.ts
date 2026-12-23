@@ -554,9 +554,9 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   },
   ko: {
     meta: {
-      title: '10축 AI 요금제 상세 비교 · 실부담 계산기 — aiplancheck',
+      title: 'AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AIPlanCheck',
       description:
-        'ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney를 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
+        'AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
     },
     breadcrumb: {
       home: '홈',
@@ -565,7 +565,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
     },
     hero: {
       eyebrow: '상세 매트릭스 & 실부담 계산기',
-      heading: '10개 축 상세 비교 및 인터랙티브 실부담 계산기',
+      heading: 'AI 요금 비교 · AI 가격 비교표와 실부담 계산기',
       subheading:
         '미국·한국·유럽·일본의 공식 현지 가격과 환율 환산 추정가, 부가세 포함 여부, 웹 vs 앱스토어 격차, 숨은 한도와 검증된 할인 혜택을 한 화면에서 확인하세요.',
       jumpCalculator: '실부담 계산기 열기',
@@ -691,7 +691,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
       tabs: {
         all: {
           label: '전체',
-          note: '핵심 5종 AI의 10개 비교 축을 강조 표시 없이 균형 있게 표시합니다.',
+          note: '주요 7종 AI의 10개 비교 축을 강조 표시 없이 균형 있게 표시합니다.',
         },
         writing: {
           label: '글쓰기·기획',

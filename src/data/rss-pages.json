@@ -1,9 +1,9 @@
 [
   {
     "path": "/ko/",
-    "title": "AI 요금제 비교 — 내 용도·국가·자격에 맞는 최적 AI와 최저 실부담 조합",
-    "description": "ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney의 공식 현지 가격, 환율 계산 가격, 부가세, 숨은 한도, 검증된 할인 혜택을 한눈에 비교합니다.",
-    "date": "2026-12-21"
+    "title": "AI 요금 비교·AI 가격 비교·AI 할인 정보 (2026) | AIPlanCheck",
+    "description": "AI 요금 비교·AI 가격 비교·AI 할인 정보를 한곳에서 확인하세요. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 등 주요 AI 구독 7종의 웹·iOS·Android 정가(부가세 포함/별도)와 AI Agents 5종 요금제를 공식 출처 기준으로 비교합니다.",
+    "date": "2026-12-23"
   },
   {
     "path": "/ko/about/",
@@ -19,9 +19,9 @@
   },
   {
     "path": "/ko/agents/",
-    "title": "AI 에이전트 요금·기능 비교: Meta Muse · ChatGPT Dots · Grok Bot · Tasks in Gemini · Claude Cowork — aiplancheck",
-    "description": "Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 주요 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다. (AI 에이전트 요금제·제미나이·클로드·그록 비교)",
-    "date": "2026-12-21"
+    "title": "AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AIPlanCheck",
+    "description": "AI 에이전트 가격 비교입니다. Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다.",
+    "date": "2026-12-23"
   },
   {
     "path": "/ko/changelog/",
@@ -31,9 +31,9 @@
   },
   {
     "path": "/ko/compare/",
-    "title": "10축 AI 요금제 상세 비교 · 실부담 계산기 — aiplancheck",
-    "description": "ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney를 가격·결제, 무료/숨은 한도, 모델 접근성, 컨텍스트, 프라이버시, 해지·환불, 한국어·HWP·법인카드, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.",
-    "date": "2026-12-21"
+    "title": "AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AIPlanCheck",
+    "description": "AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.",
+    "date": "2026-12-23"
   },
   {
     "path": "/ko/contact/",
@@ -43,15 +43,15 @@
   },
   {
     "path": "/ko/discounts/",
-    "title": "검증된 AI 할인 허브 · 한국 통신사/카드 혜택 · 국가별 정가 비교 — aiplancheck",
-    "description": "학생(SheerID·대학·GitHub 학생팩), 교직원·연구자, 비영리, 스타트업 API 크레딧, SKT T우주·KT 콘텐츠페이·LG U+ 유독·AI 할인카드, 지역 특화 할인을 한곳에서 확인하세요. VPN 우회 결제를 유도하지 않습니다.",
-    "date": "2026-12-21"
+    "title": "AI 할인 정보 · 학생 무료·통신사 제휴 혜택 모음 | AIPlanCheck",
+    "description": "AI 할인 정보를 한곳에 모았습니다. AI 학생 할인·학생 무료 혜택, SKT·KT·LG U+ AI 통신사 제휴 할인, AI 할인카드, 국가별 정가를 1차 공식 출처로 검증해 만료일과 함께 정리합니다. VPN 우회 결제는 권장하지 않습니다.",
+    "date": "2026-12-23"
   },
   {
     "path": "/ko/guides/",
-    "title": "AI 요금제 검증 가이드 — aiplancheck",
-    "description": "추측성 수치 없이 AI 숨은 사용량 한도, 웹 vs 앱스토어 결제 수수료, 부가세 처리, 공식 할인 자격을 점검하는 실무 체크리스트입니다.",
-    "date": "2026-12-21"
+    "title": "AI 요금 비교·할인·결제 가이드 | AIPlanCheck",
+    "description": "AI 요금 비교, AI 할인 정보, 웹 vs 앱스토어 결제 차이를 공식 출처로 점검하는 가이드 모음입니다. 숨은 사용량 한도, 부가세 처리, AI 학생 할인 자격 체크리스트를 제공합니다.",
+    "date": "2026-12-23"
   },
   {
     "path": "/ko/guides/check-hidden-ai-usage-limits-web-vs-app-store/",

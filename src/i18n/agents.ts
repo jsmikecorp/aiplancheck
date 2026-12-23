@@ -123,9 +123,9 @@ const AGENTS_DICTIONARY: Record<Locale, AgentsTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 에이전트 요금·기능 비교: Meta Muse · ChatGPT Dots · Grok Bot · Tasks in Gemini · Claude Cowork — aiplancheck',
+      title: 'AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AIPlanCheck',
       description:
-        'Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 주요 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다. (AI 에이전트 요금제·제미나이·클로드·그록 비교)',
+        'AI 에이전트 가격 비교입니다. Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다.',
     },
     breadcrumb: {
       home: '홈',
@@ -134,7 +134,7 @@ const AGENTS_DICTIONARY: Record<Locale, AgentsTranslations> = {
     },
     hero: {
       eyebrow: '2026 AI 에이전트 비교',
-      heading: '주요 AI 에이전트 5종 요금·실행 환경·한도 한눈에 비교',
+      heading: 'AI 에이전트 가격 비교 · 주요 5종 요금제·한국 지원 여부',
       subheading:
         '일반 챗봇을 넘어 백그라운드·로컬 작업을 수행하는 Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork의 포함 플랜, 시작 가격, 사용 한도 구조, 한국 지원 여부를 1차 공식 자료로 정리했습니다.',
       lastVerifiedPrefix: '공식 출처 검증일',

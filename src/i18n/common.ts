@@ -356,7 +356,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
         ],
       },
       comparison: {
-        eyebrow: 'Core 5 Overview',
+        eyebrow: 'Core 7 Overview',
         heading: 'Quick AI Comparison Table',
         subheading:
           'Filter core AI assistants by category, free-tier availability, price range, and billing region. Every unverified value stays transparently marked as Pending.',
@@ -571,15 +571,15 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI 요금제 비교 — 내 용도·국가·자격에 맞는 최적 AI와 최저 실부담 조합',
+        title: 'AI 요금 비교·AI 가격 비교·AI 할인 정보 (2026) | AIPlanCheck',
         description:
-          'ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney의 공식 현지 가격, 환율 계산 가격, 부가세, 숨은 한도, 검증된 할인 혜택을 한눈에 비교합니다.',
+          'AI 요금 비교·AI 가격 비교·AI 할인 정보를 한곳에서 확인하세요. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 등 주요 AI 구독 7종의 웹·iOS·Android 정가(부가세 포함/별도)와 AI Agents 5종 요금제를 공식 출처 기준으로 비교합니다.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',
-        headline: '내 용도·국가·자격에 맞는 최적 AI와 최저 실부담 조합을 찾아보세요.',
+        headline: 'AI 요금 비교·AI 가격 비교로 나에게 맞는 최저 실부담 조합을 찾아보세요.',
         subheadline:
-          '미국·한국·유럽·일본의 공식 현지 가격과 환율 추정가, 부가세 포함 여부, 숨은 한도와 검증된 할인 혜택을 추측 없이 투명하게 비교합니다.',
+          '주요 AI 구독 7종의 공식 현지 가격과 환율 추정가, 부가세 포함 여부, 숨은 한도와 AI 할인 정보(학생·통신사 제휴)를 미국·한국·유럽·일본 기준으로 추측 없이 투명하게 비교합니다.',
         ctaCompare: '상세 비교하기',
         ctaDiscounts: '할인 혜택 보기',
         trustPoints: [
@@ -589,10 +589,10 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
         ],
       },
       comparison: {
-        eyebrow: '핵심 5종 요약',
+        eyebrow: '주요 7종 요약',
         heading: 'AI 요금제 요약 비교표',
         subheading:
-          '용도, 무료 플랜 여부, 가격대, 국가 기준으로 핵심 5종 AI를 필터링하세요. 아직 검증되지 않은 항목은 깨지지 않게 검증 예정 배지로 표시됩니다.',
+          '용도, 무료 플랜 여부, 가격대, 국가 기준으로 주요 7종 AI를 필터링하세요. 아직 검증되지 않은 항목은 깨지지 않게 검증 예정 배지로 표시됩니다.',
         filterLabels: {
           country: '국가',
           category: '용도',
@@ -639,7 +639,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
         eyebrow: '3문항 맞춤 추천',
         heading: '나에게 맞는 AI 찾기',
         subheading:
-          '주 용도·예산·한국어 및 로컬 기능 중요도를 고르면 핵심 5종 중 비교해 볼 추천 조합 1~2개를 바로 제안합니다.',
+          '주 용도·예산·한국어 및 로컬 기능 중요도를 고르면 주요 7종 중 비교해 볼 추천 조합 1~2개를 바로 제안합니다.',
         questions: {
           useCase: '1. 주 용도',
           budget: '2. 월 예산 범위',
