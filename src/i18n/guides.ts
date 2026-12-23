@@ -117,9 +117,9 @@ const GUIDES_DICTIONARY: Record<Locale, GuidesTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 요금제 검증 가이드 — aiplancheck',
+      title: 'AI 요금 비교·할인·결제 가이드 | AIPlanCheck',
       description:
-        '추측성 수치 없이 AI 숨은 사용량 한도, 웹 vs 앱스토어 결제 수수료, 부가세 처리, 공식 할인 자격을 점검하는 실무 체크리스트입니다.',
+        'AI 요금 비교, AI 할인 정보, 웹 vs 앱스토어 결제 차이를 공식 출처로 점검하는 가이드 모음입니다. 숨은 사용량 한도, 부가세 처리, AI 학생 할인 자격 체크리스트를 제공합니다.',
       detailTitleTemplate: (guideTitle) => `${guideTitle} — aiplancheck`,
     },
     breadcrumb: {
@@ -129,7 +129,7 @@ const GUIDES_DICTIONARY: Record<Locale, GuidesTranslations> = {
     },
     hero: {
       eyebrow: '검증 가이드',
-      heading: 'AI 요금제 · 숨은 한도 실무 가이드',
+      heading: 'AI 요금 비교·할인·결제 가이드',
       subheading:
         '1차 공식 출처 검증 기준의 실무 체크리스트를 제공합니다. 아직 직접 확인하지 못한 실결제 스크린샷과 수치는 추측하지 않고 TBD 상태로 투명하게 표기합니다.',
       trustNote:

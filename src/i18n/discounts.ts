@@ -314,9 +314,9 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
   },
   ko: {
     meta: {
-      title: '검증된 AI 할인 허브 · 한국 통신사/카드 혜택 · 국가별 정가 비교 — aiplancheck',
+      title: 'AI 할인 정보 · 학생 무료·통신사 제휴 혜택 모음 | AIPlanCheck',
       description:
-        '학생(SheerID·대학·GitHub 학생팩), 교직원·연구자, 비영리, 스타트업 API 크레딧, SKT T우주·KT 콘텐츠페이·LG U+ 유독·AI 할인카드, 지역 특화 할인을 한곳에서 확인하세요. VPN 우회 결제를 유도하지 않습니다.',
+        'AI 할인 정보를 한곳에 모았습니다. AI 학생 할인·학생 무료 혜택, SKT·KT·LG U+ AI 통신사 제휴 할인, AI 할인카드, 국가별 정가를 1차 공식 출처로 검증해 만료일과 함께 정리합니다. VPN 우회 결제는 권장하지 않습니다.',
     },
     breadcrumb: {
       home: '홈',
@@ -325,7 +325,7 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
     },
     hero: {
       eyebrow: '검증된 할인 혜택 허브',
-      heading: 'AI 구독 할인 · 한국 특화 제휴 · 국가별 공식 가격 비교',
+      heading: 'AI 할인 정보 · 학생 무료·통신사 제휴 혜택 모음',
       subheading:
         '자격 계층별 공식 할인을 필터링하고, 국내 통신사·AI 할인카드 혜택을 별도 섹션으로 확인하며, 미국·한국·유럽·일본의 공식 정가와 VAT 포함 여부를 투명하게 비교하세요.',
       jumpDirectory: '할인 목록 보기',

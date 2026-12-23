@@ -34,6 +34,13 @@ const cmpSlotComment =
     <meta name="description" content={description} />
     <meta name="naver-site-verification" content="0b73671abca49436b144fc058b0849ca68574293" />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AIPlanCheck" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
     <link rel="alternate" type="application/rss+xml" title="aiplancheck RSS" href="/rss.xml" />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ko" href={koUrl} />
