@@ -4,7 +4,7 @@ description: "Google AI Plus vs Google AI Pro compared using Google's official p
 locale: "en"
 translationKey: "google-ai-plus-vs-pro-part1"
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-25"
 lastVerified: "2026-12-24"
 category: "pricing_billing"
 isDraft: false
@@ -20,7 +20,7 @@ Google's paid Gemini plans have a naming problem. There's Google AI Plus, Google
 
 The prices are where people stop and think. In the US, Plus is $4.99 a month and Pro is $19.99, exactly four times as much. In Korea, it's ₩7,500 versus ₩29,000, about 3.9 times. So is the cheaper Plus enough? I lined up Google's official plan table and help pages to find out.
 
-This is Part 1, a side-by-side look at the specs. Part 2, coming tomorrow (December 25), covers who should pick which plan and what to check before you pay.
+This is Part 1, a side-by-side look at the specs. [Part 2](/guides/google-ai-plus-vs-pro-part2/) covers who should pick which plan and what to check before you pay.
 
 ## Side by side (official sources, checked 2026-12-24)
 
@@ -69,9 +69,9 @@ In the US, Pro costs $15 more per month than Plus. In Korea, the difference is �
 
 Flip it around: if you won't use those extras, that difference is money you pay every month for nothing. The math changes if you already needed 5TB of storage anyway.
 
-## Coming in Part 2
+## Part 2
 
-Tomorrow (December 25), Part 2 will cover developer tools, storage, which plan fits which kind of user, and the fine print to check before paying. One preview: South Korea isn't on the list of countries where Google says the Colab benefit is available. If developer tools are the reason you're considering Pro, check Part 2 first.
+[Part 2](/guides/google-ai-plus-vs-pro-part2/) covers developer tools, storage, which plan fits which kind of user, and the fine print to check before paying. One preview: South Korea isn't on the list of countries where Google says the Colab benefit is available. If developer tools are the reason you're considering Pro, check Part 2 first.
 
 ## Related guides
 
