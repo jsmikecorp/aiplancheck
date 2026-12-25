@@ -10,9 +10,9 @@ category: "pricing_billing"
 isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
-  - '한국 웹 기준 월 요금은 <span translate="no" class="notranslate">Google AI Plus</span> ₩7,500, <span translate="no" class="notranslate">Google AI Pro</span> ₩29,000(부가세 포함)으로 약 3.9배 차이입니다.'
-  - '<span translate="no" class="notranslate">Plus</span>는 <span translate="no" class="notranslate">Gemini Helium</span>과 128k 토큰 컨텍스트, 400GB 저장공간을 제공합니다. <span translate="no" class="notranslate">Pro</span>는 <span translate="no" class="notranslate">Gemini Neon</span>까지 쓸 수 있고 컨텍스트는 100만 토큰, 저장공간은 5TB입니다.'
-  - '<span translate="no" class="notranslate">Docs</span>·<span translate="no" class="notranslate">Sheets</span> 안의 <span translate="no" class="notranslate">Gemini</span>, 월 $10 <span translate="no" class="notranslate">Google Cloud</span> 크레딧, AI 크레딧 추가 구매는 <span translate="no" class="notranslate">Pro</span>부터 제공됩니다.'
+  - '한국 웹 기준 월 요금은 Google AI Plus ₩7,500, Google AI Pro ₩29,000(부가세 포함)으로 약 3.9배 차이입니다.'
+  - 'Plus는 Gemini Helium과 128k 토큰 컨텍스트, 400GB 저장공간을 제공합니다. Pro는 Gemini Neon까지 쓸 수 있고 컨텍스트는 100만 토큰, 저장공간은 5TB입니다.'
+  - 'Docs·Sheets 안의 Gemini, 월 $10 Google Cloud 크레딧, AI 크레딧 추가 구매는 Pro부터 제공됩니다.'
 screenshotSlots: []
 ---
 

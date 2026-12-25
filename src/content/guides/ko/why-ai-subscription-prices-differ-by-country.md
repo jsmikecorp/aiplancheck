@@ -11,7 +11,7 @@ isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
   - "같은 AI 유료 플랜이라도 지역별 공식 가격, 부가세 포함 여부, 결제 경로(웹·앱스토어), 환율과 카드 수수료에 따라 실제 청구액이 달라질 수 있습니다."
-  - '2026-12-22 사이트 데이터 기준 <span translate="no" class="notranslate">ChatGPT</span> <span translate="no" class="notranslate">Plus</span> 미국 웹 가격은 월 $20(부가세 별도)이고, 한국 App Store(iOS) 가격은 ₩29,000(부가세 포함)으로 기록되어 있습니다.'
+  - '2026-12-22 사이트 데이터 기준 ChatGPT Plus 미국 웹 가격은 월 $20(부가세 별도)이고, 한국 App Store(iOS) 가격은 ₩29,000(부가세 포함)으로 기록되어 있습니다.'
   - "가격표 숫자 하나가 아니라 지역 공식 가격, 부가세, 환율, 사용 한도, 받을 수 있는 할인을 합친 '실제 순비용'으로 비교하세요."
 screenshotSlots: []
 ---
