@@ -4,7 +4,7 @@ description: "Google AI Plus(월 7,500원)와 Google AI Pro(월 29,000원)의 �
 locale: "ko"
 translationKey: "google-ai-plus-vs-pro-part1"
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-25"
 lastVerified: "2026-12-24"
 category: "pricing_billing"
 isDraft: false
@@ -20,7 +20,7 @@ screenshotSlots: []
 
 그런데 가격을 보면 멈칫하게 됩니다. 한국 웹 기준으로 <span translate="no" class="notranslate">Plus</span>는 월 7,500원, <span translate="no" class="notranslate">Pro</span>는 월 29,000원입니다. 이름은 비슷한데 가격은 약 3.9배 차이 납니다. 그래서 저도 "그냥 싼 <span translate="no" class="notranslate">Plus</span>로 충분한 거 아닐까?"부터 따져 봤습니다.
 
-이 글은 1편입니다. <span translate="no" class="notranslate">Google</span> 공식 요금제 비교표와 고객센터 안내를 기준으로 두 요금제의 스펙을 나란히 놓고 봅니다. 누가 어떤 요금제를 고르면 되는지, 결제 전에 뭘 확인해야 하는지는 내일(12월 25일) 올라갈 2편에서 다룹니다.
+이 글은 1편입니다. <span translate="no" class="notranslate">Google</span> 공식 요금제 비교표와 고객센터 안내를 기준으로 두 요금제의 스펙을 나란히 놓고 봅니다. 누가 어떤 요금제를 고르면 되는지, 결제 전에 뭘 확인해야 하는지는 [2편](/ko/guides/google-ai-plus-vs-pro-part2/)에서 다룹니다.
 
 ## 한눈에 비교 (2026-12-24 공식 자료 기준)
 
@@ -69,9 +69,9 @@ screenshotSlots: []
 
 반대로 말하면, 이 추가 혜택을 쓰지 않는다면 매달 21,500원은 그냥 더 내는 돈이 됩니다. 5TB 저장공간이 따로 필요했던 사람이라면 계산이 달라지겠지만요.
 
-## 2편 예고
+## 2편 안내
 
-내일(12월 25일) 올라갈 2편에서는 개발 도구와 저장공간 차이, 용도별로 어떤 요금제가 맞는지, 그리고 결제 전에 확인할 조건을 정리합니다. 미리 하나만 말씀드리면, <span translate="no" class="notranslate">Google Colab</span> 혜택은 공식 고객센터의 지원 국가 목록에 한국이 없습니다. 개발 도구 때문에 <span translate="no" class="notranslate">Pro</span>를 고민 중이라면 2편을 꼭 확인해 보세요.
+[2편](/ko/guides/google-ai-plus-vs-pro-part2/)에서는 개발 도구와 저장공간 차이, 용도별로 어떤 요금제가 맞는지, 그리고 결제 전에 확인할 조건을 정리합니다. 미리 하나만 말씀드리면, <span translate="no" class="notranslate">Google Colab</span> 혜택은 공식 고객센터의 지원 국가 목록에 한국이 없습니다. 개발 도구 때문에 <span translate="no" class="notranslate">Pro</span>를 고민 중이라면 2편을 꼭 확인해 보세요.
 
 ## 함께 확인할 내용
 
