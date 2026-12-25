@@ -98,7 +98,7 @@ Headline plan descriptions rarely capture every operational limit encountered du
 
 ## Checklist 3: VAT, Currency Conversion, and Terms Compliance
 
-When comparing regional prices side by side, always separate **official local prices** published by the vendor from **FX-converted estimates** calculated from exchange rates. Check our site-wide [Terms](/terms) and [Changelog](/changelog) pages for how verification updates are logged.
+When comparing regional prices side by side, always separate **official local prices** published by the vendor from **FX-converted estimates** calculated from exchange rates. Check our site-wide [Terms](/terms/) and [Changelog](/changelog/) pages for how verification updates are logged.
 
 - **VAT separation:** Always confirm `vat_included` status before applying any tax adjustment so VAT is never calculated twice. On this site, Korean App Store prices are recorded as VAT-inclusive and US prices as tax-exclusive list prices.
 - **Same-currency comparison:** Compare web and App Store prices within the same country and currency, as in the tables above. Do not mix a USD web price with a KRW app price.
