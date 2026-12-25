@@ -10,9 +10,9 @@ category: "pricing_billing"
 isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
-  - '<span translate="no" class="notranslate">Google Colab</span> 혜택(Plus 월 50 CCU, Pro 월 200 CCU)은 공식 고객센터의 지원 국가 목록에 한국이 없습니다. 개발 도구 때문에 Pro를 고르기 전에 꼭 확인하세요.'
-  - '<span translate="no" class="notranslate">Docs</span>·<span translate="no" class="notranslate">Sheets</span> 연동, 100만 토큰 컨텍스트, 5TB 저장공간, 개발자 혜택이 필요하면 <span translate="no" class="notranslate">Pro</span>가 맞고, 가끔 무료 한도에 걸리는 정도라면 <span translate="no" class="notranslate">Plus</span>(월 ₩7,500)로 충분한 경우가 많습니다.'
-  - '한국 대학생이라면 <span translate="no" class="notranslate">Google AI Plus</span> 1년 무료 혜택 신청 마감(2026-12-31)을 먼저 확인하세요.'
+  - 'Google Colab 혜택(Plus 월 50 CCU, Pro 월 200 CCU)은 공식 고객센터의 지원 국가 목록에 한국이 없습니다. 개발 도구 때문에 Pro를 고르기 전에 꼭 확인하세요.'
+  - 'Docs·Sheets 연동, 100만 토큰 컨텍스트, 5TB 저장공간, 개발자 혜택이 필요하면 Pro가 맞고, 가끔 무료 한도에 걸리는 정도라면 Plus(월 ₩7,500)로 충분한 경우가 많습니다.'
+  - '한국 대학생이라면 Google AI Plus 1년 무료 혜택 신청 마감(2026-12-31)을 먼저 확인하세요.'
 screenshotSlots: []
 ---
 

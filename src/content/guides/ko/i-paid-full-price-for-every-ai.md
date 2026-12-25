@@ -12,7 +12,7 @@ hasOriginalScreenshots: false
 summaryPoints:
   - "목적 없이 여러 AI를 정가로 구독하면, 실제로 쓰는 것보다 훨씬 많은 돈이 매달 빠져나갈 수 있습니다."
   - "구독 전에는 목적, 플랜(무료·낮은 플랜으로 충분한지), 받을 수 있는 할인과 마감일을 먼저 확인하세요."
-  - '이미 구독한 플랜에 <span translate="no" class="notranslate">ChatGPT Dots</span>, <span translate="no" class="notranslate">Claude Cowork</span> 같은 AI 에이전트 기능이 포함돼 있는지 확인하면 중복 결제를 줄일 수 있습니다.'
+  - '이미 구독한 플랜에 ChatGPT Dots, Claude Cowork 같은 AI 에이전트 기능이 포함돼 있는지 확인하면 중복 결제를 줄일 수 있습니다.'
 screenshotSlots: []
 ---
 
