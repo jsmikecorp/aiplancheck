@@ -153,7 +153,7 @@ export const TOOLS_DICTIONARY: Record<Locale, ToolsTranslations> = {
   en: {
     meta: {
       titleTemplate: (toolName: string) =>
-        `${toolName} Pricing, Hidden Limits, Privacy & Discounts — aiplancheck`,
+        `${toolName} Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck`,
       descriptionTemplate: (toolName: string) =>
         `Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for ${toolName}.`,
     },

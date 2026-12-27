@@ -62,7 +62,7 @@ export interface ChangelogTranslations {
 const CHANGELOG_DICTIONARY: Record<Locale, ChangelogTranslations> = {
   en: {
     meta: {
-      title: 'Verification & Pricing Changelog — aiplancheck',
+      title: 'Verification & Pricing Changelog — AIPlanCheck',
       description:
         'Reverse-chronological timeline of AI tool change logs, last-verified source checks, and discount verification updates.',
     },

@@ -265,7 +265,7 @@ export interface CommonTranslations {
 export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
   en: {
     site: {
-      name: 'aiplancheck',
+      name: 'AIPlanCheck',
       tagline: 'Official AI subscription pricing, hidden limits, and verified discounts.',
     },
     nav: {
@@ -293,7 +293,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       },
       neutralNotice: 'Pricing & discounts are verified periodically; no VPN bypass is promoted.',
       legalNavAria: 'Legal and informational links',
-      copyright: '© 2026 aiplancheck. All rights reserved.',
+      copyright: '© 2026 AIPlanCheck. All rights reserved.',
       disclosureNote:
         'Unverified figures remain marked as Pending rather than estimated. Affiliate relationships are disclosed where applicable.',
     },
@@ -338,15 +338,15 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'aiplancheck — Find the Best AI Plan & Lowest Net Cost',
+        title: 'AI Subscription Price Comparison (2027) | AIPlanCheck',
         description:
-          'Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.',
+          'Compare the real cost of AI subscriptions in 2027. Official prices, VAT, app vs web markups, hidden usage limits, AI agents, and verified student deals.',
       },
       hero: {
         eyebrow: 'Global AI Subscription Guide',
-        headline: 'Find the right AI plan and lowest real net cost for your use case and region.',
+        headline: 'Compare the real cost of AI subscriptions',
         subheadline:
-          'Compare official local pricing vs. FX estimates, VAT handling, hidden usage limits, and verified discounts across US, KR, EU, and JP—without guesswork.',
+          'Official prices, VAT, app-store markups, hidden limits, agent tiers, and verified student deals — checked before you pay.',
         ctaCompare: 'Compare Plans',
         ctaDiscounts: 'Explore Discounts',
         trustPoints: [
@@ -571,15 +571,15 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI가격비교 | ChatGPT·Claude·제미나이·Grok 구독 요금 비교',
+        title: 'AI가격비교 | 2027 AI 구독 요금·실부담 비교',
         description:
-          'AI가격비교에서 AI 구독 요금 비교를 확인하세요. ChatGPT, Claude, Gemini, Grok의 웹·앱 정가와 부가세, 사용 한도, 할인 정보를 공식 출처 기준으로 정리합니다.',
+          'AI가격비교(AIPlanCheck)에서 챗GPT(ChatGPT)·클로드(Claude)·제미나이(Gemini)·퍼플렉시티 요금제를 부가세·앱/웹 결제 차이·숨은 한도·에이전트 포함 여부까지 실부담 기준으로 비교하세요.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',
-        headline: 'AI 요금 비교·AI 가격 비교로 나에게 맞는 최저 실부담 조합을 찾아보세요.',
+        headline: 'AI 구독, 결제 전에 실부담부터 체크',
         subheadline:
-          '주요 AI 구독 7종의 공식 현지 가격과 환율 추정가, 부가세 포함 여부, 숨은 한도와 AI 할인 정보(학생·통신사 제휴)를 미국·한국·유럽·일본 기준으로 추측 없이 투명하게 비교합니다.',
+          '부가세·앱/웹 결제 차이·숨은 한도·에이전트 포함 여부까지, 주요 AI 구독 요금제를 공식 출처 기준으로 비교합니다.',
         ctaCompare: '상세 비교하기',
         ctaDiscounts: '할인 혜택 보기',
         trustPoints: [

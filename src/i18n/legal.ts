@@ -110,12 +110,12 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
     pages: {
       about: {
         meta: {
-          title: 'About & Verification Methodology — aiplancheck',
+          title: 'About & Verification Methodology — AIPlanCheck',
           description:
             'Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for aiplancheck.',
         },
         eyebrow: 'About the Platform',
-        heading: 'About aiplancheck',
+        heading: 'About AIPlanCheck',
         lead: 'An independent static reference built to compare official AI subscription prices, hidden usage limits, tax handling, and verified eligibility discounts without guesswork.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
@@ -156,7 +156,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       privacy: {
         meta: {
-          title: 'Privacy Policy — aiplancheck',
+          title: 'Privacy Policy — AIPlanCheck',
           description:
             'How aiplancheck handles static-site data, cookies, Google AdSense advertising readiness, and EU/EEA/UK CMP consent management.',
         },
@@ -206,7 +206,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       affiliateDisclosure: {
         meta: {
-          title: 'Affiliate Disclosure — aiplancheck',
+          title: 'Affiliate Disclosure — AIPlanCheck',
           description:
             'US FTC and South Korea KFTC economic-relationship disclosure, editorial independence policy, and current non-affiliate transparency status for listed AI tools.',
         },
@@ -242,7 +242,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       terms: {
         meta: {
-          title: 'Terms of Service — aiplancheck',
+          title: 'Terms of Service — AIPlanCheck',
           description:
             'Informational-only terms, pricing volatility disclaimer, and neutral notice regarding VPN regional billing risks and external Terms of Service.',
         },
@@ -286,7 +286,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       contact: {
         meta: {
-          title: 'Contact & Error Reports — aiplancheck',
+          title: 'Contact & Error Reports — AIPlanCheck',
           description:
             'Report pricing or hidden-limit inaccuracies, submit verified official AI discounts, or send general inquiries to aiplancheck.',
         },
@@ -380,7 +380,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             'aiplancheck의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.',
         },
         eyebrow: '플랫폼 소개',
-        heading: 'aiplancheck 소개',
+        heading: 'AI가격비교 소개',
         lead: '추측성 수치를 배제하고 공식 AI 구독 가격, 숨은 사용량 한도, 부가세 포함 여부 및 검증된 할인 혜택을 투명하게 비교하는 정적(SSG) 정보 플랫폼입니다.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
