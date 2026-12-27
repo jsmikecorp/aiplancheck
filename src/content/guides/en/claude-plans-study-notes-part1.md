@@ -20,7 +20,7 @@ It's easy to overpay for Claude if you pick a plan by its name alone. So I put t
 
 Here's the big picture first. Free is for trying things out, Pro is for everyday work and getting into coding, Max is for all-day work, and Ultra is for heavy users who don't want the 5-hour limit cutting into a task. Team and Enterprise are for organizations. But the plan name isn't the only thing that decides what you pay. Where you pay matters quite a bit too.
 
-This is Part 1, covering prices and usage limits. Part 2, coming the next day (December 27), covers which features each plan includes, security and cancellation, and which plan fits which kind of user.
+This is Part 1, covering prices and usage limits. [Part 2](/guides/claude-plans-study-notes-part2/) covers which features each plan includes, security and cancellation, and which plan fits which kind of user.
 
 ## Note 1. The price table and where you pay
 
@@ -69,9 +69,9 @@ One important note. The help center says usage across claude.ai, Claude Code, Cl
 
 Also, on Opus 5.6 and Sonnet 5.6, thinking is always on at every effort level. For light tasks, choosing a lower effort level is how you stretch your limit. Note that Haiku 5.5 also can't have thinking turned off in the Claude app.
 
-## Coming in Part 2
+## Part 2
 
-The next day (December 27), Part 2 will cover which features each plan includes, security and cancellation, API pay-as-you-go rates, and which plan fits which kind of user.
+[Part 2](/guides/claude-plans-study-notes-part2/) covers which features each plan includes, security and cancellation, API pay-as-you-go rates, and which plan fits which kind of user.
 
 ## Related guides
 
