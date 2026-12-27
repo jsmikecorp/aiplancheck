@@ -11,9 +11,11 @@ export interface Props {
   enPath: string;
   koPath: string;
   currentPath?: string;
+  /** Optional override for the social preview image (site-relative path or absolute URL). */
+  ogImage?: string;
 }
 
-const { title, description, locale, enPath, koPath, currentPath } = Astro.props;
+const { title, description, locale, enPath, koPath, currentPath, ogImage } = Astro.props;
 const siteBase = Astro.site ?? new URL('https://example.com');
 const normalizedEnPath = getLocalizedPath(enPath, 'en');
 const normalizedKoPath = getLocalizedPath(koPath, 'ko');
@@ -21,6 +23,17 @@ const enUrl = new URL(normalizedEnPath, siteBase).href;
 const koUrl = new URL(normalizedKoPath, siteBase).href;
 const xDefaultUrl = enUrl;
 const canonicalUrl = locale === 'en' ? enUrl : koUrl;
+// Social preview image (1200x630 PNG): locale default, with section-specific variants.
+const OG_SECTIONS = ['compare', 'agents', 'guides', 'discounts'] as const;
+const ogPathname = Astro.url.pathname;
+const ogSectionPath = locale === 'ko' ? ogPathname.replace(/^\/ko(?=\/|$)/, '') : ogPathname;
+const ogSection = OG_SECTIONS.find((section) => ogSectionPath === `/${section}/` || ogSectionPath.startsWith(`/${section}/`));
+const defaultOgImage = `/og/og-${locale}${ogSection ? `-${ogSection}` : ''}.png`;
+const ogImageUrl = new URL(ogImage ?? defaultOgImage, 'https://aiplancheck.net').href;
+const ogImageAlt =
+  locale === 'ko'
+    ? 'AI가격비교 - 2027 AI 구독 가격 비교'
+    : 'AIPlanCheck - 2027 AI Subscription Price Comparison';
 const cmpSlotComment =
   '<!-- [CMP SLOT] Insert Google Certified CMP (Funding Choices) script here for EU/EEA/UK visitors before any AdSense script; place verified ads.txt at public/ads.txt -->';
 ---
@@ -40,7 +53,17 @@ const cmpSlotComment =
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="alternate" type="application/rss+xml" title="AIPlanCheck RSS" href="/rss.xml" />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ko" href={koUrl} />
