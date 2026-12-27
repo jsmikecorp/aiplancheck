@@ -20,7 +20,7 @@ screenshotSlots: []
 
 먼저 큰 그림부터 보겠습니다. <span translate="no" class="notranslate">Free</span>는 가볍게 써 보는 단계, <span translate="no" class="notranslate">Pro</span>는 실무와 코딩 입문, <span translate="no" class="notranslate">Max</span>는 하루 종일 쓰는 사람, <span translate="no" class="notranslate">Ultra</span>는 5시간 한도에 작업이 끊기는 게 싫은 헤비 유저용입니다. <span translate="no" class="notranslate">Team</span>과 <span translate="no" class="notranslate">Enterprise</span>는 조직용입니다. 그런데 실제로 내는 돈을 가르는 건 요금제 이름만이 아닙니다. 어디서 결제하느냐도 꽤 큽니다.
 
-이 글은 1편으로, 가격과 사용량 한도를 다룹니다. 요금제별로 어떤 기능이 열리는지, 보안과 해지, 그리고 결국 무엇을 고르면 되는지는 다음 날(12월 27일) 올라갈 2편에서 정리합니다.
+이 글은 1편으로, 가격과 사용량 한도를 다룹니다. 요금제별로 어떤 기능이 열리는지, 보안과 해지, 그리고 결국 무엇을 고르면 되는지는 [2편](/ko/guides/claude-plans-study-notes-part2/)에서 정리합니다.
 
 ## 노트 1. 가격표와 결제 경로
 
@@ -69,9 +69,9 @@ screenshotSlots: []
 
 또 <span translate="no" class="notranslate">Opus 5.6</span>과 <span translate="no" class="notranslate">Sonnet 5.6</span>은 모든 effort 단계에서 thinking이 항상 켜져 있습니다. 가벼운 작업이라면 effort를 낮추는 것이 한도를 아끼는 방법입니다. 참고로 <span translate="no" class="notranslate">Haiku 5.5</span>도 <span translate="no" class="notranslate">Claude</span> 앱에서는 thinking을 끌 수 없다고 안내되어 있습니다.
 
-## 2편 예고
+## 2편 안내
 
-다음 날(12월 27일) 올라갈 2편에서는 요금제별로 열리는 기능, 보안과 해지, API 종량제 단가, 그리고 용도별로 어떤 요금제가 맞는지 정리합니다.
+[2편](/ko/guides/claude-plans-study-notes-part2/)에서는 요금제별로 열리는 기능, 보안과 해지, API 종량제 단가, 그리고 용도별로 어떤 요금제가 맞는지 정리합니다.
 
 ## 함께 확인할 내용
 
