@@ -571,9 +571,9 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI가격비교 | 챗GPT 가격 비교·AI 구독료 비교',
+        title: 'AI 구독 가격 비교·챗GPT 클로드 요금제 | AI가격비교',
         description:
-          '챗GPT 가격 비교·클로드 프로 가격·제미나이 유료 가격. AI 구독료 비교, 부가세 포함 원화, 클로드 가격 웹 앱 차이, 대학생 무료까지.',
+          '챗GPT 플러스·클로드 프로·제미나이·퍼플렉시티 요금제 비교. 부가세·앱 vs 웹 가격·사용 한도·학생 할인까지 원화 실부담 정리.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',
