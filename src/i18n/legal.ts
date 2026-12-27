@@ -375,7 +375,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
     pages: {
       about: {
         meta: {
-          title: '소개 및 검증 방법론 — aiplancheck',
+          title: '소개 및 검증 방법론 | AI가격비교',
           description:
             'aiplancheck의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.',
         },
@@ -421,7 +421,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       privacy: {
         meta: {
-          title: '개인정보 처리방침 — aiplancheck',
+          title: '개인정보 처리방침 | AI가격비교',
           description:
             '정적 사이트 환경에서의 개인정보 처리, 쿠키, Google AdSense 광고 쿠키 및 EU/EEA/UK 방문자용 Google 인증 CMP 동의 관리 안내입니다.',
         },
@@ -471,7 +471,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       affiliateDisclosure: {
         meta: {
-          title: '제휴 및 경제적 이해관계 고지 — aiplancheck',
+          title: '제휴 및 경제적 이해관계 고지 | AI가격비교',
           description:
             '미국 FTC 및 대한민국 공정거래위원회 기준 경제적 이해관계 고지, 빅3 무제휴 투명성 안내 및 편집 독립성 원칙입니다.',
         },
@@ -507,7 +507,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       terms: {
         meta: {
-          title: '이용약관 및 면책 조항 — aiplancheck',
+          title: '이용약관 및 면책 조항 | AI가격비교',
           description:
             '정보 제공 목적 안내, 가격·한도 변동 면책 조항, 타 국가 VPN 우회 결제 비권장 및 이용약관 위반 리스크에 대한 중립 고지입니다.',
         },
@@ -551,7 +551,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
       },
       contact: {
         meta: {
-          title: '문의하기 및 오류·할인 제보 — aiplancheck',
+          title: '문의하기 및 오류·할인 제보 | AI가격비교',
           description:
             '요금·부가세·숨은 한도 오류 제보, 신규 공식 할인 제보 및 일반 문의를 위한 안내 페이지입니다.',
         },

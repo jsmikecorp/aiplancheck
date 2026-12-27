@@ -43,8 +43,8 @@ const articleJsonLd: ArticleSchema = {
   datePublished: '2026-12-21',
   dateModified: latestVerified,
   inLanguage: locale,
-  author: { '@type': 'Organization', name: 'aiplancheck' },
-  publisher: { '@type': 'Organization', name: 'aiplancheck' },
+  author: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'aiplancheck' },
+  publisher: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'aiplancheck' },
 };
 
 function getKrBadgeClass(status: KrAvailabilityStatus): string {

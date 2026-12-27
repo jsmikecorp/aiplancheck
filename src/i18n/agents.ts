@@ -123,7 +123,7 @@ const AGENTS_DICTIONARY: Record<Locale, AgentsTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AIPlanCheck',
+      title: 'AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AI가격비교',
       description:
         'AI 에이전트 가격 비교입니다. Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다.',
     },

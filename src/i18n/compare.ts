@@ -554,7 +554,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AIPlanCheck',
+      title: 'AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AI가격비교',
       description:
         'AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
     },
