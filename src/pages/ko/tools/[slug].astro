@@ -21,8 +21,8 @@ const t = getToolsTranslations('ko');
 ---
 
 <BaseLayout
-  title={t.meta.titleTemplate(tool.name)}
-  description={t.meta.descriptionTemplate(tool.name)}
+  title={t.meta.titleTemplate(tool.slug)}
+  description={t.meta.descriptionTemplate(tool.slug)}
   locale="ko"
   enPath={`/tools/${tool.slug}`}
   koPath={`/ko/tools/${tool.slug}`}

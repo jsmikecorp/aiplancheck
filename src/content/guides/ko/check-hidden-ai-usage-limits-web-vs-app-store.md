@@ -1,6 +1,8 @@
 ---
 title: "AI 숨은 사용량 한도와 웹 vs 앱스토어 결제 수수료 확인 체크리스트"
 description: "2026-12-21 공식 웹 요금제 페이지와 Apple App Store 표기를 직접 확인해 ChatGPT·Claude·Google Gemini의 미국·한국 웹 가격과 iOS 인앱 가격을 비교하고, 롤링 사용량 한도·부가세·영수증 점검 방법을 정리한 실무 가이드입니다."
+seoTitle: "클로드 가격 웹 앱 차이·챗GPT 플러스 한도"
+seoDescription: "클로드 가격 웹 앱 차이와 챗GPT 플러스 한도. 챗GPT·클로드·제미나이 미국·한국 웹 가격과 iOS 앱 가격을 비교합니다."
 locale: "ko"
 translationKey: "hidden-ai-usage-limits-web-vs-app-store"
 publishedAt: "2026-12-20"

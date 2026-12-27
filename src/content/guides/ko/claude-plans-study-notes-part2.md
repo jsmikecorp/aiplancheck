@@ -1,6 +1,8 @@
 ---
 title: "Pro면 될까, Max까지 가야 할까? Claude 요금제 선택 노트 (2편)"
 description: "Claude 요금제 노트 2편입니다. 요금제별로 열리는 기능, 보안과 해지, 비영리 할인, API 종량제 단가, 그리고 용도별 추천을 공식 자료 기준으로 정리했습니다."
+seoTitle: "클로드 프로 맥스 차이·클로드 프로 가격 (2편)"
+seoDescription: "클로드 프로 맥스 차이 정리 2편. 클로드 프로 가격으로 충분한지, 요금제별 기능·해지·할인·API 단가와 용도별 추천을 정리했습니다."
 locale: "ko"
 translationKey: "claude-plans-study-notes-part2"
 publishedAt: "2026-12-27"

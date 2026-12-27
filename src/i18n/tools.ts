@@ -149,6 +149,45 @@ export interface ToolsTranslations {
   };
 }
 
+/** Korean Naver autocomplete phrases used only in /ko/tools/* meta title and description. */
+const KO_TOOL_META: Record<string, { title: string; description: string }> = {
+  chatgpt: {
+    title: '챗GPT 플러스 가격·요금제 비교·한도 | AI가격비교',
+    description:
+      '챗GPT 플러스 가격과 챗GPT 요금제 비교. 원화 실부담, 부가세, 챗GPT 플러스 한도, 웹 앱 결제 차이와 할인 정보를 확인하세요.',
+  },
+  claude: {
+    title: '클로드 프로 가격·요금제 한국가격 | AI가격비교',
+    description:
+      '클로드 프로 가격과 클로드 요금제 한국가격. 원화 실부담, 클로드 가격 웹 앱 차이, 사용량, 할인과 대학생 무료 여부를 확인하세요.',
+  },
+  gemini: {
+    title: '제미나이 유료 가격·요금제 차이 | AI가격비교',
+    description:
+      '제미나이 유료 가격과 제미나이 요금제 차이. 원화 실부담, 부가세, 사용 한도, 웹 앱 결제 차이와 대학생 무료를 확인하세요.',
+  },
+  grok: {
+    title: '그록 가격·사용량·요금제 | AI가격비교',
+    description:
+      '그록 가격과 그록 가격 사용량. 원화 실부담, 부가세, 숨은 한도, 웹 앱 결제 차이와 할인 정보를 확인하세요.',
+  },
+  perplexity: {
+    title: '퍼플렉시티 프로 가격·한도 | AI가격비교',
+    description:
+      '퍼플렉시티 가격과 퍼플렉시티 프로 가격. 원화 실부담, 주간 한도, 부가세, 웹 앱 결제 차이와 할인 정보를 확인하세요.',
+  },
+  midjourney: {
+    title: '미드저니 가격·한화·요금제 | AI가격비교',
+    description:
+      '미드저니 가격과 미드저니 가격 한화. 원화 실부담, 부가세, 사용 한도, 웹 앱 결제 차이와 할인 정보를 확인하세요.',
+  },
+  'microsoft-copilot': {
+    title: '코파일럿 가격·사용량·요금제 | AI가격비교',
+    description:
+      '코파일럿 가격과 코파일럿 가격 사용량. 원화 실부담, 부가세, 숨은 한도, 웹 앱 결제 차이와 할인 정보를 확인하세요.',
+  },
+};
+
 export const TOOLS_DICTIONARY: Record<Locale, ToolsTranslations> = {
   en: {
     meta: {
@@ -324,9 +363,10 @@ export const TOOLS_DICTIONARY: Record<Locale, ToolsTranslations> = {
   ko: {
     meta: {
       titleTemplate: (toolName: string) =>
-        `${toolName} 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 | AI가격비교`,
+        KO_TOOL_META[toolName]?.title ?? `${toolName} 요금제·가격 | AI가격비교`,
       descriptionTemplate: (toolName: string) =>
-        `${toolName}의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.`,
+        KO_TOOL_META[toolName]?.description ??
+        `${toolName} 원화 실부담, 부가세, 숨은 사용 한도, 웹 앱 결제 차이와 할인 정보를 확인하세요.`,
     },
     breadcrumb: {
       home: '홈',

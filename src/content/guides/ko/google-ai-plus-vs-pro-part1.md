@@ -1,6 +1,8 @@
 ---
 title: "Google AI Plus vs Pro: 월 7,500원과 29,000원, 뭐가 다를까? (1편: 스펙 비교)"
 description: "Google AI Plus(월 7,500원)와 Google AI Pro(월 29,000원)의 차이를 공식 요금제 비교표 기준으로 정리했습니다. AI 모델, 컨텍스트 윈도우, Gmail·Docs 연동, Flow·Notebook 크레딧과 스토리지를 한 표로 비교합니다."
+seoTitle: "제미나이 유료 가격·요금제 차이 (1편)"
+seoDescription: "제미나이 유료 가격 1편. 제미나이 요금제 차이, AI Plus 월 7,500원과 Pro 월 29,000원의 모델·스토리지를 비교합니다."
 locale: "ko"
 translationKey: "google-ai-plus-vs-pro-part1"
 publishedAt: "2026-12-24"

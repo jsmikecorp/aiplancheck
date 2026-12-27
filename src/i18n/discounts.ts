@@ -314,9 +314,9 @@ export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 할인 정보 · 학생 무료·통신사 제휴 혜택 모음 | AI가격비교',
+      title: 'AI 구독료 할인·대학생 무료·통신사 제휴 | AI가격비교',
       description:
-        'AI 할인 정보를 한곳에 모았습니다. AI 학생 할인·학생 무료 혜택, SKT·KT·LG U+ AI 통신사 제휴 할인, AI 할인카드, 국가별 정가를 1차 공식 출처로 검증해 만료일과 함께 정리합니다. VPN 우회 결제는 권장하지 않습니다.',
+        'AI 구독료 할인. 제미나이 대학생 무료·클로드 대학생 무료, SKT·KT·LG U+ 제휴와 할인 카드 혜택을 공식 출처로 정리합니다.',
     },
     breadcrumb: {
       home: '홈',

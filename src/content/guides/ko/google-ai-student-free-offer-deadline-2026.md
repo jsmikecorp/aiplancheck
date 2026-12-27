@@ -1,6 +1,8 @@
 ---
 title: "Google AI 학생 1년 무료 혜택, 2026년 12월 31일 마감 전 체크리스트"
 description: "Google의 대학생 대상 12개월 무료 혜택(미국 Google AI Pro, 한국·EU·일본 등 Google AI Plus)의 대상·조건, 2026년 12월 31일 마감 전 확인할 항목, 무료 기간 종료 후 자동 결제 금액과 해지 점검 방법을 공식 자료 기준으로 정리했습니다."
+seoTitle: "제미나이 대학생 무료 2026 마감"
+seoDescription: "제미나이 대학생 무료 대상·조건, 2026년 12월 31일 마감 전 확인 항목, 종료 후 자동 결제 금액과 해지 점검을 정리했습니다."
 locale: "ko"
 translationKey: "google-ai-student-free-offer-deadline-2026"
 publishedAt: "2026-12-21"

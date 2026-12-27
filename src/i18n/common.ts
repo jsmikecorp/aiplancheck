@@ -571,9 +571,9 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI가격비교 | 2027 AI 구독 요금·실부담 비교',
+        title: 'AI가격비교 | 챗GPT 가격 비교·AI 구독료 비교',
         description:
-          'AI가격비교(AIPlanCheck)에서 챗GPT(ChatGPT)·클로드(Claude)·제미나이(Gemini)·퍼플렉시티 요금제를 부가세·앱/웹 결제 차이·숨은 한도·에이전트 포함 여부까지 실부담 기준으로 비교하세요.',
+          '챗GPT 가격 비교·클로드 프로 가격·제미나이 유료 가격. AI 구독료 비교, 부가세 포함 원화, 클로드 가격 웹 앱 차이, 대학생 무료까지.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',

@@ -35,6 +35,8 @@ export const GuideFrontmatterSchema = z
   .strictObject({
     title: z.string().min(1),
     description: z.string().min(1),
+    seoTitle: z.string().min(1).optional(),
+    seoDescription: z.string().min(1).optional(),
     locale: z.enum(['en', 'ko']),
     translationKey: z
       .string()

@@ -1,6 +1,8 @@
 ---
 title: "Claude 요금제, 앱으로 결제하면 1년에 180만 원 넘게 더 낼까? 가격·한도 정리 노트 (1편)"
 description: "Claude Free·Pro·Max·Ultra·Team·Enterprise 요금제를 공부하듯 정리한 노트 1편입니다. 웹 달러 가격과 한국 App Store 원화 가격의 차이, 5시간·주간 사용량 한도, Fable과 API 크레딧 조건을 공식 자료 기준으로 정리했습니다."
+seoTitle: "클로드 가격 웹 앱 차이·클로드 프로 가격 (1편)"
+seoDescription: "클로드 가격 웹 앱 차이 정리 1편. 클로드 프로 가격과 Free·Max 웹 달러 가격, 한국 앱 원화 가격, 사용량 한도를 비교합니다."
 locale: "ko"
 translationKey: "claude-plans-study-notes-part1"
 publishedAt: "2026-12-26"

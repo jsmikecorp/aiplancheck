@@ -423,7 +423,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         meta: {
           title: '개인정보 처리방침 | AI가격비교',
           description:
-            '정적 사이트 환경에서의 개인정보 처리, 쿠키, Google AdSense 광고 쿠키 및 EU/EEA/UK 방문자용 Google 인증 CMP 동의 관리 안내입니다.',
+            '개인정보 처리, 쿠키, Google AdSense 광고 쿠키, EU/EEA/UK 방문자용 Google 인증 CMP 동의 관리 안내입니다.',
         },
         eyebrow: '개인정보 · 쿠키',
         heading: '개인정보 처리방침',
