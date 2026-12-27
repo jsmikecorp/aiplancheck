@@ -554,9 +554,9 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   },
   ko: {
     meta: {
-      title: '챗GPT·클로드·제미나이 요금제 비교표 (2027) | AI가격비교',
+      title: '챗GPT 요금제 비교·클로드 가격 비교 (2027) | AI가격비교',
       description:
-        'AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
+        '챗GPT 가격 비교·클로드 요금제 비교·제미나이 유료 가격·퍼플렉시티 가격·그록 가격. AI 구독료 비교와 원화, 부가세, 웹 앱 차이.',
     },
     breadcrumb: {
       home: '홈',

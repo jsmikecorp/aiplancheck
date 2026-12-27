@@ -1,6 +1,8 @@
 ---
 title: "ChatGPT·Claude·Gemini, 같은 플랜인데 나라마다 가격이 다른 이유"
 description: "AI 구독 플랜을 직접 비교해 보니 표시 가격과 실제 청구액이 달랐습니다. 지역별 공식 가격, 부가세, 환율, 사용 한도, 검증된 할인까지 실제 순비용을 따지는 법을 정리했습니다."
+seoTitle: "챗GPT 가격 차이·클로드 요금제 한국가격"
+seoDescription: "챗GPT 가격 차이가 나라마다 나는 이유. 클로드 요금제 한국가격, 제미나이 가격, 부가세, 환율, 사용 한도로 원화 실부담을 따집니다."
 locale: "ko"
 translationKey: "why-ai-subscription-prices-differ-by-country"
 publishedAt: "2026-12-22"

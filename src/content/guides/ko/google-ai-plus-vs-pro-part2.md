@@ -1,6 +1,8 @@
 ---
 title: "Google AI Plus vs Pro 2편: 누가 Pro로 올려야 할까, 결제 전 확인할 조건"
 description: "Google AI Plus와 Google AI Pro 비교 2편입니다. 개발 도구와 저장공간 차이, 용도별 추천, 한국에서 쓸 수 없는 혜택과 결제 전에 확인할 조건을 공식 자료 기준으로 정리했습니다."
+seoTitle: "제미나이 요금제 차이·유료 가격 (2편)"
+seoDescription: "제미나이 요금제 차이 2편. 제미나이 유료 가격별 개발 도구·저장공간, 용도별 추천과 결제 전 확인할 조건을 정리했습니다."
 locale: "ko"
 translationKey: "google-ai-plus-vs-pro-part2"
 publishedAt: "2026-12-25"

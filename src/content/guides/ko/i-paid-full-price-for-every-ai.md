@@ -1,6 +1,8 @@
 ---
 title: "AI 구독 정가로만 내던 시절, 한 달 10만 원 넘게 쓰고 나서야 알았다"
 description: "ChatGPT도, Gemini도, Grok도 전부 정가로 구독하다 한 달 10만 원 넘게 쓴 경험담. 어떤 AI를 어떤 목적으로 쓸지 정하고, 플랜과 할인 정보를 한눈에 비교하는 법을 정리했습니다."
+seoTitle: "AI 구독료 비교·챗GPT 플러스 가격"
+seoDescription: "AI 구독료 비교 경험담. 챗GPT 플러스 가격부터 제미나이·그록까지 정가로 구독해 한 달 10만 원 넘게 쓴 뒤 정리한 할인 비교법입니다."
 locale: "ko"
 translationKey: "i-paid-full-price-for-every-ai"
 publishedAt: "2026-12-23"

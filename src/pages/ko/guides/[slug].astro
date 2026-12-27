@@ -36,8 +36,8 @@ const t = getGuidesTranslations('ko');
 ---
 
 <BaseLayout
-  title={t.meta.detailTitleTemplate(entry.data.title)}
-  description={entry.data.description}
+  title={t.meta.detailTitleTemplate(entry.data.seoTitle ?? entry.data.title)}
+  description={entry.data.seoDescription ?? entry.data.description}
   locale="ko"
   enPath={alternates.enPath}
   koPath={alternates.koPath}
