@@ -135,7 +135,7 @@ export interface DiscountsTranslations {
 export const DISCOUNTS_DICTIONARY: Record<Locale, DiscountsTranslations> = {
   en: {
     meta: {
-      title: 'Verified AI Discounts, KR Perks & Regional Pricing — aiplancheck',
+      title: 'Verified AI Discounts, KR Perks & Regional Pricing — AIPlanCheck',
       description:
         'Browse active verified discounts for ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across student, educator, nonprofit, startup, Korean telecom/card, and regional tiers. No VPN bypasses promoted.',
     },

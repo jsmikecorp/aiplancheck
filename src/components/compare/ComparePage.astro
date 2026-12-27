@@ -16,6 +16,66 @@ const { tools, discounts, fx } = loadAllData();
 const orderedTools = orderCoreTools(tools);
 const buildReferenceDate = new Date().toISOString().slice(0, 10);
 
+function formatUsd(amount: number): string {
+  return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+}
+
+function joinNames(names: string[], locale: Locale): string {
+  if (names.length <= 1) return names[0] ?? '';
+  if (locale === 'ko') return names.join('·');
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
+
+const entryPaid = orderedTools
+  .map((tool) => {
+    const monthlyPaid = tool.plans.filter(
+      (plan) =>
+        plan.billing_cycle === 'monthly' &&
+        typeof plan.usd_base_price === 'number' &&
+        plan.usd_base_price > 0,
+    );
+    if (monthlyPaid.length === 0) return null;
+    const entry = monthlyPaid.reduce((best, plan) =>
+      (plan.usd_base_price ?? Infinity) < (best.usd_base_price ?? Infinity) ? plan : best,
+    );
+    const usWeb = entry.official_local_prices.US?.web?.amount;
+    const amount = typeof usWeb === 'number' ? usWeb : entry.usd_base_price;
+    if (typeof amount !== 'number') return null;
+    const planLabel =
+      entry.plan_name.includes(tool.name) ||
+      entry.plan_name.startsWith('Google ' ) ||
+      entry.plan_name.startsWith('Microsoft ')
+        ? entry.plan_name
+        : `${tool.name} ${entry.plan_name}`;
+    return { tool: tool.name, plan: planLabel, amount };
+  })
+  .filter((row): row is { tool: string; plan: string; amount: number } => row !== null)
+  .sort((a, b) => a.amount - b.amount || a.tool.localeCompare(b.tool));
+
+const groupedEntry = new Map<number, string[]>();
+for (const row of entryPaid) {
+  const label = row.plan;
+  const list = groupedEntry.get(row.amount) ?? [];
+  list.push(label);
+  groupedEntry.set(row.amount, list);
+}
+
+const entryClauses = [...groupedEntry.entries()].map(([amount, labels]) => {
+  const names = joinNames(labels, locale);
+  return locale === 'ko'
+    ? `${names} ${formatUsd(amount)}`
+    : `${names} at ${formatUsd(amount)}/month`;
+});
+
+const realCostSummary =
+  entryClauses.length === 0
+    ? null
+    : locale === 'ko'
+      ? `미국 웹 공식 정가 기준 각 서비스의 입문 유료 요금제는 ${entryClauses.join(', ')}입니다. 실제 부담은 부가세, 앱스토어 결제 가격, 사용 한도에 따라 달라질 수 있습니다.`
+      : `On official US web list prices, each service’s entry paid plan is ${entryClauses.join('; ')}. Real cost can differ after VAT, app-store pricing, and usage limits.`;
+
+
 const homeHref = getLocalizedPath('/', locale);
 const compareHref = getLocalizedPath('/compare', locale);
 const siteBase = Astro.site ?? new URL('https://example.com');
@@ -100,6 +160,17 @@ const breadcrumbJsonLd = JSON.stringify({
     fx={fx}
     buildReferenceDate={buildReferenceDate}
   />
+
+  {
+    realCostSummary && (
+      <aside
+        class="rounded-2xl border border-indigo-100 bg-indigo-50/70 px-5 py-4 text-sm leading-relaxed text-slate-700"
+        aria-label={locale === 'ko' ? '실부담 요약' : 'Real-cost summary'}
+      >
+        <p>{realCostSummary}</p>
+      </aside>
+    )
+  }
 
   <!-- 10-Axis Detailed Comparison Matrix -->
   <DetailedComparisonMatrix

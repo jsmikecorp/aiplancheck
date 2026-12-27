@@ -1,8 +1,8 @@
 [
   {
     "path": "/ko/",
-    "title": "AI가격비교 | ChatGPT·Claude·제미나이·Grok 구독 요금 비교",
-    "description": "AI 요금 비교·AI 가격 비교·AI 할인 정보를 한곳에서 확인하세요. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 등 주요 AI 구독 7종의 웹·iOS·Android 정가(부가세 포함/별도)와 AI Agents 5종 요금제를 공식 출처 기준으로 비교합니다.",
+    "title": "AI가격비교 | 2027 AI 구독 요금·실부담 비교",
+    "description": "AI가격비교(AIPlanCheck)에서 챗GPT(ChatGPT)·클로드(Claude)·제미나이(Gemini)·퍼플렉시티 요금제를 부가세·앱/웹 결제 차이·숨은 한도·에이전트 포함 여부까지 실부담 기준으로 비교하세요.",
     "date": "2026-12-23"
   },
   {
@@ -19,7 +19,7 @@
   },
   {
     "path": "/ko/agents/",
-    "title": "AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AI가격비교",
+    "title": "2027 AI 에이전트 요금제 비교 — Dots·Cowork·Grok Bot | AI가격비교",
     "description": "AI 에이전트 가격 비교입니다. Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다.",
     "date": "2026-12-23"
   },
@@ -31,7 +31,7 @@
   },
   {
     "path": "/ko/compare/",
-    "title": "AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AI가격비교",
+    "title": "챗GPT·클로드·제미나이 요금제 비교표 (2027) | AI가격비교",
     "description": "AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.",
     "date": "2026-12-23"
   },
@@ -121,121 +121,121 @@
   },
   {
     "path": "/",
-    "title": "aiplancheck — Find the Best AI Plan & Lowest Net Cost",
-    "description": "Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney by use case, country, VAT status, and verified eligibility discounts. No guessed numbers or VPN bypasses.",
+    "title": "AI Subscription Price Comparison (2027) | AIPlanCheck",
+    "description": "Compare the real cost of AI subscriptions in 2027. Official prices, VAT, app vs web markups, hidden usage limits, AI agents, and verified student deals.",
     "date": "2026-12-21"
   },
   {
     "path": "/about/",
-    "title": "About & Verification Methodology — aiplancheck",
+    "title": "About & Verification Methodology — AIPlanCheck",
     "description": "Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for aiplancheck.",
     "date": "2026-12-21"
   },
   {
     "path": "/affiliate-disclosure/",
-    "title": "Affiliate Disclosure — aiplancheck",
+    "title": "Affiliate Disclosure — AIPlanCheck",
     "description": "US FTC and South Korea KFTC economic-relationship disclosure, editorial independence policy, and current non-affiliate transparency status for listed AI tools.",
     "date": "2026-12-21"
   },
   {
     "path": "/agents/",
-    "title": "AI Agent Subscription Comparison: Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini & Claude Cowork — aiplancheck",
+    "title": "AI Agent Subscription Pricing 2027 — Dots, Cowork & More | AIPlanCheck",
     "description": "Compare 5 major AI agents—Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini (formerly Gemini Spark), and Claude Cowork—by included plan, entry price, quota structure, execution environment, and Korea availability.",
     "date": "2026-12-21"
   },
   {
     "path": "/changelog/",
-    "title": "Verification & Pricing Changelog — aiplancheck",
+    "title": "Verification & Pricing Changelog — AIPlanCheck",
     "description": "Reverse-chronological timeline of AI tool change logs, last-verified source checks, and discount verification updates.",
     "date": "2026-12-21"
   },
   {
     "path": "/compare/",
-    "title": "10-Axis AI Plan Comparison & Effective Cost Calculator — aiplancheck",
+    "title": "ChatGPT vs Claude vs Gemini Pricing 2027 | AIPlanCheck",
     "description": "Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.",
     "date": "2026-12-21"
   },
   {
     "path": "/contact/",
-    "title": "Contact & Error Reports — aiplancheck",
+    "title": "Contact & Error Reports — AIPlanCheck",
     "description": "Report pricing or hidden-limit inaccuracies, submit verified official AI discounts, or send general inquiries to aiplancheck.",
     "date": "2026-12-21"
   },
   {
     "path": "/discounts/",
-    "title": "Verified AI Discounts, KR Perks & Regional Pricing — aiplancheck",
+    "title": "Verified AI Discounts, KR Perks & Regional Pricing — AIPlanCheck",
     "description": "Browse active verified discounts for ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across student, educator, nonprofit, startup, Korean telecom/card, and regional tiers. No VPN bypasses promoted.",
     "date": "2026-12-21"
   },
   {
     "path": "/guides/",
-    "title": "AI Pricing & Verification Guides — aiplancheck",
+    "title": "AI Pricing & Verification Guides — AIPlanCheck",
     "description": "Practical verification checklists for checking hidden AI usage limits, web vs. mobile app store fees, VAT rules, and verified discounts without guessed numbers.",
     "date": "2026-12-21"
   },
   {
     "path": "/guides/check-hidden-ai-usage-limits-web-vs-app-store/",
-    "title": "How to Check Hidden AI Usage Limits & Web vs App Store Fees — aiplancheck",
+    "title": "How to Check Hidden AI Usage Limits & Web vs App Store Fees — AIPlanCheck",
     "description": "A first-party price check (2026-12-21) comparing official web prices with Apple App Store prices for ChatGPT, Claude, and Google Gemini in the US and Korea, plus a checklist for rolling usage limits, VAT handling, and receipts.",
     "date": "2026-12-21"
   },
   {
     "path": "/guides/google-ai-student-free-offer-deadline-2026/",
-    "title": "Google AI Student Free Offer: Checklist Before the December 31, 2026 Deadline — aiplancheck",
+    "title": "Google AI Student Free Offer: Checklist Before the December 31, 2026 Deadline — AIPlanCheck",
     "description": "What eligible college students get from Google's 12-month free Google AI offer (AI Pro in the US, AI Plus in Korea, the EU, Japan and other markets), what to check before redeeming by December 31, 2026, and what happens when the free year ends.",
     "date": "2026-12-21"
   },
   {
     "path": "/privacy/",
-    "title": "Privacy Policy — aiplancheck",
+    "title": "Privacy Policy — AIPlanCheck",
     "description": "How aiplancheck handles static-site data, cookies, Google AdSense advertising readiness, and EU/EEA/UK CMP consent management.",
     "date": "2026-12-21"
   },
   {
     "path": "/terms/",
-    "title": "Terms of Service — aiplancheck",
+    "title": "Terms of Service — AIPlanCheck",
     "description": "Informational-only terms, pricing volatility disclaimer, and neutral notice regarding VPN regional billing risks and external Terms of Service.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/chatgpt/",
-    "title": "ChatGPT Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "ChatGPT Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for ChatGPT.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/claude/",
-    "title": "Claude Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Claude Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Claude.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/gemini/",
-    "title": "Gemini Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Gemini Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Gemini.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/grok/",
-    "title": "Grok Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Grok Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Grok.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/microsoft-copilot/",
-    "title": "Microsoft Copilot Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Microsoft Copilot Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Microsoft Copilot.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/midjourney/",
-    "title": "Midjourney Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Midjourney Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Midjourney.",
     "date": "2026-12-21"
   },
   {
     "path": "/tools/perplexity/",
-    "title": "Perplexity Pricing, Hidden Limits, Privacy & Discounts — aiplancheck",
+    "title": "Perplexity Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Perplexity.",
     "date": "2026-12-21"
   }

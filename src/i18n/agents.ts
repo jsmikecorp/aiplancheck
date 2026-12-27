@@ -59,7 +59,7 @@ export interface AgentsTranslations {
 const AGENTS_DICTIONARY: Record<Locale, AgentsTranslations> = {
   en: {
     meta: {
-      title: 'AI Agent Subscription Comparison: Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini & Claude Cowork — aiplancheck',
+      title: 'AI Agent Subscription Pricing 2027 — Dots, Cowork & More | AIPlanCheck',
       description:
         'Compare 5 major AI agents—Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini (formerly Gemini Spark), and Claude Cowork—by included plan, entry price, quota structure, execution environment, and Korea availability.',
     },
@@ -123,7 +123,7 @@ const AGENTS_DICTIONARY: Record<Locale, AgentsTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 에이전트 가격 비교 · 요금제·한국 지원 여부 | AI가격비교',
+      title: '2027 AI 에이전트 요금제 비교 — Dots·Cowork·Grok Bot | AI가격비교',
       description:
         'AI 에이전트 가격 비교입니다. Meta Muse, ChatGPT Dots, Grok Bot, Tasks in Gemini(구 Gemini Spark), Claude Cowork 등 AI 에이전트 5종의 포함 요금제, 시작가, 사용 한도, 실행 환경, 한국 지원 여부를 공식 출처 기준으로 비교합니다.',
     },

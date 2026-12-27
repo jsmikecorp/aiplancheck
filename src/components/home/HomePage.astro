@@ -23,7 +23,7 @@ const websiteJsonLd =
           {
             '@type': 'WebSite',
             name: 'AI가격비교',
-            alternateName: ['ai가격비교', 'AIPlanCheck', 'aiplancheck.net'],
+            alternateName: ['ai가격비교', 'AIPlanCheck', 'AI플랜체크', 'aiplancheck.net'],
             url: 'https://aiplancheck.net/ko/',
             inLanguage: 'ko-KR',
             description:
@@ -32,12 +32,31 @@ const websiteJsonLd =
           {
             '@type': 'Organization',
             name: 'AI가격비교',
-            alternateName: ['ai가격비교', 'AIPlanCheck', 'aiplancheck.net'],
+            alternateName: ['ai가격비교', 'AIPlanCheck', 'AI플랜체크', 'aiplancheck.net'],
             url: 'https://aiplancheck.net/ko/',
           },
         ],
       }
-    : null;
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: 'AIPlanCheck',
+            alternateName: ['AI가격비교', 'AI플랜체크', 'aiplancheck.net'],
+            url: 'https://aiplancheck.net/',
+            inLanguage: 'en',
+            description:
+              'AIPlanCheck compares the real cost of AI subscriptions, including official prices, VAT, app-store markups, hidden usage limits, and verified student deals.',
+          },
+          {
+            '@type': 'Organization',
+            name: 'AIPlanCheck',
+            alternateName: ['AI가격비교', 'AI플랜체크', 'aiplancheck.net'],
+            url: 'https://aiplancheck.net/',
+          },
+        ],
+      };
 ---
 
 {websiteJsonLd && <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />}

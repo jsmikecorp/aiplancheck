@@ -251,7 +251,7 @@ export interface CompareTranslations {
 export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   en: {
     meta: {
-      title: '10-Axis AI Plan Comparison & Effective Cost Calculator — aiplancheck',
+      title: 'ChatGPT vs Claude vs Gemini Pricing 2027 | AIPlanCheck',
       description:
         'Compare ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across 10 axes—pricing, hidden limits, context, privacy, cancellation, Korean localization, and discounts—with an interactive real net cost calculator.',
     },
@@ -554,7 +554,7 @@ export const COMPARE_DICTIONARY: Record<Locale, CompareTranslations> = {
   },
   ko: {
     meta: {
-      title: 'AI 요금 비교 · AI 가격 비교표 | 주요 AI 7종 플랜 비교 | AI가격비교',
+      title: '챗GPT·클로드·제미나이 요금제 비교표 (2027) | AI가격비교',
       description:
         'AI 요금 비교·AI 가격 비교표입니다. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 주요 AI 7종의 유료 요금제를 가격·결제, 무료/숨은 한도, 부가세, 웹 vs 앱스토어 차이, 할인까지 10개 축으로 비교하고 실부담 비용을 계산하세요.',
     },

@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     const slug = extractGuideSlug(entry.id, locale);
     const path = locale === 'ko' ? '/ko/guides/' + slug + '/' : '/guides/' + slug + '/';
     guideByPath.set(path, {
-      title: entry.data.title + (locale === 'ko' ? ' | AI가격비교' : ' — aiplancheck'),
+      title: entry.data.title + (locale === 'ko' ? ' | AI가격비교' : ' — AIPlanCheck'),
       description: entry.data.description,
       date: entry.data.updatedAt ?? entry.data.publishedAt,
     });

@@ -54,10 +54,10 @@ export interface GuidesTranslations {
 const GUIDES_DICTIONARY: Record<Locale, GuidesTranslations> = {
   en: {
     meta: {
-      title: 'AI Pricing & Verification Guides — aiplancheck',
+      title: 'AI Pricing & Verification Guides — AIPlanCheck',
       description:
         'Practical verification checklists for checking hidden AI usage limits, web vs. mobile app store fees, VAT rules, and verified discounts without guessed numbers.',
-      detailTitleTemplate: (guideTitle) => `${guideTitle} — aiplancheck`,
+      detailTitleTemplate: (guideTitle) => `${guideTitle} — AIPlanCheck`,
     },
     breadcrumb: {
       ariaLabel: 'Breadcrumb',
