@@ -19,13 +19,23 @@ const websiteJsonLd =
   locale === 'ko'
     ? {
         '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'AIPlanCheck',
-        alternateName: ['AI플랜체크', 'AI 요금 비교', 'AI 가격 비교', 'aiplancheck'],
-        url: 'https://aiplancheck.net/ko/',
-        inLanguage: 'ko-KR',
-        description:
-          'AI 요금 비교·AI 가격 비교·AI 할인 정보를 공식 출처 기준으로 정리하는 AI 구독 요금제 비교 사이트',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: 'AI가격비교',
+            alternateName: ['ai가격비교', 'AIPlanCheck', 'aiplancheck.net'],
+            url: 'https://aiplancheck.net/ko/',
+            inLanguage: 'ko-KR',
+            description:
+              'AI가격비교는 ChatGPT, Claude, Gemini, Grok 등 AI 구독 요금 비교를 공식 출처 기준으로 정리하는 사이트입니다.',
+          },
+          {
+            '@type': 'Organization',
+            name: 'AI가격비교',
+            alternateName: ['ai가격비교', 'AIPlanCheck', 'aiplancheck.net'],
+            url: 'https://aiplancheck.net/ko/',
+          },
+        ],
       }
     : null;
 ---

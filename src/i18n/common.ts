@@ -497,8 +497,8 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
   },
   ko: {
     site: {
-      name: 'aiplancheck',
-      tagline: '공식 AI 요금제, 숨은 한도, 검증된 할인 혜택 비교 플랫폼.',
+      name: 'AI가격비교',
+      tagline: 'AI가격비교 (AIPlanCheck) · 공식 AI 요금제, 숨은 한도, 검증된 할인 혜택 비교 플랫폼.',
     },
     nav: {
       home: '홈',
@@ -526,7 +526,7 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
       neutralNotice:
         '요금 및 할인 정보는 주기적으로 공식 출처를 검증하며, VPN 등을 이용한 타 국가 우회 결제는 권장하지 않습니다.',
       legalNavAria: '법적 고지 및 안내 링크',
-      copyright: '© 2026 aiplancheck. All rights reserved.',
+      copyright: '© 2026 AI가격비교 (AIPlanCheck). All rights reserved.',
       disclosureNote:
         '공식 출처로 확인되지 않은 수치는 추측하지 않고 검증 예정 상태로 투명하게 표시합니다. 제휴 링크가 포함된 경우 경제적 이해관계를 고지합니다.',
     },
@@ -571,9 +571,9 @@ export const COMMON_DICTIONARY: Record<Locale, CommonTranslations> = {
     },
     home: {
       meta: {
-        title: 'AI 요금 비교·AI 가격 비교·AI 할인 정보 (2026) | AIPlanCheck',
+        title: 'AI가격비교 | ChatGPT·Claude·제미나이·Grok 구독 요금 비교',
         description:
-          'AI 요금 비교·AI 가격 비교·AI 할인 정보를 한곳에서 확인하세요. ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 등 주요 AI 구독 7종의 웹·iOS·Android 정가(부가세 포함/별도)와 AI Agents 5종 요금제를 공식 출처 기준으로 비교합니다.',
+          'AI가격비교에서 AI 구독 요금 비교를 확인하세요. ChatGPT, Claude, Gemini, Grok의 웹·앱 정가와 부가세, 사용 한도, 할인 정보를 공식 출처 기준으로 정리합니다.',
       },
       hero: {
         eyebrow: '글로벌 AI 구독 비교 가이드',

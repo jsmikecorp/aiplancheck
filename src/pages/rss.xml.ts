@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     const slug = extractGuideSlug(entry.id, locale);
     const path = locale === 'ko' ? '/ko/guides/' + slug + '/' : '/guides/' + slug + '/';
     guideByPath.set(path, {
-      title: entry.data.title + ' — aiplancheck',
+      title: entry.data.title + (locale === 'ko' ? ' | AI가격비교' : ' — aiplancheck'),
       description: entry.data.description,
       date: entry.data.updatedAt ?? entry.data.publishedAt,
     });
@@ -88,7 +88,7 @@ export const GET: APIRoute = async ({ site }) => {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    '    <title>AIPlanCheck — AI 요금 비교·AI 가격 비교·AI 할인 정보</title>',
+    '    <title>AI가격비교 (AIPlanCheck) — AI 요금 비교·AI 가격 비교·AI 할인 정보</title>',
     '    <link>' + escapeXml(new URL('/ko/', base).href) + '</link>',
     '    <description>ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, Midjourney 공식 요금제·할인 비교와 AI 에이전트 비교, 검증 가이드 피드</description>',
     '    <language>ko</language>',
