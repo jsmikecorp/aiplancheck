@@ -58,7 +58,8 @@ const isInitialUnavailable =
   initialCalc.annualTotal === null;
 
 const discountsHref = getLocalizedPath('/discounts', locale);
-const toolDetailBase = getLocalizedPath('/tools', locale);
+const toolDetailHref = (slug: string) => getLocalizedPath('/tools/' + slug, locale);
+const toolDetailHrefs = Object.fromEntries(tools.map((tool) => [tool.slug, toolDetailHref(tool.slug)]));
 
 const clientPayload = {
   locale,
@@ -72,7 +73,7 @@ const clientPayload = {
   discounts,
   fx,
   discountsHref,
-  toolDetailBase,
+  toolDetailHrefs,
   labels: {
     pendingPlanOptionLabel: t.calculator.pendingPlanOptionLabel,
     regions: t.calculator.regions,
@@ -457,7 +458,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             id="calc-detail-link"
-            href={`${toolDetailBase}${defaultTool.slug}/`}
+            href={toolDetailHref(defaultTool.slug)}
             class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
           >
             {t.calculator.result.viewToolDetailCta}
@@ -514,7 +515,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
     discounts: Discount[];
     fx: FxData;
     discountsHref: string;
-    toolDetailBase: string;
+    toolDetailHrefs: Record<string, string>;
     labels: {
       pendingPlanOptionLabel: string;
       regions: CompareTranslations['calculator']['regions'];
@@ -526,7 +527,7 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
   const payloadEl = document.getElementById('compare-calculator-payload');
   if (payloadEl?.textContent) {
     const payload = JSON.parse(payloadEl.textContent) as CalculatorPayload;
-    const { locale, tools, discounts, fx, labels, toolDetailBase } = payload;
+    const { locale, tools, discounts, fx, labels, toolDetailHrefs } = payload;
     const res = labels.result;
 
     const toolBySlug = new Map<string, Tool>(tools.map((tool) => [tool.slug, tool]));
@@ -1003,7 +1004,10 @@ const safeJsonPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
       }
 
       if (detailLinkEl) {
-        detailLinkEl.href = `${toolDetailBase}${tool.slug}/`;
+        const detailHref = toolDetailHrefs[tool.slug];
+        if (detailHref) {
+          detailLinkEl.href = detailHref;
+        }
       }
       if (officialLinkEl) {
         officialLinkEl.href = tool.source_url;

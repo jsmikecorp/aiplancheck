@@ -1,0 +1,7 @@
+# /tools/ and /ko/tools/ have no index page (only /tools/<slug>/ exists).
+# Googlebot found the "/tools/" string in the compare calculator JSON (removed separately).
+# Send both forms to the comparison page instead of returning 404.
+/tools       /compare/     301
+/tools/      /compare/     301
+/ko/tools    /ko/compare/  301
+/ko/tools/   /ko/compare/  301
