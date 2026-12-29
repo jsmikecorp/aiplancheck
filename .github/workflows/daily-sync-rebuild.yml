@@ -56,23 +56,37 @@ jobs:
       - name: Check for data changes
         id: data_diff
         run: |
-          if git diff --quiet -- src/data/; then
+          # Until 2027-01-06 17:00 KST, deploy only for real content changes.
+          # From that instant, restore the original daily deployment behaviour.
+          cutoff=$(date -d '2027-01-06T17:00:00+09:00' +%s)
+          now=$(date +%s)
+          if [ "$now" -lt "$cutoff" ]; then
+            node scripts/daily-sync-decision.mjs
+          elif git diff --quiet -- src/data/; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "commit_message=chore(data): daily sync from sheets/fx" >> "$GITHUB_OUTPUT"
+            echo "trigger_hook=true" >> "$GITHUB_OUTPUT"
           else
+            code=$?
+            if [ "$code" -ne 1 ]; then exit "$code"; fi
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "commit_message=chore(data): daily sync from sheets/fx" >> "$GITHUB_OUTPUT"
+            echo "trigger_hook=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push updated SSOT JSON
         if: steps.data_diff.outputs.changed == 'true'
+        env:
+          COMMIT_MESSAGE: ${{ steps.data_diff.outputs.commit_message }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/*.json
-          git commit -m "chore(data): daily sync from sheets/fx"
+          git commit -m "$COMMIT_MESSAGE"
           git push origin HEAD:main
 
       - name: Trigger Netlify Build Hook (no data diff)
-        if: steps.data_diff.outputs.changed == 'false'
+        if: steps.data_diff.outputs.changed == 'false' && steps.data_diff.outputs.trigger_hook == 'true'
         env:
           NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
         run: |
