@@ -163,7 +163,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         eyebrow: 'Privacy & Cookies',
         heading: 'Privacy Policy',
         lead: 'aiplancheck serves prebuilt web pages. We do not require accounts, store user payment details, or run server-side databases that build profiles of users.',
-        lastUpdated: LEGAL_LAST_UPDATED,
+        lastUpdated: '2026-12-29',
         sections: [
           {
             id: 'data-collected',
@@ -427,7 +427,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         eyebrow: '개인정보 · 쿠키',
         heading: '개인정보 처리방침',
         lead: 'aiplancheck는 미리 만들어 둔 웹페이지를 제공하며 회원가입, 결제 정보 수집, 별도의 서버 사용자 성향 분석용 데이터베이스를 운영하지 않습니다.',
-        lastUpdated: LEGAL_LAST_UPDATED,
+        lastUpdated: '2026-12-29',
         sections: [
           {
             id: 'data-collected',
