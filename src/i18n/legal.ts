@@ -95,9 +95,9 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
           'If a service status ever changes to affiliate, this table and the corresponding tool page will display full FTC and KFTC disclosures.',
       },
       privacyCmpBox: {
-        badge: 'EU / EEA / UK Consent Slot',
-        heading: 'Google-Certified CMP (Funding Choices)',
-        body: 'Our base layout reserves a dedicated consent-management slot before any Google AdSense script loads so EU/EEA/UK visitors receive compliant consent controls before personalized ads are served.',
+        badge: 'EU / EEA / UK Advertising Consent',
+        heading: 'Google-Certified Ad Consent Service (Funding Choices)',
+        body: 'In the future, we plan to provide EU/EEA/UK visitors with a Google-certified consent service before Google AdSense loads, so they can make their choices before personalized ads are served.',
       },
       contactCard: {
         badge: 'Direct Contact',
@@ -162,7 +162,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         },
         eyebrow: 'Privacy & Cookies',
         heading: 'Privacy Policy',
-        lead: 'aiplancheck is a static website (SSG). We do not require accounts, store user payment details, or run server-side profiling databases.',
+        lead: 'aiplancheck serves prebuilt web pages. We do not require accounts, store user payment details, or run server-side databases that build profiles of users.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
@@ -177,21 +177,20 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'cookies-storage',
             heading: '2. Cookies & Local Browser Behavior',
             paragraphs: [
-              'Our core site does not force automatic GeoIP or Accept-Language redirects and does not set cross-site tracking cookies for language selection.',
+              'Our core site does not automatically redirect you based on your location or browser language and does not set cross-site tracking cookies for language selection.',
               'Your hosting provider may maintain minimal standard server access logs (such as IP address, timestamp, and requested URL) strictly for security and operational reliability.',
             ],
           },
           {
             id: 'adsense-cmp',
-            heading: '3. Google AdSense & EU CMP Consent Management',
+            heading: '3. Google AdSense & EU Advertising Consent Management',
             paragraphs: [
               'When Google AdSense is enabled in production, Google and its third-party advertising vendors may use cookies or local identifiers to serve ads based on prior visits to this site or other websites, subject to your consent choices.',
-              'Before any AdSense script executes for visitors in the European Union (EU), European Economic Area (EEA), or United Kingdom (UK), a Google-certified Consent Management Platform (Funding Choices) will be integrated into the dedicated CMP slot in our base layout.',
+              'Before any AdSense script executes for visitors in the European Union (EU), European Economic Area (EEA), or United Kingdom (UK), a Google-certified advertising consent management service (Funding Choices) will be introduced on this site.',
             ],
             bullets: [
-              'EU/EEA/UK visitors can accept, reject, or manage ad personalization preferences directly via the CMP prompt when active.',
+              'EU/EEA/UK visitors can accept, reject, or manage ad personalization preferences directly via the consent prompt when this service is active.',
               'Users worldwide may manage Google ad personalization settings through their Google Ads Settings account page.',
-              'Our static publisher authorization file will be hosted at /ads.txt once approved.',
             ],
           },
           {
@@ -360,9 +359,9 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
           '추후 특정 서비스가 제휴(affiliate)로 전환될 경우 본 표와 해당 도구 상세 페이지 상·하단에 FTC 및 공정위 기준 고지 문구가 함께 노출됩니다.',
       },
       privacyCmpBox: {
-        badge: 'EU / EEA / UK 동의 관리 슬롯',
-        heading: 'Google 인증 CMP (Funding Choices)',
-        body: '공통 레이아웃(BaseLayout)에 Google AdSense 스크립트보다 먼저 실행되는 EU/EEA/UK 방문자용 동의 관리 슬롯을 확보해 두어, 향후 광고 연동 시 적법한 동의 절차를 거칠 수 있도록 설계했습니다.',
+        badge: 'EU / EEA / UK 광고 동의 안내',
+        heading: 'Google 인증 광고 동의 서비스 (Funding Choices)',
+        body: '향후 광고를 제공할 때에는 Google AdSense가 로드되기 전에 EU/EEA/UK 방문자를 위한 Google 인증 동의 서비스를 도입하여, 적법한 동의 절차를 거칠 수 있도록 할 예정입니다.',
       },
       contactCard: {
         badge: '공식 문의 이메일',
@@ -427,7 +426,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         },
         eyebrow: '개인정보 · 쿠키',
         heading: '개인정보 처리방침',
-        lead: 'aiplancheck는 정적 웹(SSG)으로 운영되며 회원가입, 결제 정보 수집, 별도의 서버 사용자 프로파일링 DB를 운영하지 않습니다.',
+        lead: 'aiplancheck는 미리 만들어 둔 웹페이지를 제공하며 회원가입, 결제 정보 수집, 별도의 서버 사용자 성향 분석용 데이터베이스를 운영하지 않습니다.',
         lastUpdated: LEGAL_LAST_UPDATED,
         sections: [
           {
@@ -442,21 +441,20 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
             id: 'cookies-storage',
             heading: '2. 쿠키 및 브라우저 동작',
             paragraphs: [
-              '본 사이트는 브라우저 언어 또는 IP(GeoIP) 기반의 강제 자동 리다이렉트를 사용하지 않으며, 언어 전환은 사용자가 직접 누르는 링크로만 제공됩니다.',
-              '정적 호스팅 사업자는 보안과 서비스 안정성 유지를 위해 최소한의 접속 로그(IP, 요청 시각, URL 등)를 처리할 수 있습니다.',
+              '본 사이트는 브라우저 언어 또는 IP 주소로 추정한 위치에 따라 사용자를 자동으로 다른 페이지로 이동시키지 않으며, 언어 전환은 사용자가 직접 누르는 링크로만 제공됩니다.',
+              '웹사이트 호스팅 사업자는 보안과 서비스 안정성 유지를 위해 최소한의 접속 로그(IP, 요청 시각, URL 등)를 처리할 수 있습니다.',
             ],
           },
           {
             id: 'adsense-cmp',
-            heading: '3. Google AdSense 및 EU CMP 동의 관리',
+            heading: '3. Google AdSense 및 EU 광고 동의 관리',
             paragraphs: [
               '향후 Google AdSense가 정식 활성화될 경우, Google 및 제휴 광고 사업자는 방문 기록에 기반한 광고 제공을 위해 쿠키 또는 로컬 식별자를 사용할 수 있습니다.',
-              'EU, EEA, 영국(UK) 방문자에게는 광고 스크립트 실행 전 Google 인증 동의 관리 플랫폼(Funding Choices)을 통해 개인화 광고 동의·거부·설정 변경 선택권을 제공할 수 있도록 공통 레이아웃에 전용 CMP 슬롯을 사전 확보해 두었습니다.',
+              'EU, EEA, 영국(UK) 방문자에게는 광고 스크립트 실행 전 Google 인증 동의 관리 서비스(Funding Choices)를 도입하여 개인화 광고 동의·거부·설정 변경 선택권을 제공할 예정입니다.',
             ],
             bullets: [
-              'EU/EEA/UK 방문자는 CMP가 활성화되면 안내 창에서 광고 동의 여부를 직접 선택·철회할 수 있습니다.',
+              'EU/EEA/UK 방문자는 이 동의 관리 서비스가 활성화되면 안내 창에서 광고 동의 여부를 직접 선택·철회할 수 있습니다.',
               '모든 이용자는 Google 계정 광고 설정 페이지에서 개인 맞춤 광고를 관리할 수 있습니다.',
-              'AdSense 승인 완료 시 정적 퍼블리셔 인증 파일이 /ads.txt 경로에 배치됩니다.',
             ],
           },
           {
