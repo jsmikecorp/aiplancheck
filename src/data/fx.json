@@ -1,11 +1,11 @@
 {
   "base_currency": "USD",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
   "verification_status": "verified",
   "rates": {
-    "KRW": 1334.75,
-    "EUR": 0.93502,
-    "JPY": 161.95
+    "KRW": 1339.4,
+    "EUR": 0.93659,
+    "JPY": 162.57
   },
   "default_vat_rates": {
     "US": 0,

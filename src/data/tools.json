@@ -96,9 +96,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 8,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -173,9 +173,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 19.99,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -250,9 +250,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 100,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -327,9 +327,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 200,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
@@ -404,9 +404,9 @@
               "vat_included": false
             },
             "ios": {
-              "amount": null,
+              "amount": 500,
               "currency": "USD",
-              "vat_included": null
+              "vat_included": false
             },
             "android": {
               "amount": null,
