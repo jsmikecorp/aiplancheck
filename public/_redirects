@@ -5,3 +5,7 @@
 /tools/      /compare/     301
 /ko/tools    /ko/compare/  301
 /ko/tools/   /ko/compare/  301
+
+# The default Netlify subdomain serves a duplicate copy; send it to the canonical domain.
+https://aiplancheck.netlify.app/*   https://aiplancheck.net/:splat   301!
+http://aiplancheck.netlify.app/*    https://aiplancheck.net/:splat   301!
