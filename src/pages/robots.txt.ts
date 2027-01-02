@@ -11,6 +11,9 @@ export const GET: APIRoute = ({ site }) => {
     'User-agent: Yeti',
     'Allow: /',
     '',
+    '# AI search crawlers may also access public pages (same rule as User-agent: *)',
+    '# Googlebot, Bingbot, Yeti, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended',
+    '',
     `Sitemap: ${sitemapUrl}`,
     '',
   ].join('\n');

@@ -102,6 +102,53 @@ import NoTranslateText from '../NoTranslateText.astro';
       <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
         <NoTranslateText text={entry.data.title} />
       </h1>
+      {entry.data.translationKey === 'google-ai-student-free-offer-deadline-2026' && (
+        <aside id="offer-ended-notice" role="note" class="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950">
+          {locale === 'ko' ? (
+            <div class="space-y-3">
+              <h2 class="text-lg font-bold">마감 종료: Google AI 학생 1년 무료 혜택</h2>
+              <p>
+                Google AI Pro(미국)와 Google AI Plus(한국 등 미국 외 지역) 학생 무료 혜택의 신청은 2026년 12월 31일에 끝났습니다.
+                2027-01-02에 확인한 <a class="underline font-semibold" href="https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/">Google 공식 블로그</a>, <a class="underline font-semibold" href="https://gemini.google/us/students/?hl=en">Google 학생 페이지</a>, <a class="underline font-semibold" href="https://one.google.com/offer/studentoffer8">공식 약관</a>에는 연장 안내가 없습니다.
+                아래 내용은 마감 전에 정리한 이전 안내입니다.
+              </p>
+              <h3 class="font-bold">2027년에 확인할 수 있는 대안</h3>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  <a class="underline font-semibold" href="https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro">Perplexity Education Pro</a>:
+                  SheerID로 인증한 학생과 교직원에게 perplexity.ai 웹 결제 시 할인된 Education Pro를 제공합니다(2027-01-02 확인).
+                </li>
+                <li>
+                  Gemini 앱의 학생 허브, 학습 노트북, 연습 퀴즈 등 학습 도구는 로그인한 일반 사용자에게도 제공됩니다.
+                  <a class="underline font-semibold" href="https://gemini.google/us/students/?hl=en">Google Gemini 학생 페이지</a>
+                </li>
+              </ul>
+              <p><a class="underline font-semibold" href="/ko/discounts/">AI 할인 정보 모아보기</a></p>
+            </div>
+          ) : (
+            <div class="space-y-3">
+              <h2 class="text-lg font-bold">Offer ended: Google AI one-year free student offer</h2>
+              <p>
+                Redemption of the free student offers for Google AI Pro (US) and Google AI Plus (eligible markets outside the US) ended on December 31, 2026.
+                Checked on 2027-01-02, the <a class="underline font-semibold" href="https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/">official Google blog</a>, <a class="underline font-semibold" href="https://gemini.google/us/students/?hl=en">Google student page</a>, and <a class="underline font-semibold" href="https://one.google.com/offer/studentoffer8">offer terms</a> do not announce an extension.
+                The content below is the earlier guidance prepared before the deadline.
+              </p>
+              <h3 class="font-bold">Alternatives to consider in 2027</h3>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  <a class="underline font-semibold" href="https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro">Perplexity Education Pro</a>:
+                  Students and educators verified through SheerID can get discounted Education Pro through perplexity.ai (checked 2027-01-02).
+                </li>
+                <li>
+                  The Gemini app's student hub, study notebooks, and practice quizzes are available to signed-in consumer users.
+                  <a class="underline font-semibold" href="https://gemini.google/us/students/?hl=en">Google Gemini for Students</a>
+                </li>
+              </ul>
+              <p><a class="underline font-semibold" href="/discounts/">Browse the AI discounts hub</a></p>
+            </div>
+          )}
+        </aside>
+      )}
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
         <NoTranslateText text={entry.data.description} />
       </p>

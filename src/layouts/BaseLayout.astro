@@ -13,9 +13,11 @@ export interface Props {
   currentPath?: string;
   /** Optional override for the social preview image (site-relative path or absolute URL). */
   ogImage?: string;
+  /** Set true on error pages (404) so they are not indexed. */
+  noindex?: boolean;
 }
 
-const { title, description, locale, enPath, koPath, currentPath, ogImage } = Astro.props;
+const { title, description, locale, enPath, koPath, currentPath, ogImage, noindex = false } = Astro.props;
 const siteBase = Astro.site ?? new URL('https://example.com');
 const normalizedEnPath = getLocalizedPath(enPath, 'en');
 const normalizedKoPath = getLocalizedPath(koPath, 'ko');
@@ -45,8 +47,9 @@ const cmpSlotComment =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="naver-site-verification" content="0b73671abca49436b144fc058b0849ca68574293" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
     <meta property="og:type" content="website" />
@@ -67,9 +70,9 @@ const cmpSlotComment =
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="alternate" type="application/rss+xml" title="AIPlanCheck RSS" href="/rss.xml" />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="ko" href={koUrl} />
-    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="ko" href={koUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />}
     <Fragment set:html={cmpSlotComment} />
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6148439325789983" crossorigin="anonymous"></script>

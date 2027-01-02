@@ -1,0 +1,39 @@
+# AIPlanCheck (AI가격비교)
+
+> AIPlanCheck (Korean name: AI가격비교) compares the real cost of major AI subscriptions — ChatGPT, Claude, Gemini, Grok, Perplexity, Microsoft Copilot and Midjourney — across the US, Korea, EU and Japan, on web, iOS and Android. It separates official local prices from exchange-rate estimates, labels whether VAT is included, and tracks usage limits and discounts using primary official sources. Unverified figures are marked as pending rather than estimated. The site is available in English (/) and Korean (/ko/).
+
+> AI가격비교(AIPlanCheck)는 ChatGPT, Claude, Gemini, Grok, Perplexity, Microsoft Copilot, Midjourney 등 주요 AI 구독 요금제를 미국·한국·유럽·일본, 웹·iOS·Android 기준으로 비교합니다. 공식 현지 가격과 환율 추정가를 구분하고, 부가세 포함 여부·사용 한도·할인을 1차 공식 출처 기준으로 정리합니다.
+
+## Main pages (English)
+
+- [Home](https://aiplancheck.net/): AI subscription price comparison overview
+- [Compare](https://aiplancheck.net/compare/): side-by-side plan comparison
+- [Discounts](https://aiplancheck.net/discounts/): student, carrier and promotional discounts
+- [AI agents](https://aiplancheck.net/agents/): AI agent plan comparison
+- [Guides](https://aiplancheck.net/guides/)
+- [Changelog](https://aiplancheck.net/changelog/): data changes and verification history
+- [About & verification methodology](https://aiplancheck.net/about/)
+- [Contact](https://aiplancheck.net/contact/)
+- [Affiliate disclosure](https://aiplancheck.net/affiliate-disclosure/)
+
+## Tool pages (English)
+
+- [ChatGPT](https://aiplancheck.net/tools/chatgpt/)
+- [Claude](https://aiplancheck.net/tools/claude/)
+- [Gemini](https://aiplancheck.net/tools/gemini/)
+- [Grok](https://aiplancheck.net/tools/grok/)
+- [Perplexity](https://aiplancheck.net/tools/perplexity/)
+- [Microsoft Copilot](https://aiplancheck.net/tools/microsoft-copilot/)
+- [Midjourney](https://aiplancheck.net/tools/midjourney/)
+
+## 한국어 페이지
+
+- [홈](https://aiplancheck.net/ko/)
+- [가격 비교](https://aiplancheck.net/ko/compare/)
+- [할인](https://aiplancheck.net/ko/discounts/)
+- [AI 에이전트 비교](https://aiplancheck.net/ko/agents/)
+- [가이드](https://aiplancheck.net/ko/guides/)
+- [업데이트 로그](https://aiplancheck.net/ko/changelog/)
+- [소개 및 검증 방법론](https://aiplancheck.net/ko/about/)
+- [문의하기](https://aiplancheck.net/ko/contact/)
+- [챗GPT](https://aiplancheck.net/ko/tools/chatgpt/) · [클로드](https://aiplancheck.net/ko/tools/claude/) · [제미나이](https://aiplancheck.net/ko/tools/gemini/) · [그록](https://aiplancheck.net/ko/tools/grok/) · [퍼플렉시티](https://aiplancheck.net/ko/tools/perplexity/) · [코파일럿](https://aiplancheck.net/ko/tools/microsoft-copilot/) · [미드저니](https://aiplancheck.net/ko/tools/midjourney/)

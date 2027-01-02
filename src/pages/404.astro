@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found (404) — AIPlanCheck"
+  description="The page you requested could not be found. Use the links below to continue. 요청하신 페이지를 찾을 수 없습니다."
+  locale="en"
+  enPath="/" 
+  koPath="/ko/"
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl py-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">Page not found (404)</h1>
+    <p class="mt-3 text-slate-600">The page may have moved or no longer exists. Try one of these pages.</p>
+    <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+      <li><a class="text-indigo-700 underline" href="/">AIPlanCheck home</a></li>
+      <li><a class="text-indigo-700 underline" href="/compare/">Compare AI subscription prices</a></li>
+      <li><a class="text-indigo-700 underline" href="/discounts/">AI subscription discounts</a></li>
+      <li><a class="text-indigo-700 underline" href="/guides/">Guides</a></li>
+      <li><a class="text-indigo-700 underline" href="/agents/">AI agents comparison</a></li>
+      <li><a class="text-indigo-700 underline" href="/changelog/">Changelog</a></li>
+    </ul>
+
+    <h2 class="mt-10 text-2xl font-bold tracking-tight text-slate-900" lang="ko">페이지를 찾을 수 없습니다 (404)</h2>
+    <p class="mt-3 text-slate-600" lang="ko">주소가 바뀌었거나 삭제된 페이지일 수 있습니다. 아래 한국어 페이지로 이동해 주세요.</p>
+    <ul class="mt-6 grid gap-2 sm:grid-cols-2" lang="ko">
+      <li><a class="text-indigo-700 underline" href="/ko/">AI가격비교 홈</a></li>
+      <li><a class="text-indigo-700 underline" href="/ko/compare/">AI 구독 가격 비교</a></li>
+      <li><a class="text-indigo-700 underline" href="/ko/discounts/">AI 구독료 할인</a></li>
+      <li><a class="text-indigo-700 underline" href="/ko/guides/">가이드</a></li>
+      <li><a class="text-indigo-700 underline" href="/ko/agents/">AI 에이전트 비교</a></li>
+      <li><a class="text-indigo-700 underline" href="/ko/changelog/">업데이트 로그</a></li>
+    </ul>
+  </section>
+</BaseLayout>

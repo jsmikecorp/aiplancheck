@@ -117,7 +117,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         eyebrow: 'About the Platform',
         heading: 'About AIPlanCheck',
         lead: 'An independent static reference built to compare official AI subscription prices, hidden usage limits, tax handling, and verified eligibility discounts without guesswork.',
-        lastUpdated: LEGAL_LAST_UPDATED,
+        lastUpdated: '2027-01-02',
         sections: [
           {
             id: 'purpose',
@@ -150,6 +150,15 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
               'Weekly check: Review official pricing pages, web vs. mobile app store fees, usage limits, and privacy/refund terms for tracked tools.',
               'Daily check: Audit active and expiring-soon discounts, removing expired offers automatically at build time.',
               'Public audit trail: Every confirmed update and verification timestamp is recorded in the Changelog.',
+            ],
+          },
+          {
+            id: 'ai-disclosure',
+            heading: "4. AI Use Disclosure",
+            paragraphs: [
+              "AIPlanCheck lists AI subscription services, but the site itself does not call a generative AI service while you use it. Price comparisons, calculators, and the three-step finder use data collected from official vendor pricing sources and the site's own calculation rules.",
+              "Guide and article text may be drafted with the help of AI tools and is reviewed by the site operator before publication.",
+              "This content is for reference only and does not constitute financial, medical, or legal advice. Please check the official vendor page for current prices and terms before subscribing.",
             ],
           },
         ],
@@ -381,7 +390,7 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
         eyebrow: '플랫폼 소개',
         heading: 'AI가격비교 소개',
         lead: '추측성 수치를 배제하고 공식 AI 구독 가격, 숨은 사용량 한도, 부가세 포함 여부 및 검증된 할인 혜택을 투명하게 비교하는 정적(SSG) 정보 플랫폼입니다.',
-        lastUpdated: LEGAL_LAST_UPDATED,
+        lastUpdated: '2027-01-02',
         sections: [
           {
             id: 'purpose',
@@ -414,6 +423,15 @@ const LEGAL_DICTIONARY: Record<Locale, LegalLocaleDictionary> = {
               '주간 점검: 추적 대상 도구의 공식 가격 페이지, 웹·앱스토어 결제 차이, 사용량 한도 및 개인정보·환불 약관 변동 여부를 확인합니다.',
               '일간 점검: 진행 중이거나 마감이 임박한 할인 혜택을 점검하고 만료된 항목은 빌드 기준일 기준으로 자동 제외합니다.',
               '변경 이력 공개: 확인된 변경 내역과 최종 검증일은 변경 이력(Changelog) 페이지에 날짜 역순으로 기록합니다.',
+            ],
+          },
+          {
+            id: 'ai-disclosure',
+            heading: "4. AI 활용 안내",
+            paragraphs: [
+              "AI가격비교는 AI 구독 서비스를 비교하는 사이트이지만, 이용 중에 생성형 AI를 직접 호출하지 않습니다. 가격 비교, 계산기, 3단계 찾기 기능은 각 서비스의 공식 가격 출처에서 수집한 데이터와 사이트의 자체 계산 규칙을 사용합니다.",
+              "가이드·기사 본문은 AI 도구를 활용해 초안을 작성할 수 있으며, 운영자가 발행 전에 검토합니다.",
+              "이 사이트의 정보는 참고용이며 금융·의료·법률 조언이 아닙니다. 구독 전에는 공식 판매처에서 최신 가격과 조건을 확인해 주세요.",
             ],
           },
         ],
