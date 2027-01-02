@@ -104,6 +104,7 @@ GitHub는 파일과 수정 기록을 보관하는 곳이고, Netlify는 그 파�
 - [Gemini 요금제](/ko/tools/gemini/) · [Grok 요금제](/ko/tools/grok/) · [AI 요금 비교 계산기](/ko/compare/)
 - 같은 경험담의 다른 각도: [20년 로또 구매자가 만든 무료 번호 생성기 이야기](https://lottogpt.co.kr/guide/20-year-lotto-buyer-number-generator/) · [사주 궁합을 썸 테스트에 붙인 이유](https://ssumnam.com/guide/why-saju-compatibility-on-ssum-test/)
 - 썸남 테스트를 만든 이야기: [썸남 테스트 제작기](https://ssumnam.com/guide/how-ssumnam-was-made/)
+- 이어지는 경험담: [AI 판독기 웹앱을 만든 비개발자 이야기](/ko/guides/ai-detector-web-app-gemini-grok/)
 
 ## 출처
 

@@ -94,6 +94,7 @@ screenshotSlots: []
 - 결제 전 점검 항목: [AI 숨은 사용량 한도와 웹 vs 앱스토어 결제 수수료 확인 체크리스트](/ko/guides/check-hidden-ai-usage-limits-web-vs-app-store/)
 - 검증된 할인·학생 혜택: [AI 할인 정보](/ko/discounts/)
 - 정가로만 구독하던 시절 이야기: [AI 구독 정가로만 내던 시절](/ko/guides/i-paid-full-price-for-every-ai/)
+- 이어지는 경험담: [AI 판독기 웹앱을 만든 비개발자 이야기](/ko/guides/ai-detector-web-app-gemini-grok/)
 
 ## 출처
 

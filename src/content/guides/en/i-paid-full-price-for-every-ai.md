@@ -99,5 +99,6 @@ Before your next billing date, pull up the list of subscriptions you pay for —
 - Current verified student, teacher, and promotional discounts: [AI discounts](/discounts/)
 - Which plans include the 5 AI agents: [AI agent comparison](/agents/)
 - Check the difference between web and app store payments: [How to Check Hidden AI Usage Limits & Web vs App Store Fees](/guides/check-hidden-ai-usage-limits-web-vs-app-store/)
+- Later in the series: [I built an AI detector web app as a non-developer](/guides/ai-detector-web-app-gemini-grok/)
 
 Prices, limits, and discount terms can change at any time. Always check the final amount on the checkout screen before subscribing.

@@ -101,5 +101,6 @@ AI 서비스들은 학생·교사 할인이나 기간 한정 프로모션을 자
 - 현재 검증된 학생·교사·프로모션 할인: [AI 할인 정보](/ko/discounts/)
 - AI 에이전트 5종이 어떤 플랜에 포함되는지: [AI 에이전트 비교](/ko/agents/)
 - 웹과 앱스토어 결제 차이 점검: [AI 숨은 사용량 한도와 웹 vs 앱스토어 결제 수수료 확인 체크리스트](/ko/guides/check-hidden-ai-usage-limits-web-vs-app-store/)
+- 이어지는 경험담: [AI 판독기 웹앱을 만든 비개발자 이야기](/ko/guides/ai-detector-web-app-gemini-grok/)
 
 가격, 한도, 할인 조건은 언제든 바뀔 수 있습니다. 구독 전 결제 화면의 최종 금액을 반드시 확인하세요.

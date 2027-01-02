@@ -96,6 +96,7 @@ Cancel where you paid. If you subscribed through <span translate="no" class="not
 - Checklist before paying: [Hidden AI usage limits and web vs app store fees](/guides/check-hidden-ai-usage-limits-web-vs-app-store/)
 - Verified discounts and student offers: [AI discounts](/discounts/)
 - Paying full price for every AI: [I paid full price for every AI subscription](/guides/i-paid-full-price-for-every-ai/)
+- Later in the series: [I built an AI detector web app as a non-developer](/guides/ai-detector-web-app-gemini-grok/)
 
 ## Sources
 

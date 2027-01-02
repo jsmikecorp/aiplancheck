@@ -104,6 +104,7 @@ I cannot say that a paid plan is required. Try the free plan first, and compare 
 - [Gemini plans](/tools/gemini/) · [Grok plans](/tools/grok/) · [AI price comparison](/compare/)
 - Same experience from other angles: [a 20-year lottery buyer's free number generator story](https://lottogpt.co.kr/guide/20-year-lotto-buyer-number-generator/) · [why saju compatibility was added to the crush test](https://ssumnam.com/guide/why-saju-compatibility-on-ssum-test/) (Korean)
 - How the crush test was made: [ssumnam making-of story](https://ssumnam.com/guide/how-ssumnam-was-made/) (Korean)
+- Later in the series: [I built an AI detector web app as a non-developer](/guides/ai-detector-web-app-gemini-grok/)
 
 ## Sources
 
