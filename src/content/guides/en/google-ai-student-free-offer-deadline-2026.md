@@ -1,18 +1,18 @@
 ---
-title: "Google AI Student Free Offer: Checklist Before the December 31, 2026 Deadline"
-description: "What eligible college students get from Google's 12-month free Google AI offer (AI Pro in the US, AI Plus in Korea, the EU, Japan and other markets), what to check before redeeming by December 31, 2026, and what happens when the free year ends."
+title: "Google AI Student Free Offer Ended on December 31, 2026: 2027 Alternatives"
+description: "Google's 12-month free student offer for Google AI Pro and Google AI Plus ended on December 31, 2026. Review the former terms, renewal billing, and alternatives for 2027."
 locale: "en"
 translationKey: "google-ai-student-free-offer-deadline-2026"
 publishedAt: "2026-12-21"
-updatedAt: "2026-12-21"
-lastVerified: "2026-12-21"
+updatedAt: "2027-01-02"
+lastVerified: "2027-01-02"
 category: "discounts"
 isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
-  - "Google's official blog (Aug 19, 2026) says eligible US college students can get one year of Google AI Pro free, and eligible college students outside the US one year of Google AI Plus free; both must be redeemed by December 31, 2026."
-  - "A valid form of payment is required at sign-up, and the plan automatically charges the standard monthly price after the free year unless cancelled earlier."
-  - "As of 2026-12-21, the official blog still lists the December 31, 2026 deadline and no extension was found; the student hub at gemini.google.com/students returned an error during our check."
+  - "Google's 12-month free student offer ended on December 31, 2026. No official extension was found when checking on 2027-01-02."
+  - "For students who already redeemed the offer, the plan automatically charges the standard monthly price after the free year unless cancelled earlier."
+  - "Perplexity Education Pro is an officially documented alternative: verified students and educators can get a discounted subscription."
 screenshotSlots: []
 ---
 
@@ -59,11 +59,8 @@ According to the official Google AI plans page, usage limits in the <span transl
 
 ## Deadline Status
 
-- **Official source:** The footnotes of the [official blog post](https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/) still say "Redeem until December 31, 2026" as checked on 2026-12-21.
-- **Extension:** No official extension notice was found.
-- **Student hub:** `gemini.google.com/students`, the claim page named in the blog, returned a server error (HTTP 500) during our check, so the live claim flow could not be verified. Try again later or open it from the <span translate="no" class="notranslate">Gemini</span> app.
-
-We will re-check the offer right after the deadline and update this guide if the status changes.
+- **Ended:** Redemption ended on December 31, 2026.
+- **Rechecked on 2027-01-02:** The [official Google blog](https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/), [Google student page](https://gemini.google/us/students/?hl=en), and [offer terms](https://one.google.com/offer/studentoffer8) still list December 31, 2026 as the redemption deadline. No official extension was found.
 
 ## Related Checks
 

@@ -1,20 +1,20 @@
 ---
-title: "Google AI 학생 1년 무료 혜택, 2026년 12월 31일 마감 전 체크리스트"
-description: "Google의 대학생 대상 12개월 무료 혜택(미국 Google AI Pro, 한국·EU·일본 등 Google AI Plus)의 대상·조건, 2026년 12월 31일 마감 전 확인할 항목, 무료 기간 종료 후 자동 결제 금액과 해지 점검 방법을 공식 자료 기준으로 정리했습니다."
-seoTitle: "제미나이 대학생 무료 2026 마감"
-seoDescription: "제미나이 대학생 무료 대상·조건, 2026년 12월 31일 마감 전 확인 항목, 종료 후 자동 결제 금액과 해지 점검을 정리했습니다."
+title: "Google AI 학생 1년 무료 혜택 마감, 2027 대안"
+description: "Google AI 학생 12개월 무료 혜택은 2026년 12월 31일에 끝났습니다. 기존 조건, 무료 기간 종료 후 결제, 2027년에 이용할 수 있는 대안을 확인하세요."
+seoTitle: "제미나이 대학생 무료 혜택 마감·2027 대안"
+seoDescription: "제미나이 대학생 무료 혜택은 2026년 12월 31일 마감됐습니다. 기존 이용자 자동 결제와 2027년 대안을 확인하세요."
 locale: "ko"
 translationKey: "google-ai-student-free-offer-deadline-2026"
 publishedAt: "2026-12-21"
-updatedAt: "2026-12-21"
-lastVerified: "2026-12-21"
+updatedAt: "2027-01-02"
+lastVerified: "2027-01-02"
 category: "discounts"
 isDraft: false
 hasOriginalScreenshots: false
 summaryPoints:
-  - "Google 공식 블로그(2026-08-19)에 따르면 미국 대학생은 Google AI Pro 1년, 미국 외 대학생은 Google AI Plus 1년을 무료로 받을 수 있으며, 두 혜택 모두 2026년 12월 31일까지 신청해야 합니다."
-  - "가입 시 유효한 결제 수단 등록이 필요하며, 먼저 해지하지 않으면 무료 1년 종료 후 정상 월 요금이 자동 결제됩니다."
-  - "2026-12-21 기준 공식 블로그에는 2026년 12월 31일 마감이 그대로 유지되어 있고 연장 공지는 확인되지 않았습니다. 학생 허브 gemini.google.com/students는 점검 당시 오류를 반환했습니다."
+  - "Google AI 학생 12개월 무료 혜택은 2026년 12월 31일에 끝났습니다. 2027-01-02 확인 기준 공식 연장 안내는 없습니다."
+  - "이미 혜택을 신청한 학생은 먼저 해지하지 않으면 무료 1년 종료 후 정상 월 요금이 자동 결제됩니다."
+  - "공식 자료로 확인된 대안인 Perplexity Education Pro는 인증된 학생과 교직원에게 할인 구독을 제공합니다."
 screenshotSlots: []
 ---
 
@@ -61,11 +61,8 @@ Google은 2026년 8월 19일 대학생을 대상으로 Google AI 요금제 1년�
 
 ## 마감 상태
 
-- **공식 출처:** 2026-12-21 확인 기준 [공식 블로그 글](https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/) 각주에는 여전히 "Redeem until December 31, 2026"라고 적혀 있습니다.
-- **연장 여부:** 공식 연장 공지는 확인되지 않았습니다.
-- **학생 허브:** 블로그가 신청 경로로 안내한 `gemini.google.com/students`는 점검 당시 서버 오류(HTTP 500)를 반환해 실제 신청 절차를 확인하지 못했습니다. 잠시 후 다시 시도하거나 <span translate="no" class="notranslate">Gemini</span> 앱에서 열어 보세요.
-
-마감 직후 혜택 상태를 다시 확인하고, 변경이 있으면 이 가이드를 업데이트합니다.
+- **종료:** 신청은 2026년 12월 31일에 끝났습니다.
+- **2027-01-02 재확인:** [Google 공식 블로그](https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/), [Google 학생 페이지](https://gemini.google/us/students/?hl=en), [공식 약관](https://one.google.com/offer/studentoffer8)에는 여전히 신청 마감일이 2026년 12월 31일로 적혀 있으며, 공식 연장 안내는 확인되지 않았습니다.
 
 ## 함께 확인할 내용
 

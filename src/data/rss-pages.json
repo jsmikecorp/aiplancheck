@@ -3,13 +3,13 @@
     "path": "/ko/",
     "title": "AI가격비교 | 2027 AI 구독 요금·실부담 비교",
     "description": "AI가격비교(AIPlanCheck)에서 챗GPT(ChatGPT)·클로드(Claude)·제미나이(Gemini)·퍼플렉시티 요금제를 부가세·앱/웹 결제 차이·숨은 한도·에이전트 포함 여부까지 실부담 기준으로 비교하세요.",
-    "date": "2026-12-23"
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/about/",
     "title": "소개 및 검증 방법론 | AI가격비교",
     "description": "aiplancheck의 운영 목적, 1차 공식 출처 검증 방법론, 공식 현지 가격·환율 추정가 분리 원칙 및 주간·일간 점검 정책을 안내합니다.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/affiliate-disclosure/",
@@ -45,13 +45,13 @@
     "path": "/ko/discounts/",
     "title": "AI 할인 정보 · 학생 무료·통신사 제휴 혜택 모음 | AI가격비교",
     "description": "AI 할인 정보를 한곳에 모았습니다. AI 학생 할인·학생 무료 혜택, SKT·KT·LG U+ AI 통신사 제휴 할인, AI 할인카드, 국가별 정가를 1차 공식 출처로 검증해 만료일과 함께 정리합니다. VPN 우회 결제는 권장하지 않습니다.",
-    "date": "2026-12-23"
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/guides/",
     "title": "AI 요금 비교·할인·결제 가이드 | AI가격비교",
     "description": "AI 요금 비교, AI 할인 정보, 웹 vs 앱스토어 결제 차이를 공식 출처로 점검하는 가이드 모음입니다. 숨은 사용량 한도, 부가세 처리, AI 학생 할인 자격 체크리스트를 제공합니다.",
-    "date": "2026-12-23"
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/guides/check-hidden-ai-usage-limits-web-vs-app-store/",
@@ -61,9 +61,9 @@
   },
   {
     "path": "/ko/guides/google-ai-student-free-offer-deadline-2026/",
-    "title": "Google AI 학생 1년 무료 혜택, 2026년 12월 31일 마감 전 체크리스트 | AI가격비교",
-    "description": "Google의 대학생 대상 12개월 무료 혜택(미국 Google AI Pro, 한국·EU·일본 등 Google AI Plus)의 대상·조건, 2026년 12월 31일 마감 전 확인할 항목, 무료 기간 종료 후 자동 결제 금액과 해지 점검 방법을 공식 자료 기준으로 정리했습니다.",
-    "date": "2026-12-21"
+    "title": "Google AI 학생 1년 무료 혜택 마감, 2027 대안 | AI가격비교",
+    "description": "Google AI 학생 12개월 무료 혜택은 2026년 12월 31일에 끝났습니다. 기존 조건, 무료 기간 종료 후 결제, 2027년에 이용할 수 있는 대안을 확인하세요.",
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/privacy/",
@@ -93,7 +93,7 @@
     "path": "/ko/tools/gemini/",
     "title": "Gemini 요금제 · 숨은 한도 · 프라이버시 · 할인 정리 | AI가격비교",
     "description": "Gemini의 공식 현지 가격, 환율 환산가, 부가세 포함 여부, 무료/유료 숨은 한도, 컨텍스트·파일 업로드, 학습 제외 옵션, 해지·환불 난이도, 한국어·HWP·법인카드 지원 여부 및 유효 할인 정보를 확인하세요.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/ko/tools/grok/",
@@ -123,13 +123,13 @@
     "path": "/",
     "title": "AI Subscription Price Comparison (2027) | AIPlanCheck",
     "description": "Compare the real cost of AI subscriptions in 2027. Official prices, VAT, app vs web markups, hidden usage limits, AI agents, and verified student deals.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/about/",
     "title": "About & Verification Methodology — AIPlanCheck",
     "description": "Purpose, primary-source verification methodology, official vs. FX price separation, and weekly/daily review schedule for aiplancheck.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/affiliate-disclosure/",
@@ -165,13 +165,13 @@
     "path": "/discounts/",
     "title": "Verified AI Discounts, KR Perks & Regional Pricing — AIPlanCheck",
     "description": "Browse active verified discounts for ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Grok, and Midjourney across student, educator, nonprofit, startup, Korean telecom/card, and regional tiers. No VPN bypasses promoted.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/guides/",
     "title": "AI Pricing & Verification Guides — AIPlanCheck",
     "description": "Practical verification checklists for checking hidden AI usage limits, web vs. mobile app store fees, VAT rules, and verified discounts without guessed numbers.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/guides/check-hidden-ai-usage-limits-web-vs-app-store/",
@@ -181,9 +181,9 @@
   },
   {
     "path": "/guides/google-ai-student-free-offer-deadline-2026/",
-    "title": "Google AI Student Free Offer: Checklist Before the December 31, 2026 Deadline — AIPlanCheck",
-    "description": "What eligible college students get from Google's 12-month free Google AI offer (AI Pro in the US, AI Plus in Korea, the EU, Japan and other markets), what to check before redeeming by December 31, 2026, and what happens when the free year ends.",
-    "date": "2026-12-21"
+    "title": "Google AI Student Free Offer Ended on December 31, 2026: 2027 Alternatives — AIPlanCheck",
+    "description": "Google's 12-month free student offer for Google AI Pro and Google AI Plus ended on December 31, 2026. Review the former terms, renewal billing, and alternatives for 2027.",
+    "date": "2027-01-02"
   },
   {
     "path": "/privacy/",
@@ -213,7 +213,7 @@
     "path": "/tools/gemini/",
     "title": "Gemini Pricing, Hidden Limits, Privacy & Discounts — AIPlanCheck",
     "description": "Review official local pricing, FX estimates, VAT handling, free/paid hidden limits, context window, privacy opt-out, cancellation difficulty, Korean localization, and active verified discounts for Gemini.",
-    "date": "2026-12-21"
+    "date": "2027-01-02"
   },
   {
     "path": "/tools/grok/",
