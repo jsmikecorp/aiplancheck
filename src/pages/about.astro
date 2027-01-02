@@ -1,4 +1,5 @@
 ---
+import OperatorChannels from '../components/OperatorChannels.astro';
 import LegalPage from '../components/legal/LegalPage.astro';
 import { getLegalDictionary } from '../i18n/legal';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,4 +15,5 @@ const page = getLegalDictionary('en').pages.about;
   koPath="/ko/about"
 >
   <LegalPage locale="en" pageKey="about" path="/about" />
+  <OperatorChannels locale="en" about />
 </BaseLayout>

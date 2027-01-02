@@ -1,0 +1,292 @@
+---
+import { getCollection } from 'astro:content';
+import { getLocalizedPath, type Locale } from '../../i18n/common';
+import JsonLd from '../seo/JsonLd.astro';
+import { buildBreadcrumbListSchema } from '../seo/jsonLdHelpers';
+import { extractGuideSlug, filterPublishedGuides } from './guideHelpers';
+
+export interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ko = locale === 'ko';
+
+interface Episode {
+  number: number;
+  requiredGuide: string;
+  title: string;
+  summary: string;
+  links: { url: string; site: string; title: string; description: string }[];
+}
+
+const series: Record<Locale, Episode[]> = {
+  "ko": [
+    {
+      "number": 1,
+      "requiredGuide": "grok-first-subscription",
+      "title": "1편. Grok으로 만든 썸 궁합 테스트",
+      "summary": "중학생 딸이 쓰기 시작한 썸남, 짝남이라는 말에서 출발했습니다. Grok을 처음 구독하며 겪은 결제 과정과 첫 웹앱 썸남닷컴을 만든 이야기입니다.",
+      "links": [
+        {
+          "url": "https://ssumnam.com/guide/how-ssumnam-was-made/",
+          "site": "썸남닷컴",
+          "title": "썸남 테스트는 어떻게 만들어졌을까? 아빠가 딸 때문에 만든 궁합 테스트",
+          "description": "딸의 관심사에서 시작해 Grok에 글로 설명하며 궁합 테스트를 완성한 과정."
+        },
+        {
+          "url": "/ko/guides/grok-first-subscription/",
+          "site": "AI가격비교",
+          "title": "코딩 모르는 경영학도가 Grok부터 구독한 이유, 그리고 결제 실수 하나",
+          "description": "첫 AI 구독 후기와 구글 플레이 결제, 웹 결제 전에 확인할 점."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "requiredGuide": "non-developer-gemini-web-app",
+      "title": "2편. Gemini로 만든 무료 로또 번호 생성기",
+      "summary": "20년 가까이 매주 로또를 사던 운영자가 Gemini로 두 번째 웹앱을 만들었습니다. 재미로 즐기는 방법과 번호 통계의 한계도 함께 정리했습니다.",
+      "links": [
+        {
+          "url": "https://lottogpt.co.kr/guide/20-year-lotto-buyer-number-generator/",
+          "site": "로또GPT",
+          "title": "20년 로또 구매자가 직접 만든 무료 번호 생성기 이야기",
+          "description": "로또GPT를 만든 이유와 실제 당첨 확률, 번호를 재밌게 뽑는 법."
+        },
+        {
+          "url": "/ko/guides/non-developer-gemini-web-app/",
+          "site": "AI가격비교",
+          "title": "비개발자가 Gemini로 웹앱을 만들며 겪은 것",
+          "description": "GitHub와 Netlify를 처음 접하며 겪은 일, Grok과 Gemini 사용 경험 비교."
+        },
+        {
+          "url": "https://ssumnam.com/guide/why-saju-compatibility-on-ssum-test/",
+          "site": "썸남닷컴",
+          "title": "사주 궁합을 썸 테스트에 붙인 이유",
+          "description": "사주 궁합을 재미용 대화 소재로 넣은 이유와 이용할 때 주의할 점."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "requiredGuide": "i-paid-full-price-for-every-ai",
+      "title": "3편. AI 구독료를 정가로 내다가 알게 된 것",
+      "summary": "ChatGPT, Gemini, Grok을 모두 정가로 구독해 한 달에 10만 원 넘게 쓴 경험에서 결제 전에 확인할 사항을 정리했습니다.",
+      "links": [
+        {
+          "url": "/ko/guides/i-paid-full-price-for-every-ai/",
+          "site": "AI가격비교",
+          "title": "AI 구독 정가로만 내던 시절, 한 달 10만 원 넘게 쓰고 나서야 알았다",
+          "description": "구독 전에 사용 목적, 플랜, 할인을 확인하는 방법."
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "number": 1,
+      "requiredGuide": "grok-first-subscription",
+      "title": "Part 1. A Compatibility Quiz Built with Grok",
+      "summary": "The first web app, Ssumnam, started with words my teenage daughter began using about crushes. Read about my first Grok subscription and how I built the quiz.",
+      "links": [
+        {
+          "url": "https://ssumnam.com/guide/how-ssumnam-was-made/",
+          "site": "Ssumnam (Korean)",
+          "title": "How I built the Ssumnam compatibility test for my daughter",
+          "description": "How a father described the app in plain language and built it with Grok."
+        },
+        {
+          "url": "/guides/grok-first-subscription/",
+          "site": "AIPlanCheck",
+          "title": "My first Grok subscription and one payment mistake",
+          "description": "My first AI subscription and what to check before paying on Google Play or the web."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "requiredGuide": "non-developer-gemini-web-app",
+      "title": "Part 2. A Free Lottery Number Generator Built with Gemini",
+      "summary": "After nearly 20 years of buying lottery tickets every week, I used Gemini to build my second web app. These stories explain the process and why past statistics do not improve your chances.",
+      "links": [
+        {
+          "url": "https://lottogpt.co.kr/guide/20-year-lotto-buyer-number-generator/",
+          "site": "LottoGPT (Korean)",
+          "title": "The free number generator built by a 20-year lottery buyer",
+          "description": "Why I built LottoGPT, the actual odds, and how to use it for fun."
+        },
+        {
+          "url": "/guides/non-developer-gemini-web-app/",
+          "site": "AIPlanCheck",
+          "title": "Building a Web App with Gemini as a Non-Developer",
+          "description": "Learning GitHub and Netlify, and comparing my experience with Grok and Gemini."
+        },
+        {
+          "url": "https://ssumnam.com/guide/why-saju-compatibility-on-ssum-test/",
+          "site": "Ssumnam (Korean)",
+          "title": "Why I added Saju compatibility to the Ssumnam test",
+          "description": "Why Saju, a traditional Korean birth-based reading, became a conversation starter."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "requiredGuide": "i-paid-full-price-for-every-ai",
+      "title": "Part 3. What Paying Full Price for AI Taught Me",
+      "summary": "Lessons from spending more than ₩100,000 a month on full-price ChatGPT, Gemini, and Grok subscriptions.",
+      "links": [
+        {
+          "url": "/guides/i-paid-full-price-for-every-ai/",
+          "site": "AIPlanCheck",
+          "title": "I Paid Full Price for Every AI Subscription",
+          "description": "How to check your purpose, the plan, and discounts before subscribing."
+        }
+      ]
+    }
+  ]
+};
+
+const published = new Set(
+  filterPublishedGuides(await getCollection('guides'), locale).map((entry) =>
+    extractGuideSlug(entry.id, locale),
+  ),
+);
+const episodes = series[locale].filter((episode) => published.has(episode.requiredGuide));
+
+const blogs = [
+  {
+    url: 'https://blog.naver.com/hardworkworks/224540477803',
+    title: ko
+      ? 'Grok으로 웹앱 만들기, 코딩 모르는 경영학도의 썸 궁합 테스트'
+      : 'Building a web app with Grok: a business major’s compatibility quiz (Korean)',
+  },
+  {
+    url: 'https://blog.naver.com/hardworkworks/224540771431',
+    title: ko
+      ? '로또 20년 600만 원 쓰고 만든 무료 번호 추첨기, Gemini로 웹앱 만들기'
+      : 'Building a free lottery number generator with Gemini after 20 years of lottery tickets (Korean)',
+  },
+];
+
+const heading = ko ? '코딩 모르는 경영학도의 AI 웹앱 제작기 모음' : 'How a Non-Developer Built Web Apps with AI';
+const home = getLocalizedPath('/', locale);
+const guides = getLocalizedPath('/guides', locale);
+const hubPath = getLocalizedPath('/guides/non-developer-ai-web-app-series', locale);
+const canonical = new URL(hubPath, 'https://aiplancheck.net').href;
+const breadcrumb = buildBreadcrumbListSchema(
+  [
+    { name: ko ? '홈' : 'Home', path: home },
+    { name: ko ? '가이드' : 'Guides', path: guides },
+    { name: heading, path: hubPath },
+  ],
+  new URL('https://aiplancheck.net'),
+);
+const listItems = [
+  ...episodes.flatMap((episode) =>
+    episode.links.map((link) => ({
+      name: link.title,
+      url: new URL(link.url, 'https://aiplancheck.net').href,
+    })),
+  ),
+  ...blogs.map((blog) => ({ name: blog.title, url: blog.url })),
+];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': canonical + '#series',
+  name: heading,
+  url: canonical,
+  inLanguage: locale,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: listItems.length,
+  itemListElement: listItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    url: item.url,
+  })),
+};
+const serializedItemList = JSON.stringify(itemList).replace(/</g, () => String.fromCharCode(92) + 'u003c');
+---
+
+<JsonLd schema={breadcrumb} />
+<script type="application/ld+json" set:html={serializedItemList} />
+
+<article class="mx-auto max-w-4xl space-y-8 break-words">
+  <nav aria-label={ko ? '현재 위치' : 'Breadcrumb'} class="text-xs font-medium text-slate-500">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li><a href={home} class="hover:underline">{ko ? '홈' : 'Home'}</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={guides} class="hover:underline">{ko ? '가이드' : 'Guides'}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{ko ? 'AI 웹앱 제작기' : 'AI Web App Series'}</li>
+    </ol>
+  </nav>
+
+  <header class="rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10 sm:py-10">
+    <p class="text-xs font-semibold tracking-wider text-indigo-700 uppercase">{ko ? '운영자 경험담 시리즈' : 'Operator’s Story Series'}</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{heading}</h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      {ko
+        ? '코딩을 전혀 모르는 경영학도가 Grok과 Gemini로 일상에서 쓸 웹앱을 만든 과정을 순서대로 모았습니다. 같은 이야기를 각 사이트와 운영자 블로그에서 서로 다른 관점으로 읽을 수 있습니다.'
+        : 'I studied business and know nothing about coding, yet I built everyday web apps with Grok and Gemini. This page collects those experiences in order. Each site tells part of the story from a different angle.'}
+    </p>
+    <nav aria-label={ko ? '시리즈 목차' : 'Series contents'} class="mt-5 border-t border-slate-100 pt-4">
+      <ol class="flex flex-wrap gap-2 text-sm">
+        {episodes.map((episode) => (
+          <li><a href={episode.number === 1 ? '#part-1' : episode.number === 2 ? '#part-2' : '#part-3'} class="inline-block rounded-full bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700 hover:bg-indigo-100">{ko ? episode.number + '편' : 'Part ' + episode.number}</a></li>
+        ))}
+        <li><a href="#operator-blog" class="inline-block rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200">{ko ? '운영자 블로그' : 'Operator’s blog'}</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <ol class="space-y-8">
+    {episodes.map((episode) => (
+      <li id={'part-' + episode.number} class="scroll-mt-24 rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">{episode.title}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{episode.summary}</p>
+        <ul class="mt-5 space-y-3">
+          {episode.links.map((link) => (
+            <li class="rounded-2xl border border-slate-200 p-4">
+              <p class="text-xs font-semibold text-slate-500">{link.site}</p>
+              <h3 class="mt-1 text-base font-bold text-indigo-700">
+                <a href={link.url} hreflang={!ko && link.url.startsWith('https://') ? 'ko' : undefined} class="hover:underline">{link.title}</a>
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">{link.description}</p>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+
+  <section id="operator-blog" aria-labelledby="operator-blog-heading" class="scroll-mt-24 rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-xs sm:px-10">
+    <h2 id="operator-blog-heading" class="text-2xl font-bold tracking-tight text-slate-900">{ko ? '운영자 네이버 블로그에서 읽기' : 'Read the Operator’s Naver Blog'}</h2>
+    <ol class="mt-5 space-y-3">
+      {blogs.map((blog, index) => (
+        <li class="text-sm leading-relaxed sm:text-base">
+          <span class="font-semibold text-slate-500">{ko ? (index + 1) + '편 · ' : 'Part ' + (index + 1) + ' · '}</span>
+          <a href={blog.url} target="_blank" rel="noopener" hreflang={!ko ? 'ko' : undefined} class="font-semibold text-indigo-700 hover:underline">{blog.title}</a>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-5 text-sm leading-relaxed text-slate-600">
+      {ko ? '새 소식 보기: ' : 'Follow future updates: '}
+      <a href="https://blog.naver.com/hardworkworks" target="_blank" rel="me noopener" class="font-semibold text-indigo-700 underline">{ko ? '코딩모르는AI개발자의 실부담 연구소' : 'Naver Blog (Korean)'}</a>
+      {' · '}
+      <a href="https://x.com/6to23worker" target="_blank" rel="me noopener" class="font-semibold text-indigo-700 underline">X (@6to23worker)</a>
+    </p>
+  </section>
+
+  <section class="rounded-3xl border border-indigo-200 bg-indigo-50/70 px-6 py-8 sm:px-10">
+    <h2 class="text-xl font-bold tracking-tight text-slate-900">{ko ? '웹앱을 만들 AI 도구를 고르고 있나요?' : 'Choosing an AI Tool to Build Your Own Web App?'}</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-700">
+      {ko ? '먼저 무료 플랜으로 만들고 싶은 것을 시험해 보고, 유료 결제가 필요해지면 공식 가격과 할인 조건을 비교해 보세요.' : 'Start with a free plan to try your idea. If you need a paid plan, compare official prices and discount terms before subscribing.'}
+    </p>
+    <p class="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-indigo-700">
+      <a href={getLocalizedPath('/compare', locale)} class="underline">{ko ? 'AI 구독 요금 비교하기' : 'Compare AI subscription prices'}</a>
+      <a href={guides} class="underline">{ko ? '전체 가이드 보기' : 'View all guides'}</a>
+    </p>
+  </section>
+</article>

@@ -43,8 +43,8 @@ const articleJsonLd: ArticleSchema = {
   datePublished: '2026-12-21',
   dateModified: latestVerified,
   inLanguage: locale,
-  author: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'AIPlanCheck' },
-  publisher: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'AIPlanCheck' },
+  author: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'AIPlanCheck', sameAs: ['https://blog.naver.com/hardworkworks', 'https://x.com/6to23worker', 'https://www.tiktok.com/@seoulbopglow'] },
+  publisher: { '@type': 'Organization', name: locale === 'ko' ? 'AI가격비교' : 'AIPlanCheck', sameAs: ['https://blog.naver.com/hardworkworks', 'https://x.com/6to23worker', 'https://www.tiktok.com/@seoulbopglow'] },
 };
 
 function getKrBadgeClass(status: KrAvailabilityStatus): string {

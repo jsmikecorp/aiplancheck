@@ -64,6 +64,12 @@ import NoTranslateText from '../NoTranslateText.astro';
     </header>
   </div>
 
+  <nav aria-label={locale === 'ko' ? '운영자 경험담 시리즈' : 'Operator story series'} class="rounded-2xl border border-indigo-200 bg-white px-6 py-5 text-sm">
+    <a href={getLocalizedPath('/guides/non-developer-ai-web-app-series', locale)} class="font-semibold text-indigo-700 hover:underline">
+      {locale === 'ko' ? '코딩 모르는 경영학도의 AI 웹앱 제작기 모음 →' : 'How a Non-Developer Built Web Apps with AI →'}
+    </a>
+  </nav>
+
   {guides.length === 0 ? (
     <section
       aria-labelledby="guides-empty-title"

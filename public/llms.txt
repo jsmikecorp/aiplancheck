@@ -11,6 +11,7 @@
 - [Discounts](https://aiplancheck.net/discounts/): student, carrier and promotional discounts
 - [AI agents](https://aiplancheck.net/agents/): AI agent plan comparison
 - [Guides](https://aiplancheck.net/guides/)
+- [How a Non-Developer Built Web Apps with AI](https://aiplancheck.net/guides/non-developer-ai-web-app-series/): the operator’s web app stories in order
 - [Changelog](https://aiplancheck.net/changelog/): data changes and verification history
 - [About & verification methodology](https://aiplancheck.net/about/)
 - [Contact](https://aiplancheck.net/contact/)
@@ -33,6 +34,7 @@
 - [할인](https://aiplancheck.net/ko/discounts/)
 - [AI 에이전트 비교](https://aiplancheck.net/ko/agents/)
 - [가이드](https://aiplancheck.net/ko/guides/)
+- [코딩 모르는 경영학도의 AI 웹앱 제작기 모음](https://aiplancheck.net/ko/guides/non-developer-ai-web-app-series/)
 - [업데이트 로그](https://aiplancheck.net/ko/changelog/)
 - [소개 및 검증 방법론](https://aiplancheck.net/ko/about/)
 - [문의하기](https://aiplancheck.net/ko/contact/)
