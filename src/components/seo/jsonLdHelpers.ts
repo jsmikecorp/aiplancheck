@@ -67,6 +67,7 @@ export interface SoftwareApplicationSchema {
 export interface OrganizationSchema {
   '@type': 'Organization';
   name: string;
+  sameAs?: string[];
 }
 
 export interface PersonSchema {
@@ -371,12 +372,14 @@ export function buildArticleSchema(input: BuildArticleInput): ArticleSchema {
     schema.author = {
       '@type': 'Organization',
       name: input.authorName,
+      sameAs: ['https://blog.naver.com/hardworkworks', 'https://x.com/6to23worker', 'https://www.tiktok.com/@seoulbopglow'],
     };
   }
   if (input.publisherName) {
     schema.publisher = {
       '@type': 'Organization',
       name: input.publisherName,
+      sameAs: ['https://blog.naver.com/hardworkworks', 'https://x.com/6to23worker', 'https://www.tiktok.com/@seoulbopglow'],
     };
   }
 
